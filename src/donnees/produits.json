@@ -1,0 +1,815 @@
+[
+  {
+    "id": 1,
+    "sku": "VDS-001",
+    "slug": "robe-calanque",
+    "categorie": "robes",
+    "nom": "Robe Calanque",
+    "prix": 89,
+    "coloris": "Bleu calanque",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Une robe longue à fines bretelles, fluide du matin au soir, avec un dos légèrement décolleté.",
+    "nouveau": true,
+    "metaDescription": "Une robe longue à fines bretelles, fluide du matin au soir, avec un dos légèrement décolleté. Bleu calanque, 100 % lin lavé, 89,00 €."
+  },
+  {
+    "id": 2,
+    "sku": "VDS-002",
+    "slug": "robe-cassis",
+    "categorie": "robes",
+    "nom": "Robe Cassis",
+    "prix": 69,
+    "coloris": "Vichy framboise",
+    "matiere": "100 % coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Le vichy des pique-niques sur une robe courte évasée, taille marquée par une couture.",
+    "nouveau": false,
+    "metaDescription": "Le vichy des pique-niques sur une robe courte évasée, taille marquée par une couture. Vichy framboise, 100 % coton, 69,00 €."
+  },
+  {
+    "id": 3,
+    "sku": "VDS-003",
+    "slug": "robe-lavandin",
+    "categorie": "robes",
+    "nom": "Robe Lavandin",
+    "prix": 95,
+    "coloris": "Lavande fleurie",
+    "matiere": "Viscose écoresponsable",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Imprimé de petites fleurs blanches sur fond lavande, coupe longue qui danse en marchant.",
+    "nouveau": true,
+    "metaDescription": "Imprimé de petites fleurs blanches sur fond lavande, coupe longue qui danse en marchant. Lavande fleurie, viscose écoresponsable, 95,00 €."
+  },
+  {
+    "id": 4,
+    "sku": "VDS-004",
+    "slug": "robe-mimosa",
+    "categorie": "robes",
+    "nom": "Robe Mimosa",
+    "prix": 65,
+    "coloris": "Jaune mimosa à pois",
+    "matiere": "Coton et lin",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Jaune soleil et pois blancs : la robe qui annonce le printemps dès février.",
+    "nouveau": false,
+    "metaDescription": "Jaune soleil et pois blancs : la robe qui annonce le printemps dès février. Jaune mimosa à pois, coton et lin. 65,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 5,
+    "sku": "VDS-005",
+    "slug": "robe-porquerolles",
+    "categorie": "robes",
+    "nom": "Robe Porquerolles",
+    "prix": 72,
+    "coloris": "Rayé marine",
+    "matiere": "Jersey de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Les rayures de la marinière sur une robe courte facile, à porter avec des espadrilles.",
+    "nouveau": false,
+    "metaDescription": "Les rayures de la marinière sur une robe courte facile, à porter avec des espadrilles. Rayé marine, jersey de coton, 72,00 €."
+  },
+  {
+    "id": 6,
+    "sku": "VDS-006",
+    "slug": "robe-garrigue",
+    "categorie": "robes",
+    "nom": "Robe Garrigue",
+    "prix": 99,
+    "coloris": "Vert olivier",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Un vert profond comme les collines en août, en lin épais qui se froisse joliment.",
+    "nouveau": false,
+    "metaDescription": "Un vert profond comme les collines en août, en lin épais qui se froisse joliment. Vert olivier, 100 % lin lavé, 99,00 €."
+  },
+  {
+    "id": 7,
+    "sku": "VDS-007",
+    "slug": "robe-ramatuelle",
+    "categorie": "robes",
+    "nom": "Robe Ramatuelle",
+    "prix": 79,
+    "coloris": "Corail fleuri",
+    "matiere": "Viscose écoresponsable",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Fleurs jaunes sur fond corail, pour les dîners en terrasse quand le soleil descend.",
+    "nouveau": false,
+    "metaDescription": "Fleurs jaunes sur fond corail, pour les dîners en terrasse quand le soleil descend. Corail fleuri, viscose écoresponsable, 79,00 €."
+  },
+  {
+    "id": 8,
+    "sku": "VDS-008",
+    "slug": "robe-collioure",
+    "categorie": "robes",
+    "nom": "Robe Collioure",
+    "prix": 75,
+    "coloris": "Rayé tomate",
+    "matiere": "Popeline de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Rayures rouges et blanches, comme les barques catalanes du port.",
+    "nouveau": false,
+    "metaDescription": "Rayures rouges et blanches, comme les barques catalanes du port. Rayé tomate, popeline de coton. 75,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 9,
+    "sku": "VDS-009",
+    "slug": "robe-sainte-victoire",
+    "categorie": "robes",
+    "nom": "Robe Sainte-Victoire",
+    "prix": 110,
+    "coloris": "Écru",
+    "matiere": "Lin et coton brodés",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Notre robe longue la plus habillée, en écru, pour les mariages au milieu des vignes.",
+    "nouveau": false,
+    "metaDescription": "Notre robe longue la plus habillée, en écru, pour les mariages au milieu des vignes. Écru, lin et coton brodés, 110,00 €."
+  },
+  {
+    "id": 10,
+    "sku": "VDS-010",
+    "slug": "blouse-mistral",
+    "categorie": "hauts",
+    "nom": "Blouse Mistral",
+    "prix": 49,
+    "coloris": "Blanc chaux",
+    "matiere": "Voile de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Une blouse légère aux manches courtes bouffantes, presque transparente au soleil.",
+    "nouveau": true,
+    "metaDescription": "Une blouse légère aux manches courtes bouffantes, presque transparente au soleil. Blanc chaux, voile de coton. 49,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 11,
+    "sku": "VDS-011",
+    "slug": "mariniere-cigale",
+    "categorie": "hauts",
+    "nom": "Marinière Cigale",
+    "prix": 45,
+    "coloris": "Blanc et marine",
+    "matiere": "Jersey de coton bio",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "La marinière revisitée en manches courtes, coupe droite qui tombe juste.",
+    "nouveau": false,
+    "metaDescription": "La marinière revisitée en manches courtes, coupe droite qui tombe juste. Blanc et marine, jersey de coton bio. 45,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 12,
+    "sku": "VDS-012",
+    "slug": "debardeur-olivette",
+    "categorie": "hauts",
+    "nom": "Débardeur Olivette",
+    "prix": 29,
+    "coloris": "Olive",
+    "matiere": "Côtes de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Le débardeur côtelé qu’on porte tous les jours, sous une chemise ou seul.",
+    "nouveau": false,
+    "metaDescription": "Le débardeur côtelé qu’on porte tous les jours, sous une chemise ou seul. Olive, côtes de coton. 29,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 13,
+    "sku": "VDS-013",
+    "slug": "top-gordes",
+    "categorie": "hauts",
+    "nom": "Top Gordes",
+    "prix": 35,
+    "coloris": "Vichy ciel",
+    "matiere": "100 % coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Un petit top à bretelles en vichy bleu ciel, frais et sans chichi.",
+    "nouveau": false,
+    "metaDescription": "Un petit top à bretelles en vichy bleu ciel, frais et sans chichi. Vichy ciel, 100 % coton. 35,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 14,
+    "sku": "VDS-014",
+    "slug": "chemise-camargue",
+    "categorie": "hauts",
+    "nom": "Chemise Camargue",
+    "prix": 59,
+    "coloris": "Rayé ciel",
+    "matiere": "Popeline de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Chemise ample à rayures bleu ciel, à nouer à la taille ou porter ouverte sur un maillot.",
+    "nouveau": false,
+    "metaDescription": "Chemise ample à rayures bleu ciel, à nouer à la taille ou porter ouverte sur un maillot. Rayé ciel, popeline de coton, 59,00 €."
+  },
+  {
+    "id": 15,
+    "sku": "VDS-015",
+    "slug": "blouse-arles",
+    "categorie": "hauts",
+    "nom": "Blouse Arles",
+    "prix": 55,
+    "coloris": "Écru fleuri rouge",
+    "matiere": "Viscose écoresponsable",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Un imprimé inspiré des indiennes provençales, sur une blouse ample.",
+    "nouveau": false,
+    "metaDescription": "Un imprimé inspiré des indiennes provençales, sur une blouse ample. Écru fleuri rouge, viscose écoresponsable. 55,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 16,
+    "sku": "VDS-016",
+    "slug": "caraco-menton",
+    "categorie": "hauts",
+    "nom": "Caraco Menton",
+    "prix": 39,
+    "coloris": "Rose laurier",
+    "matiere": "Satin de viscose",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Un caraco satiné couleur laurier-rose, du jean le jour à la jupe le soir.",
+    "nouveau": true,
+    "metaDescription": "Un caraco satiné couleur laurier-rose, du jean le jour à la jupe le soir. Rose laurier, satin de viscose. 39,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 17,
+    "sku": "VDS-017",
+    "slug": "chemise-uzes",
+    "categorie": "hauts",
+    "nom": "Chemise Uzès",
+    "prix": 65,
+    "coloris": "Sable",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "La chemise en lin couleur sable, à manches longues qu’on retrousse.",
+    "nouveau": false,
+    "metaDescription": "La chemise en lin couleur sable, à manches longues qu’on retrousse. Sable, 100 % lin lavé. 65,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 18,
+    "sku": "VDS-018",
+    "slug": "jupe-esterel",
+    "categorie": "jupes-et-shorts",
+    "nom": "Jupe Estérel",
+    "prix": 55,
+    "coloris": "Corail",
+    "matiere": "Lin et viscose",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Jupe mi-longue évasée, couleur des roches rouges au bord de l’eau.",
+    "nouveau": false,
+    "metaDescription": "Jupe mi-longue évasée, couleur des roches rouges au bord de l’eau. Corail, lin et viscose. 55,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 19,
+    "sku": "VDS-019",
+    "slug": "jupe-biot",
+    "categorie": "jupes-et-shorts",
+    "nom": "Jupe Biot",
+    "prix": 59,
+    "coloris": "Ciel fleuri",
+    "matiere": "Viscose écoresponsable",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Petites fleurs blanches sur fond bleu, taille élastiquée pour les longues journées.",
+    "nouveau": false,
+    "metaDescription": "Petites fleurs blanches sur fond bleu, taille élastiquée pour les longues journées. Ciel fleuri, viscose écoresponsable, 59,00 €."
+  },
+  {
+    "id": 20,
+    "sku": "VDS-020",
+    "slug": "jupe-bandol",
+    "categorie": "jupes-et-shorts",
+    "nom": "Jupe Bandol",
+    "prix": 49,
+    "coloris": "Vichy jaune",
+    "matiere": "100 % coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Un vichy jaune pâle sur une jupe trapèze qui va avec tous les hauts blancs.",
+    "nouveau": false,
+    "metaDescription": "Un vichy jaune pâle sur une jupe trapèze qui va avec tous les hauts blancs. Vichy jaune, 100 % coton. 49,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 21,
+    "sku": "VDS-021",
+    "slug": "short-saint-tropez",
+    "categorie": "jupes-et-shorts",
+    "nom": "Short Saint-Tropez",
+    "prix": 45,
+    "coloris": "Blanc",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Short taille haute en lin blanc, avec poches et ceinture froncée.",
+    "nouveau": false,
+    "metaDescription": "Short taille haute en lin blanc, avec poches et ceinture froncée. Blanc, 100 % lin lavé. 45,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 22,
+    "sku": "VDS-022",
+    "slug": "short-cap-ferrat",
+    "categorie": "jupes-et-shorts",
+    "nom": "Short Cap Ferrat",
+    "prix": 42,
+    "coloris": "Rayé rose",
+    "matiere": "Popeline de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Rayures roses et blanches pour un short à porter avec la Chemise Camargue.",
+    "nouveau": false,
+    "metaDescription": "Rayures roses et blanches pour un short à porter avec la Chemise Camargue. Rayé rose, popeline de coton. 42,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 23,
+    "sku": "VDS-023",
+    "slug": "jupe-luberon",
+    "categorie": "jupes-et-shorts",
+    "nom": "Jupe Luberon",
+    "prix": 52,
+    "coloris": "Lavande",
+    "matiere": "Lin et viscose",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Une jupe fluide couleur lavande, plissée à la taille.",
+    "nouveau": false,
+    "metaDescription": "Une jupe fluide couleur lavande, plissée à la taille. Lavande, lin et viscose. 52,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 24,
+    "sku": "VDS-024",
+    "slug": "pantalon-lourmarin",
+    "categorie": "pantalons",
+    "nom": "Pantalon Lourmarin",
+    "prix": 75,
+    "coloris": "Écru",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Pantalon large en lin écru, taille haute et jambe qui flotte au vent.",
+    "nouveau": false,
+    "metaDescription": "Pantalon large en lin écru, taille haute et jambe qui flotte au vent. Écru, 100 % lin lavé. 75,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 25,
+    "sku": "VDS-025",
+    "slug": "pantalon-tramontane",
+    "categorie": "pantalons",
+    "nom": "Pantalon Tramontane",
+    "prix": 79,
+    "coloris": "Marine",
+    "matiere": "Coton et lin",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Le pantalon marine bien coupé, pour les jours où le vent se lève.",
+    "nouveau": false,
+    "metaDescription": "Le pantalon marine bien coupé, pour les jours où le vent se lève. Marine, coton et lin. 79,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 26,
+    "sku": "VDS-026",
+    "slug": "pantalon-sirocco",
+    "categorie": "pantalons",
+    "nom": "Pantalon Sirocco",
+    "prix": 69,
+    "coloris": "Rayé sable",
+    "matiere": "Popeline de coton",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Rayures sable et blanc sur un pantalon de plage à cordon.",
+    "nouveau": true,
+    "metaDescription": "Rayures sable et blanc sur un pantalon de plage à cordon. Rayé sable, popeline de coton. 69,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 27,
+    "sku": "VDS-027",
+    "slug": "pantalon-aigues-mortes",
+    "categorie": "pantalons",
+    "nom": "Pantalon Aigues-Mortes",
+    "prix": 72,
+    "coloris": "Rose salin",
+    "matiere": "100 % lin lavé",
+    "tailles": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Le rose des marais salants sur un pantalon large et léger.",
+    "nouveau": false,
+    "metaDescription": "Le rose des marais salants sur un pantalon large et léger. Rose salin, 100 % lin lavé. 72,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 28,
+    "sku": "VDS-028",
+    "slug": "maillot-sanary",
+    "categorie": "maillots-de-bain",
+    "nom": "Maillot Sanary",
+    "prix": 65,
+    "coloris": "Rayé marine",
+    "matiere": "Polyamide recyclé",
+    "tailles": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "description": "Maillot une pièce rayé, dos échancré et bretelles fines réglables.",
+    "nouveau": false,
+    "metaDescription": "Maillot une pièce rayé, dos échancré et bretelles fines réglables. Rayé marine, polyamide recyclé. 65,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 29,
+    "sku": "VDS-029",
+    "slug": "maillot-agay",
+    "categorie": "maillots-de-bain",
+    "nom": "Maillot Agay",
+    "prix": 59,
+    "coloris": "Rouge tomate",
+    "matiere": "Polyamide recyclé",
+    "tailles": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "description": "Un rouge franc qu’on repère de loin sur la plage, coupe simple et gainante.",
+    "nouveau": false,
+    "metaDescription": "Un rouge franc qu’on repère de loin sur la plage, coupe simple et gainante. Rouge tomate, polyamide recyclé. 59,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 30,
+    "sku": "VDS-030",
+    "slug": "maillot-pampelonne",
+    "categorie": "maillots-de-bain",
+    "nom": "Maillot Pampelonne",
+    "prix": 62,
+    "coloris": "Vichy framboise",
+    "matiere": "Polyamide recyclé",
+    "tailles": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "description": "Le vichy de la Robe Cassis, version maillot, pour l’ensemble parfait.",
+    "nouveau": true,
+    "metaDescription": "Le vichy de la Robe Cassis, version maillot, pour l’ensemble parfait. Vichy framboise, polyamide recyclé. 62,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 31,
+    "sku": "VDS-031",
+    "slug": "panier-marche-d-aix",
+    "categorie": "sacs",
+    "nom": "Panier Marché d’Aix",
+    "prix": 49,
+    "coloris": "Raphia naturel",
+    "matiere": "Raphia tressé main",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Le panier rond pour le marché du samedi, anses en cuir et grand volume.",
+    "nouveau": false,
+    "metaDescription": "Le panier rond pour le marché du samedi, anses en cuir et grand volume. Raphia naturel, raphia tressé main. 49,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 32,
+    "sku": "VDS-032",
+    "slug": "cabas-vieux-port",
+    "categorie": "sacs",
+    "nom": "Cabas Vieux-Port",
+    "prix": 39,
+    "coloris": "Écru rayé marine",
+    "matiere": "Toile de coton épaisse",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Grand cabas en toile rayée, qui avale serviette, livre et crème solaire.",
+    "nouveau": false,
+    "metaDescription": "Grand cabas en toile rayée, qui avale serviette, livre et crème solaire. Écru rayé marine, toile de coton épaisse, 39,00 €."
+  },
+  {
+    "id": 33,
+    "sku": "VDS-033",
+    "slug": "pochette-croisette",
+    "categorie": "sacs",
+    "nom": "Pochette Croisette",
+    "prix": 45,
+    "coloris": "Rose laurier",
+    "matiere": "Cuir grainé",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Petite pochette à rabat avec chaînette amovible, pour les soirées.",
+    "nouveau": false,
+    "metaDescription": "Petite pochette à rabat avec chaînette amovible, pour les soirées. Rose laurier, cuir grainé. 45,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 34,
+    "sku": "VDS-034",
+    "slug": "panier-moustiers",
+    "categorie": "sacs",
+    "nom": "Panier Moustiers",
+    "prix": 55,
+    "coloris": "Raphia et mimosa",
+    "matiere": "Raphia tressé main",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Le panier rond, tressé de fils jaunes, avec pompons sur les côtés.",
+    "nouveau": true,
+    "metaDescription": "Le panier rond, tressé de fils jaunes, avec pompons sur les côtés. Raphia et mimosa, raphia tressé main. 55,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 35,
+    "sku": "VDS-035",
+    "slug": "cabas-cours-mirabeau",
+    "categorie": "sacs",
+    "nom": "Cabas Cours Mirabeau",
+    "prix": 42,
+    "coloris": "Olive",
+    "matiere": "Toile de coton épaisse",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Le cabas de tous les jours, poche intérieure zippée et fond renforcé.",
+    "nouveau": false,
+    "metaDescription": "Le cabas de tous les jours, poche intérieure zippée et fond renforcé. Olive, toile de coton épaisse. 42,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 36,
+    "sku": "VDS-036",
+    "slug": "pochette-riviera",
+    "categorie": "sacs",
+    "nom": "Pochette Riviera",
+    "prix": 39,
+    "coloris": "Rayé mimosa",
+    "matiere": "Toile enduite",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Une pochette rayée jaune et blanc, comme les transats de plage.",
+    "nouveau": false,
+    "metaDescription": "Une pochette rayée jaune et blanc, comme les transats de plage. Rayé mimosa, toile enduite. 39,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 37,
+    "sku": "VDS-037",
+    "slug": "capeline-soleil",
+    "categorie": "accessoires",
+    "nom": "Capeline Soleil",
+    "prix": 45,
+    "coloris": "Paille et ruban rose",
+    "matiere": "Paille naturelle",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Une capeline à large bord qui protège vraiment du soleil de midi.",
+    "nouveau": false,
+    "metaDescription": "Une capeline à large bord qui protège vraiment du soleil de midi. Paille et ruban rose, paille naturelle. 45,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 38,
+    "sku": "VDS-038",
+    "slug": "chapeau-saintes-maries",
+    "categorie": "accessoires",
+    "nom": "Chapeau Saintes-Maries",
+    "prix": 49,
+    "coloris": "Paille claire et ruban marine",
+    "matiere": "Paille naturelle",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Bord moyen et ruban marine, le chapeau qui tient même quand ça souffle.",
+    "nouveau": false,
+    "metaDescription": "Bord moyen et ruban marine, le chapeau qui tient même quand ça souffle. Paille claire et ruban marine, paille naturelle, 49,00 €."
+  },
+  {
+    "id": 39,
+    "sku": "VDS-039",
+    "slug": "foulard-cigalon",
+    "categorie": "accessoires",
+    "nom": "Foulard Cigalon",
+    "prix": 29,
+    "coloris": "Ciel fleuri",
+    "matiere": "Soie et coton",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "À nouer dans les cheveux, autour du cou ou sur l’anse d’un panier.",
+    "nouveau": false,
+    "metaDescription": "À nouer dans les cheveux, autour du cou ou sur l’anse d’un panier. Ciel fleuri, soie et coton. 29,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 40,
+    "sku": "VDS-040",
+    "slug": "foulard-calisson",
+    "categorie": "accessoires",
+    "nom": "Foulard Calisson",
+    "prix": 25,
+    "coloris": "Vichy jaune",
+    "matiere": "100 % coton",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Un carré de coton vichy jaune, doux et facile à laver.",
+    "nouveau": false,
+    "metaDescription": "Un carré de coton vichy jaune, doux et facile à laver. Vichy jaune, 100 % coton. 25,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 41,
+    "sku": "VDS-041",
+    "slug": "creoles-soleil",
+    "categorie": "accessoires",
+    "nom": "Créoles Soleil",
+    "prix": 35,
+    "coloris": "Doré",
+    "matiere": "Laiton doré à l’or fin",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Des créoles légères qu’on garde du café du matin au dernier bain.",
+    "nouveau": true,
+    "metaDescription": "Des créoles légères qu’on garde du café du matin au dernier bain. Doré, laiton doré à l’or fin. 35,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 42,
+    "sku": "VDS-042",
+    "slug": "lunettes-cote-d-azur",
+    "categorie": "accessoires",
+    "nom": "Lunettes Côte d’Azur",
+    "prix": 59,
+    "coloris": "Écaille",
+    "matiere": "Acétate, verres catégorie 3",
+    "tailles": [
+      "Taille unique"
+    ],
+    "description": "Monture ronde écaille et verres fumés, protection UV 400.",
+    "nouveau": false,
+    "metaDescription": "Monture ronde écaille et verres fumés, protection UV 400. Écaille, acétate, verres catégorie 3. 59,00 €, livraison offerte dès 80 €, retours gratuits."
+  },
+  {
+    "id": 43,
+    "sku": "VDS-043",
+    "slug": "sandales-camargue",
+    "categorie": "accessoires",
+    "nom": "Sandales Camargue",
+    "prix": 69,
+    "coloris": "Cuir naturel",
+    "matiere": "Cuir tanné végétal",
+    "tailles": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "description": "Sandales plates à deux brides en cuir naturel, qui se patinent avec l’été.",
+    "nouveau": false,
+    "metaDescription": "Sandales plates à deux brides en cuir naturel, qui se patinent avec l’été. Cuir naturel, cuir tanné végétal. 69,00 €, livraison offerte dès 80 €, retours gratuits."
+  }
+]

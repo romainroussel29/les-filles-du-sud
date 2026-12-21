@@ -1,0 +1,8 @@
+# Fins de ligne LF partout : fichiers identiques sur tous les postes et empreintes de cache stables.
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.woff2 binary
+*.mp4 binary

@@ -37,6 +37,10 @@ vibe-du-sud/
 │   ├── sitemap.xml
 │   └── .htaccess                    ← HTTPS, redirections, cache, compression, sécurité
 ├── src/                             ← sources (jamais mises en ligne)
+│   ├── donnees/                     ← source unique : produits.json (43 produits), categories.json
+│   ├── gabarits/                    ← en-tête, pied de page, fiche produit, listes (communs à toutes les pages)
+│   ├── pages/                       ← contenu des pages uniques (accueil, à propos, contact…) et pages.json
+│   ├── build/                       ← generer.mjs (produit les pages de public/), verifier.mjs
 │   ├── scss/
 │   │   ├── base/                    ← variables, polices et typo, reset, animations, utilitaires
 │   │   ├── layout/                  ← header, footer, grille
@@ -68,7 +72,8 @@ npm install
 | Commande          | Rôle                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------ |
 | `npm run dev`     | Compile, puis ouvre le site sur http://localhost:8080 et recompile à chaque modification.  |
-| `npm run build`   | Compile `style.min.css` et `main.min.js`, puis met à jour leur version (`?v=…`) dans toutes les pages. |
+| `npm run build`   | Compile `style.min.css` et `main.min.js`, puis génère les 58 pages HTML et le `sitemap.xml` à partir de `src/`. |
+| `npm run verifier` | Contrôle les pages générées : adresses conservées, liens, images, prix et tailles, SEO, éléments du panier. |
 | `npm run images`  | Optimise les photos de `src/img-originales/` vers `public/assets/img/`.                     |
 | `npm run format`  | Met en forme le SCSS et le JavaScript (Prettier).                                          |
 
@@ -84,9 +89,13 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 
 ## Modifier le site
 
-**Un texte ou une page** : modifiez directement le fichier `index.html` concerné dans `public/`.
+**Les pages HTML de `public/` sont générées** : ne les modifiez pas à la main, elles seraient écrasées au prochain `npm run build`.
 
-**L'en-tête, le pied de page ou le menu** sont répétés dans chaque page : dans VS Code, utilisez Rechercher/Remplacer dans les fichiers (Ctrl + Maj + H) sur le dossier `public/`.
+**Un produit** (prix, tailles, description, coloris…) : modifiez `src/donnees/produits.json`, puis `npm run build`. Fiche, cartes, listes, données structurées et sitemap sont mis à jour ensemble.
+
+**Une page unique** (accueil, à propos, contact, mentions légales…) : son contenu est dans `src/pages/<page>.html`, son titre et sa description dans `src/pages/pages.json`.
+
+**L'en-tête, le pied de page ou le menu** : un seul endroit, `src/gabarits/commun.mjs`.
 
 **Le style** : modifiez les fichiers de `src/scss/`, puis `npm run build` (ou laissez tourner `npm run dev`).
 
@@ -95,9 +104,8 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 **Ajouter un produit** :
 
 1. Déposez sa photo (format portrait 3:4, JPEG, PNG ou WebP) dans `src/img-originales/portrait/`, nommée comme le produit : `robe-cassis.jpg`. Lancez `npm run images`.
-2. Copiez le dossier d'un produit de la même catégorie (par exemple `public/boutique/robes/robe-cassis/`), renommez-le et adaptez son `index.html` : titre, description, prix, coloris, matière, tailles, photos, attributs `data-*` du formulaire et données structurées (`<script type="application/ld+json">`).
-3. Ajoutez sa carte dans la page de sa catégorie et dans `public/boutique/index.html`.
-4. Ajoutez son adresse dans `public/sitemap.xml`.
+2. Ajoutez-le dans `src/donnees/produits.json` (nouvel `id` et `sku`, `slug` identique au nom de la photo).
+3. `npm run build`, puis `npm run verifier`.
 
 **Remplacer une photo** : les photos sont gardées un an en cache par les navigateurs. Donnez un **nouveau nom** à la nouvelle photo plutôt que d'écraser l'ancienne.
 

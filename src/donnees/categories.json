@@ -1,0 +1,77 @@
+{
+  "listes": {
+    "boutique": {
+      "titre": "Boutique mode femme : robes en lin, maillots, paniers en raphia",
+      "description": "Les 43 pièces de la collection Vibe du Sud : robes en lin, hauts, jupes, pantalons, maillots de bain, sacs et accessoires dessinés à Marseille.",
+      "h1": "La collection",
+      "intro": "Robes en lin, marinières, maillots en polyamide recyclé, paniers tressés main : toute la collection Vibe du Sud, dessinée à Marseille et produite en petites séries.",
+      "donneesStructurees": [
+        {
+          "name": "La collection"
+        }
+      ]
+    },
+    "nouveautes": {
+      "titre": "Nouveautés été 2026 : robes, hauts et maillots",
+      "description": "Les dernières pièces Vibe du Sud pour l’été 2026 : robes en lin, caraco satiné, maillot vichy, panier en raphia et créoles dorées. Livraison offerte dès 80 €.",
+      "h1": "Nouveautés",
+      "intro": "Tout frais, tout chaud : les dernières pièces sorties de l’atelier pour l’été 2026. Elles partent vite, et nous ne les rééditons pas toujours.",
+      "donneesStructurees": [
+        {
+          "name": "Nouveautés"
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "slug": "robes",
+      "nom": "Robes",
+      "titre": "Robes d’été femme en lin et coton",
+      "description": "Robes longues en lin lavé, robes courtes en vichy, imprimés fleuris : nos robes d’été sont dessinées à Marseille. Livraison offerte dès 80 €.",
+      "intro": "Robes longues en lin lavé qui flottent au vent, robes courtes en vichy pour les pique-niques, imprimés fleuris pour les dîners en terrasse : chaque robe est dessinée dans notre atelier marseillais et produite en petite série."
+    },
+    {
+      "slug": "hauts",
+      "nom": "Hauts",
+      "titre": "Blouses, marinières et chemises en lin pour femme",
+      "description": "Blouses en voile de coton, marinières, chemises en lin et caracos satinés : des hauts légers dessinés à Marseille, du XS au XL. Retours gratuits sous 30 jours.",
+      "intro": "Blouses en voile de coton presque transparentes au soleil, marinières à manches courtes, chemises en lin qu’on retrousse et caracos satinés : des hauts simples qui vont avec tout, du marché du matin au dîner en terrasse."
+    },
+    {
+      "slug": "jupes-et-shorts",
+      "nom": "Jupes & shorts",
+      "titre": "Jupes et shorts d’été pour femme",
+      "description": "Jupes mi-longues fleuries, jupes en vichy, shorts taille haute en lin : des pièces légères pour les longues journées d’été, dessinées à Marseille.",
+      "intro": "Jupes mi-longues évasées, imprimés fleuris, vichy jaune pâle et shorts taille haute en lin : des pièces légères, taille élastiquée ou froncée, pour marcher, pédaler et danser tout l’été."
+    },
+    {
+      "slug": "pantalons",
+      "nom": "Pantalons",
+      "titre": "Pantalons larges en lin pour femme",
+      "description": "Pantalons larges en lin lavé, pantalons de plage rayés, coupe droite marine : des pantalons fluides et légers, taille haute, dessinés à Marseille.",
+      "intro": "Jambe large qui flotte au vent, taille haute, lin lavé ou coton et lin : nos pantalons se portent avec un débardeur à la plage comme avec une chemise en ville."
+    },
+    {
+      "slug": "maillots-de-bain",
+      "nom": "Maillots de bain",
+      "titre": "Maillots de bain une pièce en polyamide recyclé",
+      "description": "Maillots de bain une pièce rayés, rouge tomate ou vichy framboise, en polyamide recyclé, du 34 au 42. Dessinés à Marseille pour les criques et calanques.",
+      "intro": "Des maillots une pièce en polyamide recyclé, coupés pour nager autant que pour lézarder sur les rochers : rayures marines, rouge tomate qu’on repère de loin et vichy framboise assorti à la Robe Cassis."
+    },
+    {
+      "slug": "sacs",
+      "nom": "Sacs",
+      "titre": "Paniers en raphia, cabas et pochettes",
+      "description": "Paniers en raphia tressés à la main, cabas en toile rayée et pochettes en cuir : les sacs Vibe du Sud pour le marché, la plage et les soirées d’été.",
+      "intro": "Le panier rond du marché du samedi, le grand cabas qui avale serviette, livre et crème solaire, la petite pochette des soirées : nos paniers sont tressés à la main, nos cabas taillés dans une toile de coton épaisse."
+    },
+    {
+      "slug": "accessoires",
+      "nom": "Accessoires",
+      "titre": "Chapeaux de paille, foulards, créoles et sandales",
+      "description": "Capelines et chapeaux de paille, foulards, créoles dorées, lunettes de soleil et sandales en cuir : les accessoires de l’été provençal, par Vibe du Sud.",
+      "intro": "Une capeline qui protège vraiment du soleil de midi, un foulard à nouer dans les cheveux, des créoles qu’on ne quitte plus, des sandales en cuir qui se patinent avec l’été : les finitions qui font la vibe."
+    }
+  ]
+}

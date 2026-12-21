@@ -5,10 +5,11 @@
   "description": "Site statique de Vibe du Sud (vibe-du-sud.fr) : seul le dossier public/ est mis en ligne.",
   "scripts": {
     "dev": "npm run build && concurrently -k -i --default-input-target serveur -n css,js,serveur -c magenta,yellow,cyan \"npm:watch:css\" \"npm:watch:js\" \"npm:serve\"",
-    "build": "npm run build:css && npm run build:js && npm run build:version",
+    "build": "npm run build:css && npm run build:js && npm run build:pages",
     "build:css": "sass src/scss/main.scss public/assets/css/style.min.css --style=compressed --no-source-map",
     "build:js": "esbuild src/js/main.js --bundle --minify --format=iife --target=es2020 --outfile=public/assets/js/main.min.js",
-    "build:version": "node -e \"const fs=require('fs'),h=f=>require('crypto').createHash('md5').update(fs.readFileSync('public/assets/'+f)).digest('hex').slice(0,8),v={css:h('css/style.min.css'),js:h('js/main.min.js')};let n=0;for(const f of fs.readdirSync('public',{recursive:true}))if(f.endsWith('.html')){const p='public/'+f,t=fs.readFileSync(p,'utf8'),r=t.replace(/(style\\.min\\.css|main\\.min\\.js)\\?v=\\w+/g,(m,a)=>a+'?v='+(a.endsWith('css')?v.css:v.js));if(r!==t){fs.writeFileSync(p,r);n++}}console.log('Version des fichiers : css '+v.css+', js '+v.js+' ('+n+' pages mises a jour)')\"",
+    "build:pages": "node src/build/generer.mjs",
+    "verifier": "node src/build/verifier.mjs",
     "watch:css": "sass src/scss/main.scss public/assets/css/style.min.css --style=compressed --no-source-map --watch",
     "watch:js": "esbuild src/js/main.js --bundle --minify --format=iife --target=es2020 --outfile=public/assets/js/main.min.js --watch=forever",
     "serve": "esbuild --servedir=public --serve=8080",

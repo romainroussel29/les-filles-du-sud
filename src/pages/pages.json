@@ -1,0 +1,294 @@
+{
+  "404": {
+    "fichier": "404.html",
+    "titre": "Page introuvable | Vibe du Sud",
+    "description": "Cette page n’existe pas ou a été déplacée.",
+    "robots": "noindex, follow",
+    "canonique": false,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": null,
+    "enteteTransparente": false,
+    "donneesStructurees": []
+  },
+  "accueil": {
+    "fichier": "index.html",
+    "titre": "Vibe du Sud — Mode femme née à Marseille : robes en lin, maillots, paniers",
+    "description": "Vibe du Sud, la mode qui sent le soleil : robes en lin, marinières, maillots de bain, paniers et accessoires, dessinés à Marseille.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonique": true,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": {
+      "href": "/assets/img/femme-robe-lin-calanque-marseille-1376w.webp",
+      "srcset": "/assets/img/femme-robe-lin-calanque-marseille-480w.webp 480w, /assets/img/femme-robe-lin-calanque-marseille-960w.webp 960w, /assets/img/femme-robe-lin-calanque-marseille-1376w.webp 1376w",
+      "sizes": "100vw"
+    },
+    "enteteTransparente": true,
+    "donneesStructurees": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://vibe-du-sud.fr/#website",
+            "url": "https://vibe-du-sud.fr/",
+            "name": "Vibe du Sud",
+            "description": "Vibe du Sud, la mode qui sent le soleil : robes en lin, marinières, maillots de bain, paniers et accessoires, dessinés à Marseille.",
+            "inLanguage": "fr-FR",
+            "publisher": {
+              "@id": "https://vibe-du-sud.fr/#marque"
+            }
+          },
+          {
+            "@type": "ClothingStore",
+            "@id": "https://vibe-du-sud.fr/#marque",
+            "name": "Vibe du Sud",
+            "description": "Vibe du Sud, la mode qui sent le soleil : robes en lin, marinières, maillots de bain, paniers et accessoires, dessinés à Marseille.",
+            "url": "https://vibe-du-sud.fr/",
+            "logo": "https://vibe-du-sud.fr/assets/icons/icone-512.png",
+            "image": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+            "email": "contact@vibe-du-sud.fr",
+            "foundingDate": "2019",
+            "priceRange": "€€",
+            "currenciesAccepted": "EUR",
+            "paymentAccepted": "Carte bancaire, PayPal, Apple Pay",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "14 chemin des Cigales",
+              "postalCode": "13007",
+              "addressLocality": "Marseille",
+              "addressRegion": "Provence-Alpes-Côte d'Azur",
+              "addressCountry": "FR"
+            },
+            "areaServed": "FR"
+          }
+        ]
+      }
+    ]
+  },
+  "a-propos": {
+    "fichier": "a-propos/index.html",
+    "titre": "Notre histoire : une marque de mode née à Marseille | Vibe du Sud",
+    "description": "Deux sœurs, une machine à coudre et beaucoup de soleil : l’histoire de Vibe du Sud, marque de mode femme née à Marseille en 2019.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonique": true,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": {
+      "href": "/assets/img/atelier-couture-marseille-1376w.webp",
+      "srcset": "/assets/img/atelier-couture-marseille-480w.webp 480w, /assets/img/atelier-couture-marseille-960w.webp 960w, /assets/img/atelier-couture-marseille-1376w.webp 1376w",
+      "sizes": "100vw"
+    },
+    "enteteTransparente": true,
+    "donneesStructurees": [
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "Notre histoire",
+        "url": "https://vibe-du-sud.fr/a-propos/",
+        "about": {
+          "@id": "https://vibe-du-sud.fr/#marque"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://vibe-du-sud.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notre histoire",
+            "item": "https://vibe-du-sud.fr/a-propos/"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "fichier": "contact/index.html",
+    "titre": "Contact, livraison, retours et guide des tailles | Vibe du Sud",
+    "description": "Contactez Vibe du Sud par e-mail ou téléphone. Livraison offerte dès 80 €, retours gratuits sous 30 jours, guide des tailles du XS au XL.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonique": true,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": null,
+    "enteteTransparente": false,
+    "donneesStructurees": [
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact",
+        "url": "https://vibe-du-sud.fr/contact/",
+        "about": {
+          "@id": "https://vibe-du-sud.fr/#marque"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Combien coûte la livraison ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La livraison est offerte dès 80 € d’achat en Colissimo à domicile et en point relais. En dessous, elle coûte 4,90 € à domicile et 3,90 € en point relais. La livraison express est à 9,90 €."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels sont les délais de livraison ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les commandes passées avant 13 h sont expédiées le jour même, du lundi au vendredi. Comptez 2 à 4 jours ouvrés en Colissimo à domicile, 3 à 5 jours ouvrés en point relais, et une livraison le lendemain avant 13 h en express."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Livrez-vous hors de France ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pour le moment, nous livrons uniquement en France métropolitaine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je retourner un article ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, vous avez 30 jours après la réception de votre colis pour nous retourner un article, gratuitement. Il doit être neuf, non porté et avec son étiquette."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment faire un retour ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Écrivez-nous à contact@vibe-du-sud.fr avec votre numéro de commande : nous vous envoyons une étiquette de retour prépayée. Le remboursement est effectué sous 5 jours ouvrés après réception, sur le moyen de paiement utilisé."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je échanger une taille ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui : indiquez simplement la taille souhaitée dans votre e-mail, nous vous envoyons la nouvelle pièce dès réception de l’ancienne, sans frais."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels moyens de paiement acceptez-vous ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carte bancaire (CB, Visa, Mastercard, American Express), PayPal et Apple Pay. Le paiement est sécurisé et vos données bancaires ne sont jamais conservées par Vibe du Sud."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment choisir ma taille ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nos vêtements vont du XS au XL et nos maillots de bain du 34 au 42. Mesurez-vous à même la peau et comparez avec le tableau ci-dessous ; entre deux tailles, prenez la plus grande pour les coupes ajustées."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Et pour les sandales ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les Sandales Camargue taillent normalement, du 36 au 41. Si vous avez le pied large, prenez une pointure au-dessus."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://vibe-du-sud.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://vibe-du-sud.fr/contact/"
+          }
+        ]
+      }
+    ]
+  },
+  "mentions-legales": {
+    "fichier": "mentions-legales/index.html",
+    "titre": "Mentions légales | Vibe du Sud",
+    "description": "Mentions légales du site vibe-du-sud.fr : éditeur, hébergeur, propriété intellectuelle et médiation de la consommation.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonique": true,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": null,
+    "enteteTransparente": false,
+    "donneesStructurees": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://vibe-du-sud.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mentions légales",
+            "item": "https://vibe-du-sud.fr/mentions-legales/"
+          }
+        ]
+      }
+    ]
+  },
+  "politique-confidentialite": {
+    "fichier": "politique-confidentialite/index.html",
+    "titre": "Politique de confidentialité | Vibe du Sud",
+    "description": "Données personnelles collectées par Vibe du Sud, finalités, durées de conservation, stockage local du panier et exercice de vos droits (RGPD).",
+    "robots": "index, follow, max-image-preview:large",
+    "canonique": true,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": null,
+    "enteteTransparente": false,
+    "donneesStructurees": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://vibe-du-sud.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Politique de confidentialité",
+            "item": "https://vibe-du-sud.fr/politique-confidentialite/"
+          }
+        ]
+      }
+    ]
+  }
+}
