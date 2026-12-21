@@ -72,8 +72,9 @@ npm install
 | Commande          | Rôle                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------ |
 | `npm run dev`     | Compile, puis ouvre le site sur http://localhost:8080 et recompile à chaque modification.  |
-| `npm run build`   | Compile `style.min.css` et `main.min.js`, puis génère les 58 pages HTML et le `sitemap.xml` à partir de `src/`. |
+| `npm run build`   | Compile `style.min.css` et `main.min.js`, puis génère les 59 pages HTML, le `sitemap.xml` et l'index de recherche (`assets/recherche.json`) à partir de `src/`. |
 | `npm run verifier` | Contrôle les pages générées : adresses conservées, liens, images, prix et tailles, SEO, éléments du panier. |
+| `npm test`        | Tests automatiques (recherche tolérante, sur les vrais produits).                          |
 | `npm run images`  | Optimise les photos de `src/img-originales/` vers `public/assets/img/`.                     |
 | `npm run format`  | Met en forme le SCSS et le JavaScript (Prettier).                                          |
 
@@ -106,6 +107,16 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 1. Déposez sa photo (format portrait 3:4, JPEG, PNG ou WebP) dans `src/img-originales/portrait/`, nommée comme le produit : `robe-cassis.jpg`. Lancez `npm run images`.
 2. Ajoutez-le dans `src/donnees/produits.json` (nouvel `id` et `sku`, `slug` identique au nom de la photo).
 3. `npm run build`, puis `npm run verifier`.
+
+**Champs facultatifs d'un produit** :
+
+- `teintes` : familles de couleur pour le filtre « Couleur » (bleu, blanc, rose, jaune, vert, lavande, naturel). Les matières du filtre sont déduites de `matiere`.
+- `vueSurvol` : nom de base d'une deuxième photo du **même article**, affichée au survol des cartes (ex. `robe-calanque-dos` pour `robe-calanque-dos-480w.webp` et `-896w.webp`).
+- `photos` : vues supplémentaires de la fiche, `[{ "vue": "dos", "alt": "Robe Calanque vue de dos" }]` pour `robe-calanque-dos-896w.webp`.
+
+**Fiches produits** : la nouvelle fiche « Riviera » est d'abord appliquée aux trois fiches listées dans `PILOTES` (`src/gabarits/fiche-produit.mjs`) ; les autres gardent l'ancienne jusqu'à validation.
+
+**Panier** : le navigateur ne garde que l'identifiant, la taille et la quantité ; prix, nom et photo sont relus dans le catalogue intégré aux pages. Un prix modifié dans le stockage du navigateur n'a donc aucun effet.
 
 **Remplacer une photo** : les photos sont gardées un an en cache par les navigateurs. Donnez un **nouveau nom** à la nouvelle photo plutôt que d'écraser l'ancienne.
 
