@@ -1,0 +1,468 @@
+// Fiche produit « Riviera » : galerie à gauche, achat collant à droite ; carrousel tactile et barre d'achat sur mobile.
+@use '../base/variables' as *;
+
+.fiche-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 24px var(--gutter) clamp(72px, 9vw, 120px);
+  > .breadcrumb {
+    padding: 0 0 20px;
+  }
+}
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  @media (max-width: $tablette) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+// ---------- Galerie ----------
+.fiche__galerie {
+  position: relative;
+  @media (max-width: $tablette) {
+    margin: 0 calc(var(--gutter) * -1);
+  }
+}
+.fiche__vues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  list-style: none;
+  > :first-child,
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: $tablette) {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    > * {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+  }
+}
+.fiche__zoom {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--pierre);
+  cursor: zoom-in;
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: scale 1.2s var(--ease-out);
+  }
+  @media (hover: hover) {
+    &:hover img {
+      scale: 1.03;
+    }
+  }
+}
+.fiche__compteur {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px 10px;
+  background: rgba(250, 245, 235, 0.9);
+  font-size: var(--t-mini);
+  font-weight: 600;
+  @media (min-width: ($tablette + 1)) {
+    display: none;
+  }
+}
+
+// ---------- Informations et achat ----------
+.fiche__colle {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+.fiche__surtitre {
+  margin-bottom: 12px;
+  font-size: var(--t-petit);
+  color: var(--gris);
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  span {
+    color: var(--terracotta-texte);
+    font-weight: 600;
+  }
+}
+.fiche__nom {
+  font-size: var(--t-1);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.fiche__prix {
+  margin: 14px 0 20px;
+  font-size: 1.25rem;
+}
+.fiche__description {
+  max-width: 34rem;
+  color: var(--gris);
+  line-height: 1.65;
+}
+.fiche__achat {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--filet);
+}
+.fiche__coloris,
+.fiche__unique {
+  font-size: var(--t-petit);
+}
+.fiche__legende-texte,
+.fiche__legende > span {
+  margin-right: 8px;
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fiche__tailles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.fiche__legende {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.fiche__guide {
+  min-height: 44px;
+  font-size: var(--t-petit);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fiche__options-taille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+}
+.fiche__taille {
+  position: relative;
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  span {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border: 1px solid var(--filet);
+    font-size: var(--t-petit);
+    font-weight: 600;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  &:hover span {
+    border-color: var(--charbon);
+  }
+  input:checked + span {
+    background: var(--charbon);
+    border-color: var(--charbon);
+    color: var(--ivoire);
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--bleu-calanque);
+    outline-offset: 2px;
+  }
+}
+.fiche__tailles .field-error {
+  color: #a3341f;
+  font-size: var(--t-petit);
+}
+.fiche__dispo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-petit);
+}
+.fiche__point {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f7a4a;
+}
+.fiche__simule {
+  color: var(--gris);
+}
+.fiche__boutons {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.fiche__ajouter {
+  width: 100%;
+}
+.fiche__fav {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--charbon);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+  &:hover {
+    background: var(--pierre);
+  }
+  &[aria-pressed='true'] {
+    color: var(--terracotta-texte);
+    .icon--coeur {
+      fill: currentColor;
+    }
+  }
+  &.is-pulse .icon--coeur {
+    transform: scale(1.25);
+  }
+}
+.fiche__reassurance {
+  color: var(--gris);
+  font-size: var(--t-mini);
+  line-height: 1.6;
+}
+.fiche__details {
+  margin-top: 28px;
+  border-top: 1px solid var(--filet);
+  details {
+    border-bottom: 1px solid var(--filet);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: var(--t-petit);
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      transition: rotate 0.3s var(--ease-out);
+    }
+  }
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+  p {
+    padding-bottom: 18px;
+    color: var(--gris);
+    font-size: var(--t-petit);
+    line-height: 1.65;
+  }
+  a {
+    color: var(--charbon);
+    text-decoration: underline;
+  }
+}
+
+// ---------- Suites : compléter le look, vous aimerez aussi ----------
+.fiche-suite {
+  padding-top: clamp(72px, 9vw, 120px);
+}
+
+// ---------- Barre d'achat mobile ----------
+.achat-mobile {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+  background: var(--ivoire);
+  border-top: 1px solid var(--filet);
+  box-shadow: 0 -8px 24px -16px rgba(37, 35, 31, 0.3);
+  animation: achat-monte 0.3s var(--ease-out);
+  &[hidden] {
+    display: none;
+  }
+  .btn {
+    flex: none;
+    min-height: 48px;
+  }
+}
+.achat-mobile__texte {
+  display: grid;
+  min-width: 0;
+  font-size: var(--t-petit);
+  span {
+    overflow: hidden;
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+@keyframes achat-monte {
+  from {
+    translate: 0 100%;
+  }
+}
+
+// ---------- Guide des tailles ----------
+.dialog.dialog--guide {
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  background: var(--ivoire);
+  &[open] {
+    animation: fade-in 0.25s;
+  }
+}
+.guide {
+  padding: 0 28px 28px;
+  @media (max-width: $mobile) {
+    padding: 0 18px 22px;
+  }
+}
+.guide__entete {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  margin-bottom: 8px;
+  .dialog__close {
+    top: 50%;
+    right: -8px;
+    translate: 0 -50%;
+    background: transparent;
+  }
+}
+.guide__titre {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+.guide__demo {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: var(--pierre);
+  font-size: var(--t-petit);
+}
+.guide__tableau {
+  overflow-x: auto;
+  &:focus-visible {
+    outline: 2px solid var(--bleu-calanque);
+  }
+  .size-table {
+    width: 100%;
+    font-size: var(--t-petit);
+    caption {
+      margin-bottom: 8px;
+      text-align: left;
+      color: var(--gris);
+    }
+    th,
+    td {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--filet);
+      text-align: left;
+    }
+    td {
+      white-space: nowrap;
+    }
+    thead th {
+      vertical-align: bottom;
+      font-size: var(--t-mini);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+  }
+}
+.guide__sous-titre {
+  margin: 24px 0 10px;
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+.guide__mesures {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  font-size: var(--t-petit);
+}
+.guide__conseil {
+  margin-top: 16px;
+  color: var(--gris);
+  font-size: var(--t-petit);
+}
+
+// ---------- Zoom ----------
+.dialog.dialog--zoom {
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: var(--ivoire);
+  .dialog__close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    background: var(--ivoire);
+  }
+}
+.zoom {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  cursor: crosshair;
+  scrollbar-width: none;
+  img {
+    display: block;
+    width: max(100%, 1100px);
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+.zoom__aide {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  padding: 6px 12px;
+  background: rgba(250, 245, 235, 0.92);
+  font-size: var(--t-mini);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achat-mobile {
+    animation: none;
+  }
+}

@@ -1,5 +1,9 @@
-// Gabarit unique des 43 fiches produits.
+// Gabarit des 43 fiches produits.
+// Fiche « Riviera » : d'abord sur trois fiches pilotes (PILOTES) ; les autres gardent l'ancienne fiche jusqu'à validation.
 import { SITE, echapper, prix, img, urlProduit, altProduit, carteProduit, filAriane, filArianeHtml, miseEnPage } from './commun.mjs';
+import { guideTailles } from './guide-tailles.mjs';
+
+const PILOTES = new Set(['robe-calanque', 'maillot-pampelonne', 'sandales-camargue']);
 
 const ENTRETIEN = {
   'maillots-de-bain': 'Rincer à l’eau claire après chaque baignade, lavage à la main, séchage à l’ombre.',
@@ -59,6 +63,7 @@ function donneesProduit(p, cat) {
 }
 
 export function ficheProduit(p, ctx) {
+  if (PILOTES.has(p.slug)) return ficheRiviera(p, ctx);
   const cat = ctx.categories.find((c) => c.slug === p.categorie);
   const url = urlProduit(p);
   const etapes = [['Accueil', '/'], ['Boutique', '/boutique/'], [cat.nom, `/boutique/${cat.slug}/`], [p.nom, url]];
@@ -143,5 +148,153 @@ ${associes.map((x) => carteProduit(x, ctx)).join('\n')}
         </div>
       </section>
       </div>`;
+  return miseEnPage(page, contenu, ctx);
+}
+
+// ---------- Fiche « Riviera » ----------
+
+// Compléter le look : catégories qui s'associent naturellement à chaque famille
+const ASSOCIATIONS = {
+  robes: ['sacs', 'accessoires'],
+  hauts: ['jupes-et-shorts', 'pantalons', 'sacs'],
+  'jupes-et-shorts': ['hauts', 'sacs', 'accessoires'],
+  pantalons: ['hauts', 'sacs', 'accessoires'],
+  'maillots-de-bain': ['accessoires', 'sacs'],
+  sacs: ['robes', 'accessoires'],
+  accessoires: ['robes', 'sacs'],
+};
+// Trois pièces de catégories complémentaires, choisies par affinité de couleur (même teinte, ou tons naturels qui vont avec tout)
+export function completerLeLook(p, produits) {
+  const score = (x) => (x.teintes.some((t) => p.teintes.includes(t)) ? 2 : 0) + (x.teintes.includes('naturel') ? 1 : 0);
+  const parCat = ASSOCIATIONS[p.categorie].map((c) =>
+    produits.filter((x) => x.categorie === c && x !== p).sort((a, b) => score(b) - score(a) || produits.indexOf(a) - produits.indexOf(b)),
+  );
+  const choix = [];
+  for (let rang = 0; choix.length < 3 && parCat.some((l) => l[rang]); rang++) for (const l of parCat) if (l[rang] && choix.length < 3) choix.push(l[rang]);
+  return choix;
+}
+
+const vues = (p) => [{ base: p.slug, alt: altProduit(p) }, ...(p.photos || []).map((v) => ({ base: `${p.slug}-${v.vue}`, alt: v.alt }))];
+
+function ficheRiviera(p, ctx) {
+  const cat = ctx.categories.find((c) => c.slug === p.categorie);
+  const url = urlProduit(p);
+  const etapes = [['Accueil', '/'], ['Boutique', '/boutique/'], [cat.nom, `/boutique/${cat.slug}/`], [p.nom, url]];
+  const mot = p.categorie === 'accessoires' ? 'pointure' : 'taille';
+  const Mot = mot[0].toUpperCase() + mot.slice(1);
+  const unique = p.tailles[0] === 'Taille unique';
+  const guide = guideTailles(p);
+  const images = vues(p);
+  const nom = echapper(p.nom);
+  const tailles = '(max-width: 1020px) 100vw, 56vw';
+  const memeCat = ctx.produits.filter((x) => x.categorie === p.categorie);
+  const rang = memeCat.indexOf(p);
+  const aimerez = [1, 2, 3, 4].map((k) => memeCat[(rang + k) % memeCat.length]).filter((x, i, l) => x !== p && l.indexOf(x) === i);
+  const look = completerLeLook(p, ctx.produits);
+  const page = {
+    url,
+    titre: `${p.nom} · ${p.matiere} | Vibe du Sud`,
+    description: p.metaDescription,
+    ogType: 'product',
+    ogImage: SITE + img(p.slug, 896),
+    prechargerImage: { href: img(p.slug, 896), srcset: `${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w`, sizes: tailles },
+    donneesStructurees: [donneesProduit(p, cat), filAriane(etapes)],
+  };
+  const choixTaille = unique
+    ? '              <p class="fiche__unique">Taille unique</p>'
+    : `              <fieldset class="fiche__tailles">
+                <legend class="fiche__legende"><span>${Mot}</span>${guide ? `<button type="button" class="fiche__guide" data-guide-ouvrir aria-haspopup="dialog" aria-controls="guide-tailles">Guide des ${mot}s</button>` : ''}</legend>
+                <div class="fiche__options-taille">
+${p.tailles.map((t) => `                  <label class="fiche__taille"><input type="radio" name="taille" value="${t}"><span>${t}</span></label>`).join('\n')}
+                </div>
+                <p class="field-error" role="alert" data-size-error hidden>Choisissez une ${mot} pour ajouter cette pièce au panier.</p>
+              </fieldset>`;
+  const contenu = `      <div class="fiche-page">
+${filArianeHtml(etapes)}
+        <article class="fiche">
+          <div class="fiche__galerie" data-galerie>
+            <ul class="fiche__vues" data-galerie-vues aria-label="Photos de ${nom}">
+${images
+  .map(
+    (v, i) => `              <li class="fiche__vue">
+                <button type="button" class="fiche__zoom" data-zoom="${img(v.base, 896)}" aria-label="Agrandir la photo ${i + 1} sur ${images.length}">
+                  <img src="${img(v.base, 896)}" srcset="${img(v.base, 480)} 480w, ${img(v.base, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="${echapper(v.alt)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+                </button>
+              </li>`,
+  )
+  .join('\n')}
+            </ul>
+${images.length > 1 ? `            <p class="fiche__compteur" aria-hidden="true"><span data-galerie-position>1</span> / ${images.length}</p>\n` : ''}          </div>
+
+          <div class="fiche__infos">
+            <div class="fiche__colle">
+              <p class="fiche__surtitre"><a href="/boutique/${cat.slug}/">${echapper(cat.nom)}</a>${p.nouveau ? ' · <span>Nouveau</span>' : ''}</p>
+              <h1 class="fiche__nom title-display">${nom}</h1>
+              <p class="fiche__prix">${prix(p.prix)}</p>
+              <p class="fiche__description">${echapper(p.description)}</p>
+
+              <form class="fiche__achat" data-product-form data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}">
+                <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> ${echapper(p.coloris)}</p>
+${choixTaille}
+                <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>
+                <div class="fiche__boutons">
+                  <button type="submit" class="btn btn--dark fiche__ajouter" data-ajouter-principal>Ajouter au panier</button>
+                  <button type="button" class="fiche__fav" data-fav="${p.slug}" aria-pressed="false" aria-label="Ajouter ${nom} aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+                </div>
+                <p class="fiche__reassurance">Livraison offerte dès 80 € · Retours sous 30 jours · Boutique de démonstration : aucun paiement réel</p>
+              </form>
+
+              <div class="fiche__details">
+                <details open>
+                  <summary>Matière et entretien</summary>
+                  <p><strong>${echapper(p.matiere)}.</strong> ${ENTRETIEN[p.categorie] || 'Lavage délicat à 30 °C, séchage à plat, repassage doux sur l’envers.'}</p>
+                </details>
+                <details>
+                  <summary>Livraison et retours</summary>
+                  <p>Livraison offerte dès 80 € d’achat, 4,90 € en dessous, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. Conditions de démonstration : aucune commande n’est réellement expédiée. <a href="/contact/#livraison">Tous les détails</a></p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <section class="fiche-suite" aria-labelledby="look-titre">
+          <header class="entete-section">
+            <h2 id="look-titre" class="entete-section__titre title-display">Compléter <em>le look</em></h2>
+          </header>
+          <div class="product-grid reveal-groupe">
+${look.map((x) => carteProduit(x, ctx)).join('\n')}
+          </div>
+        </section>
+
+        <section class="fiche-suite" aria-labelledby="aimerez-titre">
+          <header class="entete-section">
+            <h2 id="aimerez-titre" class="entete-section__titre title-display">Vous aimerez <em>aussi</em></h2>
+            <a class="lien-fleche" href="/boutique/${cat.slug}/">Toute la catégorie ${echapper(cat.nom)}</a>
+          </header>
+          <div class="product-grid product-grid--4 reveal-groupe">
+${aimerez.map((x) => carteProduit(x, ctx)).join('\n')}
+          </div>
+        </section>
+      </div>
+
+      <div class="achat-mobile" data-achat-mobile hidden>
+        <p class="achat-mobile__texte"><span>${nom}</span> ${prix(p.prix)}</p>
+        <button type="button" class="btn btn--dark" data-achat-mobile-bouton>Ajouter au panier</button>
+      </div>
+
+${guide ? `      <dialog class="dialog dialog--guide" id="guide-tailles" aria-labelledby="guide-titre">
+        <div class="guide">
+          <header class="guide__entete">
+            <h2 id="guide-titre" class="guide__titre">Guide des ${mot}s</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer le guide"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+${guide}
+        </div>
+      </dialog>\n` : ''}      <dialog class="dialog dialog--zoom" id="zoom-photo" aria-label="Photo agrandie de ${nom}">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la photo"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        <div class="zoom" data-zoom-cadre><img data-zoom-image alt="" width="896" height="1200"></div>
+        <p class="zoom__aide">Déplacez la souris ou faites glisser pour explorer la matière.</p>
+      </dialog>`;
   return miseEnPage(page, contenu, ctx);
 }

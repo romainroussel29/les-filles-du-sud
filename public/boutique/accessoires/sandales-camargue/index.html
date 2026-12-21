@@ -25,10 +25,10 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/sandales-camargue-896w.webp" imagesrcset="/assets/img/sandales-camargue-480w.webp 480w, /assets/img/sandales-camargue-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 640px" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=52bc6a44">
+    <link rel="preload" as="image" href="/assets/img/sandales-camargue-896w.webp" imagesrcset="/assets/img/sandales-camargue-480w.webp 480w, /assets/img/sandales-camargue-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 56vw" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=3c6eddf5">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=3bd73f1b" defer></script>
+    <script src="/assets/js/main.min.js?v=38b54340" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Product",
@@ -183,7 +183,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="fiche-page">
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -192,61 +192,120 @@
           <li><span aria-current="page">Sandales Camargue</span></li>
         </ol>
       </nav>
-
-      <article class="product-detail">
-        <div class="product-detail__media">
-          <img class="media" src="/assets/img/sandales-camargue-896w.webp" srcset="/assets/img/sandales-camargue-480w.webp 480w, /assets/img/sandales-camargue-896w.webp 896w" sizes="(max-width: 1020px) 100vw, 640px" width="896" height="1200" alt="Sandales Camargue, cuir naturel — Cuir tanné végétal" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="product-detail__info">
-          <p class="product-detail__category"><a href="/boutique/accessoires/">Accessoires</a></p>
-          <h1 class="product-detail__name title-wide">Sandales Camargue</h1>
-          <div class="product-detail__badges">
-            <p class="product-detail__price">69,00 €</p>
+        <article class="fiche">
+          <div class="fiche__galerie" data-galerie>
+            <ul class="fiche__vues" data-galerie-vues aria-label="Photos de Sandales Camargue">
+              <li class="fiche__vue">
+                <button type="button" class="fiche__zoom" data-zoom="/assets/img/sandales-camargue-896w.webp" aria-label="Agrandir la photo 1 sur 1">
+                  <img src="/assets/img/sandales-camargue-896w.webp" srcset="/assets/img/sandales-camargue-480w.webp 480w, /assets/img/sandales-camargue-896w.webp 896w" sizes="(max-width: 1020px) 100vw, 56vw" width="896" height="1200" alt="Sandales Camargue, cuir naturel — Cuir tanné végétal" fetchpriority="high" decoding="async">
+                </button>
+              </li>
+            </ul>
           </div>
-          <p class="product-detail__description">Sandales plates à deux brides en cuir naturel, qui se patinent avec l’été.</p>
-          <p class="product-detail__color">Coloris : Cuir naturel</p>
-          <p class="product-detail__status">En stock, expédié sous 24 h ouvrées.</p>
 
-          <form class="product-detail__form" data-product-form data-id="43" data-name="Sandales Camargue" data-price="69" data-color="Cuir naturel" data-image="/assets/img/sandales-camargue-480w.webp" data-url="/boutique/accessoires/sandales-camargue/" data-sizes="36|37|38|39|40|41">
-            <fieldset class="size-picker">
-              <legend>Pointure</legend>
-              <div class="size-picker__list">
-                <label class="size-picker__option"><input type="radio" name="taille" value="36">36</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="37">37</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="38">38</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="39">39</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="40">40</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="41">41</label>
+          <div class="fiche__infos">
+            <div class="fiche__colle">
+              <p class="fiche__surtitre"><a href="/boutique/accessoires/">Accessoires</a></p>
+              <h1 class="fiche__nom title-display">Sandales Camargue</h1>
+              <p class="fiche__prix">69,00 €</p>
+              <p class="fiche__description">Sandales plates à deux brides en cuir naturel, qui se patinent avec l’été.</p>
+
+              <form class="fiche__achat" data-product-form data-id="43" data-name="Sandales Camargue" data-price="69" data-color="Cuir naturel" data-image="/assets/img/sandales-camargue-480w.webp" data-url="/boutique/accessoires/sandales-camargue/" data-sizes="36|37|38|39|40|41">
+                <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> Cuir naturel</p>
+              <fieldset class="fiche__tailles">
+                <legend class="fiche__legende"><span>Pointure</span><button type="button" class="fiche__guide" data-guide-ouvrir aria-haspopup="dialog" aria-controls="guide-tailles">Guide des pointures</button></legend>
+                <div class="fiche__options-taille">
+                  <label class="fiche__taille"><input type="radio" name="taille" value="36"><span>36</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="37"><span>37</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="38"><span>38</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="39"><span>39</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="40"><span>40</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="41"><span>41</span></label>
+                </div>
+                <p class="field-error" role="alert" data-size-error hidden>Choisissez une pointure pour ajouter cette pièce au panier.</p>
+              </fieldset>
+                <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>
+                <div class="fiche__boutons">
+                  <button type="submit" class="btn btn--dark fiche__ajouter" data-ajouter-principal>Ajouter au panier</button>
+                  <button type="button" class="fiche__fav" data-fav="sandales-camargue" aria-pressed="false" aria-label="Ajouter Sandales Camargue aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+                </div>
+                <p class="fiche__reassurance">Livraison offerte dès 80 € · Retours sous 30 jours · Boutique de démonstration : aucun paiement réel</p>
+              </form>
+
+              <div class="fiche__details">
+                <details open>
+                  <summary>Matière et entretien</summary>
+                  <p><strong>Cuir tanné végétal.</strong> Ranger à l’abri de l’humidité ; essuyer avec un chiffon doux et sec.</p>
+                </details>
+                <details>
+                  <summary>Livraison et retours</summary>
+                  <p>Livraison offerte dès 80 € d’achat, 4,90 € en dessous, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. Conditions de démonstration : aucune commande n’est réellement expédiée. <a href="/contact/#livraison">Tous les détails</a></p>
+                </details>
               </div>
-              <p class="field-error" role="alert" data-size-error hidden>Choisissez une pointure pour ajouter cette pièce au panier.</p>
-            </fieldset>
-            <button type="submit" class="btn btn--dark btn--block">Ajouter au panier, 69,00 €</button>
-          </form>
-
-          <div class="product-detail__more">
-            <details open>
-              <summary>Matière et entretien</summary>
-              <p>Cuir tanné végétal. Ranger à l’abri de l’humidité ; essuyer avec un chiffon doux et sec.</p>
-            </details>
-            <details>
-              <summary>Fabrication</summary>
-              <p>Sélectionné et dessiné à Marseille, produit en petite série.</p>
-            </details>
-            <details>
-              <summary>Livraison et retours</summary>
-              <p>Livraison offerte dès 80 € d’achat, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. <a href="/contact/#livraison">Tous les détails</a></p>
-            </details>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <section class="section related" aria-labelledby="related-title">
-        <header class="section-header">
-          <p class="eyebrow">Accessoires</p>
-          <h2 id="related-title" class="section-title title-display">Vous aimerez aussi</h2>
-        </header>
-        <div class="product-grid">
+        <section class="fiche-suite" aria-labelledby="look-titre">
+          <header class="entete-section">
+            <h2 id="look-titre" class="entete-section__titre title-display">Compléter <em>le look</em></h2>
+          </header>
+          <div class="product-grid reveal-groupe">
+          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes" data-categorie="robes" data-teintes="bleu" data-matieres="lin" data-nouveau>
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-calanque/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="lazy" decoding="async">
+
+              </a>
+              <span class="product-card__badge">Nouveau</span>
+              <button type="button" class="product-card__fav" data-fav="robe-calanque" aria-pressed="false" aria-label="Ajouter Robe Calanque aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Calanque" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-calanque/">Robe Calanque</a></h3>
+              <p class="product-card__price">89,00 €</p>
+            </div>
+            <p class="product-card__meta">Bleu calanque · 5 tailles</p>
+          </article>
+          <article class="product-card" data-product-card data-id="31" data-name="Panier Marché d’Aix" data-price="49" data-color="Raphia naturel" data-image="/assets/img/panier-marche-d-aix-480w.webp" data-url="/boutique/sacs/panier-marche-d-aix/" data-sizes="Taille unique" data-search="Panier Marché d’Aix Raphia naturel Raphia tressé main Sacs" data-categorie="sacs" data-teintes="naturel" data-matieres="raphia">
+            <div class="product-card__media">
+              <a href="/boutique/sacs/panier-marche-d-aix/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/panier-marche-d-aix-896w.webp" srcset="/assets/img/panier-marche-d-aix-480w.webp 480w, /assets/img/panier-marche-d-aix-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Panier Marché d’Aix, raphia naturel — Raphia tressé main" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="panier-marche-d-aix" aria-pressed="false" aria-label="Ajouter Panier Marché d’Aix aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Panier Marché d’Aix au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/sacs/panier-marche-d-aix/">Panier Marché d’Aix</a></h3>
+              <p class="product-card__price">49,00 €</p>
+            </div>
+            <p class="product-card__meta">Raphia naturel · Taille unique</p>
+          </article>
+          <article class="product-card" data-product-card data-id="2" data-name="Robe Cassis" data-price="69" data-color="Vichy framboise" data-image="/assets/img/robe-cassis-480w.webp" data-url="/boutique/robes/robe-cassis/" data-sizes="XS|S|M|L|XL" data-search="Robe Cassis Vichy framboise 100 % coton Robes" data-categorie="robes" data-teintes="rose" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-cassis/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-cassis-896w.webp" srcset="/assets/img/robe-cassis-480w.webp 480w, /assets/img/robe-cassis-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Cassis, vichy framboise — 100 % coton" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="robe-cassis" aria-pressed="false" aria-label="Ajouter Robe Cassis aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Cassis" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-cassis/">Robe Cassis</a></h3>
+              <p class="product-card__price">69,00 €</p>
+            </div>
+            <p class="product-card__meta">Vichy framboise · 5 tailles</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="fiche-suite" aria-labelledby="aimerez-titre">
+          <header class="entete-section">
+            <h2 id="aimerez-titre" class="entete-section__titre title-display">Vous aimerez <em>aussi</em></h2>
+            <a class="lien-fleche" href="/boutique/accessoires/">Toute la catégorie Accessoires</a>
+          </header>
+          <div class="product-grid product-grid--4 reveal-groupe">
           <article class="product-card" data-product-card data-id="37" data-name="Capeline Soleil" data-price="45" data-color="Paille et ruban rose" data-image="/assets/img/capeline-soleil-480w.webp" data-url="/boutique/accessoires/capeline-soleil/" data-sizes="Taille unique" data-search="Capeline Soleil Paille et ruban rose Paille naturelle Accessoires" data-categorie="accessoires" data-teintes="rose naturel" data-matieres="raphia">
             <div class="product-card__media">
               <a href="/boutique/accessoires/capeline-soleil/" class="product-card__image" tabindex="-1" aria-hidden="true">
@@ -292,12 +351,63 @@
             </div>
             <p class="product-card__meta">Ciel fleuri · Taille unique</p>
           </article>
-        </div>
-        <div class="section__actions">
-          <a href="/boutique/accessoires/" class="btn btn--gradient">Voir toute la catégorie Accessoires</a>
-        </div>
-      </section>
+          <article class="product-card" data-product-card data-id="40" data-name="Foulard Calisson" data-price="25" data-color="Vichy jaune" data-image="/assets/img/foulard-calisson-480w.webp" data-url="/boutique/accessoires/foulard-calisson/" data-sizes="Taille unique" data-search="Foulard Calisson Vichy jaune 100 % coton Accessoires" data-categorie="accessoires" data-teintes="jaune" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/accessoires/foulard-calisson/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/foulard-calisson-896w.webp" srcset="/assets/img/foulard-calisson-480w.webp 480w, /assets/img/foulard-calisson-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Calisson, vichy jaune — 100 % coton" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="foulard-calisson" aria-pressed="false" aria-label="Ajouter Foulard Calisson aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Foulard Calisson au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/accessoires/foulard-calisson/">Foulard Calisson</a></h3>
+              <p class="product-card__price">25,00 €</p>
+            </div>
+            <p class="product-card__meta">Vichy jaune · Taille unique</p>
+          </article>
+          </div>
+        </section>
       </div>
+
+      <div class="achat-mobile" data-achat-mobile hidden>
+        <p class="achat-mobile__texte"><span>Sandales Camargue</span> 69,00 €</p>
+        <button type="button" class="btn btn--dark" data-achat-mobile-bouton>Ajouter au panier</button>
+      </div>
+
+      <dialog class="dialog dialog--guide" id="guide-tailles" aria-labelledby="guide-titre">
+        <div class="guide">
+          <header class="guide__entete">
+            <h2 id="guide-titre" class="guide__titre">Guide des pointures</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer le guide"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <p class="guide__demo">Mesures indicatives, données de démonstration.</p>
+          <div class="guide__tableau" tabindex="0" role="region" aria-label="Tableau des tailles, défilable">
+            <table class="size-table">
+              <caption>Pointures : correspondances et mesures du corps</caption>
+              <thead><tr><th scope="col">Pointure FR</th><th scope="col">Longueur du pied</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">36</th><td>22,8 cm</td></tr>
+                <tr><th scope="row">37</th><td>23,5 cm</td></tr>
+                <tr><th scope="row">38</th><td>24,1 cm</td></tr>
+                <tr><th scope="row">39</th><td>24,8 cm</td></tr>
+                <tr><th scope="row">40</th><td>25,5 cm</td></tr>
+                <tr><th scope="row">41</th><td>26,1 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="guide__sous-titre">Comment vous mesurer</h3>
+          <ul class="guide__mesures">
+            <li><strong>Longueur du pied</strong> : du talon au bout du plus long orteil.</li>
+          </ul>
+          <p class="guide__conseil">Mesurez votre pied en fin de journée, talon contre un mur. Pied large : prenez la pointure au-dessus.</p>
+        </div>
+      </dialog>
+      <dialog class="dialog dialog--zoom" id="zoom-photo" aria-label="Photo agrandie de Sandales Camargue">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la photo"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        <div class="zoom" data-zoom-cadre><img data-zoom-image alt="" width="896" height="1200"></div>
+        <p class="zoom__aide">Déplacez la souris ou faites glisser pour explorer la matière.</p>
+      </dialog>
     </main>
 
     <footer class="site-footer">
