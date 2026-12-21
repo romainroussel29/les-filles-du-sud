@@ -108,6 +108,61 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+// Accordéons sur mobile (src/js/modules/pied.js) ; ailleurs, simples titres
+.footer-nav__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: left;
+  &:disabled {
+    cursor: default;
+  }
+}
+.footer-nav__chevron {
+  display: none;
+}
+.footer-nav__titre:has([aria-expanded='false']) + .footer-nav__list {
+  display: none;
+}
+@media (max-width: $mobile) {
+  .footer-nav {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .footer-nav > div:not(.footer-nav__demo) {
+    border-bottom: 1px solid rgba(250, 245, 235, 0.16);
+  }
+  .footer-nav__titre:has(.footer-nav__bouton) {
+    margin: 0;
+  }
+  .footer-nav__bouton {
+    min-height: 56px;
+  }
+  .footer-nav__chevron {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s var(--ease-out);
+    [aria-expanded='true'] > & {
+      transform: translateY(2px) rotate(-135deg);
+    }
+  }
+  .footer-nav__titre + .footer-nav__list {
+    padding-bottom: 14px;
+  }
+  .footer-nav__demo {
+    padding-top: 28px;
+  }
+}
 .footer-nav__list a {
   display: inline-block;
   padding: 6px 0;

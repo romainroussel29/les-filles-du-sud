@@ -27,10 +27,11 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-calanque-marseille-1376w.webp" imagesrcset="/assets/img/femme-robe-lin-calanque-marseille-480w.webp 480w, /assets/img/femme-robe-lin-calanque-marseille-960w.webp 960w, /assets/img/femme-robe-lin-calanque-marseille-1376w.webp 1376w" imagesizes="(max-aspect-ratio: 1/1) 180vh, 100vw" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=1491232e">
+    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" imagesizes="100vw" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w" imagesizes="68vh" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=bce03f43" defer></script>
+    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -76,7 +77,7 @@
     <header class="site-header" data-transparent>
       <p class="site-header__annonce"><span class="site-header__livraison">Livraison offerte dès 80 €</span><span class="site-header__sep" aria-hidden="true">·</span><span class="site-header__demo">Boutique de démonstration Phénix Dev, aucun achat réel</span></p>
       <nav class="site-nav" aria-label="Navigation principale">
-        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg></button>
+        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon icon--menu" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg><svg class="icon icon--fermer" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
         <ul class="site-nav__links" id="menu-principal">
           <li><a href="/boutique/nouveautes/" class="site-nav__link">Nouveautés</a></li>
           <li class="site-nav__groupe">
@@ -109,37 +110,40 @@
         </a>
         <div class="site-nav__actions">
           <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg></a>
-          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg><span class="site-nav__count" data-fav-count hidden>0</span></a>
-          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#sac"></use></svg><span class="site-nav__count" data-cart-count hidden>0</span></button>
+          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg><span class="site-nav__count" data-fav-count hidden></span></a>
+          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#sac"></use></svg><span class="site-nav__count" data-cart-count hidden></span></button>
         </div>
       </nav>
     </header>
 
     <main id="contenu">
       <section class="hero" aria-labelledby="hero-titre">
-        <img class="hero__image" src="/assets/img/femme-robe-lin-calanque-marseille-1376w.webp" srcset="/assets/img/femme-robe-lin-calanque-marseille-480w.webp 480w, /assets/img/femme-robe-lin-calanque-marseille-960w.webp 960w, /assets/img/femme-robe-lin-calanque-marseille-1376w.webp 1376w" sizes="(max-aspect-ratio: 1/1) 180vh, 100vw" width="1376" height="768" alt="Femme en robe de lin bleue debout sur les rochers d’une calanque, face à la mer" fetchpriority="high" decoding="async">
+        <div class="hero__media" data-parallaxe>
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w" sizes="68vh">
+            <img class="hero__image" src="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" srcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" sizes="100vw" width="1672" height="941" alt="Femme en longue robe de lin bleu ciel sur les rochers d’une calanque, au-dessus d’une eau turquoise" fetchpriority="high" decoding="async">
+          </picture>
+          <!-- Vidéo à venir (courte, sans son) : décommenter et renseigner le fichier ; la photo reste affichée sur mobile, en mode économie de données et si les animations sont réduites.
+          <video class="hero__video" data-hero-video data-src="/assets/video/campagne-riviera.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          -->
+        </div>
         <div class="hero__contenu">
           <p class="eyebrow hero__surtitre">Collection été · Riviera</p>
-          <h1 id="hero-titre" class="hero__titre title-display">Le Sud <em>se porte.</em></h1>
+          <h1 id="hero-titre" class="hero__titre title-display"><span class="hero__ligne"><span>Le Sud</span></span> <em class="hero__ligne"><span>se porte.</span></em></h1>
           <p class="hero__texte">Des pièces légères, libres et solaires, inspirées de la Méditerranée.</p>
           <div class="hero__actions">
             <a class="btn btn--light" href="/boutique/">Découvrir la collection</a>
             <a class="btn btn--ghost" href="/boutique/nouveautes/">Voir les nouveautés</a>
           </div>
         </div>
-        <a class="hero__piece" href="/boutique/robes/robe-calanque/">
-          <img src="/assets/img/robe-calanque-480w.webp" width="480" height="643" alt="" loading="lazy" decoding="async">
-          <span><span class="eyebrow">À découvrir</span><strong>Robe Calanque</strong>Lin lavé · 89,00 €</span>
-        </a>
       </section>
 
       <section class="bloc-accueil" aria-labelledby="nouveautes-titre">
-        <header class="entete-section">
-          <p class="entete-section__numero" aria-hidden="true">01</p>
+        <header class="entete-section reveal">
           <h2 id="nouveautes-titre" class="entete-section__titre title-display">Les nouveautés <em>de l’été</em></h2>
           <a class="lien-fleche" href="/boutique/nouveautes/">Voir les 8 nouveautés</a>
         </header>
-        <div class="product-grid product-grid--4">
+        <div class="product-grid product-grid--4 reveal-groupe">
           <article class="product-card" data-product-card data-id="3" data-name="Robe Lavandin" data-price="95" data-color="Lavande fleurie" data-image="/assets/img/robe-lavandin-480w.webp" data-url="/boutique/robes/robe-lavandin/" data-sizes="XS|S|M|L|XL" data-search="Robe Lavandin Lavande fleurie Viscose écoresponsable Robes">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-lavandin/" class="product-card__image" tabindex="-1" aria-hidden="true">
@@ -204,29 +208,28 @@
       </section>
 
       <section class="bloc-accueil collections" aria-labelledby="collections-titre">
-        <header class="entete-section">
-          <p class="entete-section__numero" aria-hidden="true">02</p>
+        <header class="entete-section reveal">
           <h2 id="collections-titre" class="entete-section__titre title-display">Les <em>collections</em></h2>
           <a class="lien-fleche" href="/boutique/">Toute la collection</a>
         </header>
         <div class="collections__grille">
-          <a class="collection collection--robes" href="/boutique/robes/">
+          <a class="collection collection--robes reveal-masque" href="/boutique/robes/">
             <img src="/assets/img/robe-lin-champ-de-lavande-896w.webp" srcset="/assets/img/robe-lin-champ-de-lavande-480w.webp 480w, /assets/img/robe-lin-champ-de-lavande-896w.webp 896w" sizes="(max-width: 640px) 100vw, 50vw" width="896" height="1200" alt="Femme en robe de lin bleue dans un champ de lavande" loading="lazy" decoding="async">
             <span class="collection__legende"><span class="collection__nom">Robes</span><span class="collection__nombre">9 pièces</span></span>
           </a>
-          <a class="collection collection--maillots" href="/boutique/maillots-de-bain/">
+          <a class="collection collection--maillots reveal-masque" style="--reveal-delay: 120ms" href="/boutique/maillots-de-bain/">
             <img src="/assets/img/maillot-raye-crique-mediterranee-896w.webp" srcset="/assets/img/maillot-raye-crique-mediterranee-480w.webp 480w, /assets/img/maillot-raye-crique-mediterranee-896w.webp 896w" sizes="(max-width: 640px) 50vw, 25vw" width="896" height="1200" alt="Femme en maillot rayé assise sur les rochers d’une crique" loading="lazy" decoding="async">
             <span class="collection__legende"><span class="collection__nom">Maillots de bain</span><span class="collection__nombre">3 pièces</span></span>
           </a>
-          <a class="collection collection--sacs" href="/boutique/sacs/">
+          <a class="collection collection--sacs reveal-masque" style="--reveal-delay: 240ms" href="/boutique/sacs/">
             <img src="/assets/img/panier-raphia-place-du-village-896w.webp" srcset="/assets/img/panier-raphia-place-du-village-480w.webp 480w, /assets/img/panier-raphia-place-du-village-896w.webp 896w" sizes="(max-width: 640px) 50vw, 25vw" width="896" height="1200" alt="Panier en raphia rempli de citrons sur une place de village" loading="lazy" decoding="async">
             <span class="collection__legende"><span class="collection__nom">Sacs</span><span class="collection__nombre">6 pièces</span></span>
           </a>
-          <a class="collection collection--accessoires" href="/boutique/accessoires/">
+          <a class="collection collection--accessoires reveal-masque" style="--reveal-delay: 120ms" href="/boutique/accessoires/">
             <img src="/assets/img/creoles-lunettes-foulard-soleil-896w.webp" srcset="/assets/img/creoles-lunettes-foulard-soleil-480w.webp 480w, /assets/img/creoles-lunettes-foulard-soleil-896w.webp 896w" sizes="(max-width: 640px) 100vw, 33vw" width="896" height="1200" alt="Femme souriante portant des lunettes écaille et des créoles dorées au bord de la mer" loading="lazy" decoding="async">
             <span class="collection__legende"><span class="collection__nom">Accessoires</span><span class="collection__nombre">7 pièces</span></span>
           </a>
-          <nav class="collections__autres" aria-label="Autres catégories">
+          <nav class="collections__autres reveal" style="--reveal-delay: 240ms" aria-label="Autres catégories">
             <p class="eyebrow">Aussi dans la collection</p>
             <ul>
               <li><a href="/boutique/hauts/">Hauts <span>8</span></a></li>
@@ -238,18 +241,17 @@
       </section>
 
       <section class="bloc-accueil campagne" aria-labelledby="campagne-titre">
-        <figure class="campagne__principale">
-          <img src="/assets/img/amies-terrasse-village-provence-1376w.webp" srcset="/assets/img/amies-terrasse-village-provence-480w.webp 480w, /assets/img/amies-terrasse-village-provence-960w.webp 960w, /assets/img/amies-terrasse-village-provence-1376w.webp 1376w" sizes="(max-width: 1020px) 100vw, 62vw" width="1376" height="768" alt="Deux amies qui rient attablées en terrasse dans un village de pierre" loading="lazy" decoding="async">
+        <figure class="campagne__principale reveal-masque">
+          <div class="campagne__cadre"><img src="/assets/img/amies-terrasse-village-provence-1376w.webp" srcset="/assets/img/amies-terrasse-village-provence-480w.webp 480w, /assets/img/amies-terrasse-village-provence-960w.webp 960w, /assets/img/amies-terrasse-village-provence-1376w.webp 1376w" sizes="(max-width: 1020px) 100vw, 62vw" width="1376" height="768" alt="Deux amies qui rient attablées en terrasse dans un village de pierre" loading="lazy" decoding="async"></div>
           <figcaption>Soirée en terrasse</figcaption>
         </figure>
-        <div class="campagne__texte">
-          <p class="entete-section__numero" aria-hidden="true">03</p>
+        <div class="campagne__texte reveal" style="--reveal-delay: 150ms">
           <h2 id="campagne-titre" class="title-display">Un été <em>dans le Sud</em></h2>
           <p>Du marché du matin aux dîners qui s’étirent en terrasse : des pièces en lin, en coton et en raphia pensées pour vivre dehors.</p>
           <a class="lien-fleche" href="/boutique/robes/">Les robes de l’été</a>
         </div>
-        <figure class="campagne__secondaire">
-          <a href="/a-propos/">
+        <figure class="campagne__secondaire reveal-masque" style="--reveal-delay: 250ms">
+          <a class="campagne__cadre" href="/a-propos/" tabindex="-1" aria-hidden="true">
             <img src="/assets/img/atelier-couture-marseille-960w.webp" srcset="/assets/img/atelier-couture-marseille-480w.webp 480w, /assets/img/atelier-couture-marseille-960w.webp 960w" sizes="(max-width: 1020px) 100vw, 30vw" width="960" height="536" alt="Couturières dans un atelier lumineux, entourées de rouleaux de tissu" loading="lazy" decoding="async">
           </a>
           <figcaption><a class="lien-fleche" href="/a-propos/">L’atelier, à Marseille</a></figcaption>
@@ -274,8 +276,8 @@
 
         <nav class="footer-nav" aria-label="Pied de page">
           <div>
-            <h2 class="footer-nav__titre">La collection</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-collection">La collection<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-collection">
               <li><a href="/boutique/nouveautes/">Nouveautés</a></li>
               <li><a href="/boutique/robes/">Robes</a></li>
               <li><a href="/boutique/hauts/">Hauts</a></li>
@@ -287,8 +289,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Service client</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-service">Service client<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-service">
               <li><a href="/contact/#livraison">Livraison</a></li>
               <li><a href="/contact/#retours">Retours et échanges</a></li>
               <li><a href="/contact/#guide-des-tailles">Guide des tailles</a></li>
@@ -296,8 +298,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Notre univers</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-univers">Notre univers<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-univers">
               <li><a href="/a-propos/">Notre histoire</a></li>
               <li><a href="/favoris/">Vos favoris</a></li>
             </ul>

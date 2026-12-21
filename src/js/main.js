@@ -4,6 +4,8 @@
 
 import { initHeader } from './modules/header.js';
 import { initReveal } from './modules/reveal.js';
+import { initHero } from './modules/hero.js';
+import { initPied } from './modules/pied.js';
 import { initCart } from './modules/panier.js';
 import { initQuickAdd } from './modules/ajout-rapide.js';
 import { initFavoris } from './modules/favoris.js';
@@ -15,6 +17,8 @@ import { cleanUpLegacy } from './modules/nettoyage.js';
 
 initHeader();
 initReveal();
+initHero();
+initPied();
 initCart();
 initQuickAdd();
 initFavoris();

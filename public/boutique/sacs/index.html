@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=1491232e">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=bce03f43" defer></script>
+    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -112,7 +112,7 @@
     <header class="site-header">
       <p class="site-header__annonce"><span class="site-header__livraison">Livraison offerte dès 80 €</span><span class="site-header__sep" aria-hidden="true">·</span><span class="site-header__demo">Boutique de démonstration Phénix Dev, aucun achat réel</span></p>
       <nav class="site-nav" aria-label="Navigation principale">
-        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg></button>
+        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon icon--menu" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg><svg class="icon icon--fermer" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
         <ul class="site-nav__links" id="menu-principal">
           <li><a href="/boutique/nouveautes/" class="site-nav__link">Nouveautés</a></li>
           <li class="site-nav__groupe">
@@ -145,8 +145,8 @@
         </a>
         <div class="site-nav__actions">
           <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg></a>
-          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg><span class="site-nav__count" data-fav-count hidden>0</span></a>
-          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#sac"></use></svg><span class="site-nav__count" data-cart-count hidden>0</span></button>
+          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg><span class="site-nav__count" data-fav-count hidden></span></a>
+          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#sac"></use></svg><span class="site-nav__count" data-cart-count hidden></span></button>
         </div>
       </nav>
     </header>
@@ -310,8 +310,8 @@
 
         <nav class="footer-nav" aria-label="Pied de page">
           <div>
-            <h2 class="footer-nav__titre">La collection</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-collection">La collection<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-collection">
               <li><a href="/boutique/nouveautes/">Nouveautés</a></li>
               <li><a href="/boutique/robes/">Robes</a></li>
               <li><a href="/boutique/hauts/">Hauts</a></li>
@@ -323,8 +323,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Service client</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-service">Service client<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-service">
               <li><a href="/contact/#livraison">Livraison</a></li>
               <li><a href="/contact/#retours">Retours et échanges</a></li>
               <li><a href="/contact/#guide-des-tailles">Guide des tailles</a></li>
@@ -332,8 +332,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Notre univers</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-univers">Notre univers<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-univers">
               <li><a href="/a-propos/">Notre histoire</a></li>
               <li><a href="/favoris/">Vos favoris</a></li>
             </ul>

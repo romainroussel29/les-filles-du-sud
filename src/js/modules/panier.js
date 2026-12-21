@@ -3,7 +3,7 @@
 import { openCheckout } from './commande.js';
 import { FREE_SHIPPING_THRESHOLD } from './config.js';
 import { changeQuantity, getCart, subscribe } from './panier-store.js';
-import { escapeHtml, formatPrice, icon, pluralize, setupDialog } from './utils.js';
+import { escapeHtml, formatPrice, icon, majCompteur, pluralize, setupDialog } from './utils.js';
 
 let dialog = null;
 
@@ -19,8 +19,7 @@ export function closeCart() {
 
 function renderCounts({ count }) {
   for (const element of document.querySelectorAll('[data-cart-count]')) {
-    element.textContent = String(count);
-    element.hidden = count === 0;
+    majCompteur(element, count);
   }
   for (const button of document.querySelectorAll('[data-cart-open]')) {
     button.setAttribute('aria-label', `Ouvrir le panier, ${count} ${pluralize(count, 'article')}`);

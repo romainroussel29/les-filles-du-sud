@@ -21,7 +21,7 @@ const titres = new Map();
 const descriptions = new Map();
 let liens = 0;
 for (const f of pages) {
-  const t = fs.readFileSync(path.join(PUB, f), 'utf8');
+  const t = fs.readFileSync(path.join(PUB, f), 'utf8').replace(/<!--[\s\S]*?-->/g, ''); // les commentaires ne sont pas des liens
   const url = '/' + f.replace(/index\.html$/, '');
   const noindex = /<meta name="robots" content="noindex/.test(t);
 

@@ -69,7 +69,7 @@ ${ogImage === IMAGE_PARTAGE ? '    <meta property="og:image:width" content="1200
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-${pre ? `    <link rel="preload" as="image" href="${pre.href}" imagesrcset="${pre.srcset}" imagesizes="${pre.sizes}" fetchpriority="high">\n` : ''}    <link rel="stylesheet" href="/assets/css/style.min.css?v=${v.css}">
+${[pre, page.prechargerImageMobile].filter(Boolean).map((i) => `    <link rel="preload" as="image" href="${i.href}" imagesrcset="${i.srcset}" imagesizes="${i.sizes}"${i.media ? ` media="${i.media}"` : ''} fetchpriority="high">\n`).join('')}    <link rel="stylesheet" href="/assets/css/style.min.css?v=${v.css}">
     <script>document.documentElement.classList.add('js')</script>
     <script src="/assets/js/main.min.js?v=${v.js}" defer></script>
 ${(page.donneesStructurees || []).map((o) => '    ' + json(o)).join('\n')}
@@ -98,7 +98,7 @@ function entete(page, categories) {
   return `    <header class="site-header"${page.enteteTransparente ? ' data-transparent' : ''}>
       <p class="site-header__annonce"><span class="site-header__livraison">Livraison offerte dès 80 €</span><span class="site-header__sep" aria-hidden="true">·</span><span class="site-header__demo">Boutique de démonstration Phénix Dev, aucun achat réel</span></p>
       <nav class="site-nav" aria-label="Navigation principale">
-        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">${icone('menu')}</button>
+        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">${icone('menu', 'icon--menu')}${icone('fermer', 'icon--fermer')}</button>
         <ul class="site-nav__links" id="menu-principal">
           <li>${lien('/boutique/nouveautes/', 'Nouveautés')}</li>
           <li class="site-nav__groupe">
@@ -116,8 +116,8 @@ ${sousMenu}
         </a>
         <div class="site-nav__actions">
           <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher">${icone('recherche')}</a>
-          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"${actif('/favoris/')}>${icone('coeur', 'icon--coeur')}<span class="site-nav__count" data-fav-count hidden>0</span></a>
-          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier">${icone('sac')}<span class="site-nav__count" data-cart-count hidden>0</span></button>
+          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"${actif('/favoris/')}>${icone('coeur', 'icon--coeur')}<span class="site-nav__count" data-fav-count hidden></span></a>
+          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier">${icone('sac')}<span class="site-nav__count" data-cart-count hidden></span></button>
         </div>
       </nav>
     </header>`;
@@ -142,20 +142,20 @@ function pied(categories) {
 
         <nav class="footer-nav" aria-label="Pied de page">
           <div>
-            <h2 class="footer-nav__titre">La collection</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-collection">La collection<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-collection">
 ${liste([['/boutique/nouveautes/', 'Nouveautés'], ...categories.map((c) => [`/boutique/${c.slug}/`, echapper(c.nom)])])}
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Service client</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-service">Service client<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-service">
 ${liste([['/contact/#livraison', 'Livraison'], ['/contact/#retours', 'Retours et échanges'], ['/contact/#guide-des-tailles', 'Guide des tailles'], ['/contact/', 'Nous écrire']])}
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__titre">Notre univers</h2>
-            <ul class="footer-nav__list">
+            <h2 class="footer-nav__titre"><button type="button" class="footer-nav__bouton" data-accordeon aria-expanded="true" aria-controls="pied-univers">Notre univers<span class="footer-nav__chevron" aria-hidden="true"></span></button></h2>
+            <ul class="footer-nav__list" id="pied-univers">
 ${liste([['/a-propos/', 'Notre histoire'], ['/favoris/', 'Vos favoris']])}
             </ul>
           </div>

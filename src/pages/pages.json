@@ -20,9 +20,10 @@
     "ogType": "website",
     "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
     "prechargerImage": {
-      "href": "/assets/img/femme-robe-lin-calanque-marseille-1376w.webp",
-      "srcset": "/assets/img/femme-robe-lin-calanque-marseille-480w.webp 480w, /assets/img/femme-robe-lin-calanque-marseille-960w.webp 960w, /assets/img/femme-robe-lin-calanque-marseille-1376w.webp 1376w",
-      "sizes": "(max-aspect-ratio: 1/1) 180vh, 100vw"
+      "href": "/assets/img/femme-robe-lin-bleue-calanques-1376w.webp",
+      "srcset": "/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w",
+      "sizes": "100vw",
+      "media": "not all and (max-aspect-ratio: 4/5)"
     },
     "enteteTransparente": true,
     "donneesStructurees": [
@@ -65,7 +66,13 @@
           }
         ]
       }
-    ]
+    ],
+    "prechargerImageMobile": {
+      "href": "/assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp",
+      "srcset": "/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w",
+      "sizes": "68vh",
+      "media": "(max-aspect-ratio: 4/5)"
+    }
   },
   "a-propos": {
     "fichier": "a-propos/index.html",

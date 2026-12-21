@@ -1,9 +1,9 @@
-// Fait apparaître en douceur les éléments portant la classe « reveal » quand ils entrent dans l'écran.
+// Fait apparaître en douceur les éléments « reveal », « reveal-masque » (image) et « reveal-groupe » (cascade) quand ils entrent dans l'écran.
 
 import { prefersReducedMotion } from './utils.js';
 
 export function initReveal() {
-  const elements = document.querySelectorAll('.reveal');
+  const elements = document.querySelectorAll('.reveal, .reveal-masque, .reveal-groupe');
   if (!elements.length) return;
 
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) {

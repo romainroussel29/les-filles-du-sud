@@ -189,6 +189,15 @@ $annonce: 34px;
 .site-nav__toggle {
   display: none;
 }
+// Menu mobile ouvert : l'icône devient une croix de fermeture explicite
+.site-nav__toggle .icon--fermer,
+.site-nav__toggle[aria-expanded='true'] .icon--menu {
+  display: none;
+}
+.site-nav__toggle[aria-expanded='true'] .icon--fermer {
+  display: block;
+  animation: fade-in 0.25s;
+}
 
 // Logo
 .logo {

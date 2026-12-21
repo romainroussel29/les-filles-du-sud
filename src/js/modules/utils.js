@@ -39,3 +39,15 @@ export function setupDialog(dialog, onRequestClose = () => true) {
     close();
   });
 }
+
+// Met à jour un compteur de l'en-tête ; un léger battement signale un changement (pas au chargement)
+export function majCompteur(element, nombre) {
+  const avant = element.textContent;
+  element.textContent = String(nombre);
+  element.hidden = nombre === 0;
+  if (avant !== '' && avant !== String(nombre) && !prefersReducedMotion()) {
+    element.classList.remove('is-bump');
+    void element.offsetWidth; // relance l'animation
+    element.classList.add('is-bump');
+  }
+}

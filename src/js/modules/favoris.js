@@ -1,6 +1,8 @@
 // Favoris : liste d'envies sans compte, enregistrée dans le navigateur (localStorage) et synchronisée entre onglets.
 // On ne stocke que des identifiants de produits ; tout le reste est lu sur la page (source : src/donnees/produits.json).
 
+import { majCompteur } from './utils.js';
+
 const CLE = 'vds_favoris_v1';
 const SLUG = /^[a-z0-9-]{1,60}$/;
 
@@ -43,8 +45,7 @@ function afficher() {
     bouton.setAttribute('aria-label', `${actif ? 'Retirer' : 'Ajouter'} ${nomDe(bouton)} ${actif ? 'des' : 'aux'} favoris`);
   }
   for (const compteur of document.querySelectorAll('[data-fav-count]')) {
-    compteur.textContent = String(favoris.length);
-    compteur.hidden = favoris.length === 0;
+    majCompteur(compteur, favoris.length);
   }
   for (const lien of document.querySelectorAll('[data-fav-link]')) {
     lien.setAttribute('aria-label', favoris.length ? `Favoris, ${pluriel(favoris.length)}` : 'Favoris');
