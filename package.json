@@ -2,6 +2,7 @@
   "name": "vibe-du-sud",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "description": "Site statique de Vibe du Sud (vibe-du-sud.fr) : seul le dossier public/ est mis en ligne.",
   "scripts": {
     "dev": "npm run build && concurrently -k -i --default-input-target serveur -n css,js,serveur -c magenta,yellow,cyan \"npm:watch:css\" \"npm:watch:js\" \"npm:serve\"",
@@ -10,6 +11,7 @@
     "build:js": "esbuild src/js/main.js --bundle --minify --format=iife --target=es2020 --outfile=public/assets/js/main.min.js",
     "build:pages": "node src/build/generer.mjs",
     "verifier": "node src/build/verifier.mjs",
+    "test": "node --test \"src/tests/*.test.mjs\"",
     "watch:css": "sass src/scss/main.scss public/assets/css/style.min.css --style=compressed --no-source-map --watch",
     "watch:js": "esbuild src/js/main.js --bundle --minify --format=iife --target=es2020 --outfile=public/assets/js/main.min.js --watch=forever",
     "serve": "esbuild --servedir=public --serve=8080",

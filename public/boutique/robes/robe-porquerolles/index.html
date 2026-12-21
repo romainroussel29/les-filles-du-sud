@@ -26,9 +26,9 @@
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="/assets/img/robe-porquerolles-896w.webp" imagesrcset="/assets/img/robe-porquerolles-480w.webp 480w, /assets/img/robe-porquerolles-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 640px" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=52bc6a44">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
+    <script src="/assets/js/main.min.js?v=3bd73f1b" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Product",
@@ -174,7 +174,7 @@
           <span class="logo__text">Vibe <em>du</em> Sud</span>
         </a>
         <div class="site-nav__actions">
-          <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg></a>
+          <a href="/boutique/#recherche" class="site-nav__icon" data-recherche-ouvrir aria-haspopup="dialog" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg></a>
           <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg><span class="site-nav__count" data-fav-count hidden></span></a>
           <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#sac"></use></svg><span class="site-nav__count" data-cart-count hidden></span></button>
         </div>
@@ -370,5 +370,33 @@
     </footer>
 
     <dialog class="dialog dialog--drawer" id="panier" aria-label="Votre panier"></dialog>
+    <dialog class="dialog dialog--recherche" id="recherche-site" aria-labelledby="recherche-titre">
+      <div class="recherche">
+        <form class="recherche__barre" role="search" action="/boutique/" data-recherche-form>
+          <h2 id="recherche-titre" class="visually-hidden">Rechercher une pièce</h2>
+          <label for="recherche-champ" class="visually-hidden">Pièce, matière ou couleur</label>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+          <input id="recherche-champ" name="q" type="search" placeholder="Robe en lin, raphia, marinière…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="recherche__fermer" data-dialog-close aria-label="Fermer la recherche"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        </form>
+        <div class="recherche__corps">
+          <p class="recherche__statut" role="status" data-recherche-statut></p>
+          <div class="recherche__suggestions" data-recherche-suggestions>
+            <p class="recherche__libelle">Suggestions</p>
+            <ul class="recherche__termes">
+              <li><button type="button" data-recherche-terme>Lin</button></li>
+              <li><button type="button" data-recherche-terme>Raphia</button></li>
+              <li><button type="button" data-recherche-terme>Marinière</button></li>
+              <li><button type="button" data-recherche-terme>Vichy</button></li>
+              <li><button type="button" data-recherche-terme>Maillot</button></li>
+              <li><button type="button" data-recherche-terme>Sandales</button></li>
+            </ul>
+          </div>
+          <ul class="recherche__categories" data-recherche-categories hidden></ul>
+          <ul class="recherche__resultats" data-recherche-resultats></ul>
+          <p class="recherche__tout" data-recherche-tout hidden><a class="lien-fleche" href="/boutique/">Voir tous les résultats dans la collection</a></p>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

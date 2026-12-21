@@ -21,8 +21,10 @@ function distance(a, b) {
   return precedente[b.length];
 }
 
+// Une lettre fausse, oubliée ou en trop est tolérée à partir de 5 lettres (en deçà, trop de faux résultats : « robe » et « rose »)
 const motCorrespond = (terme, mot) =>
-  mot.startsWith(terme) || (terme.length >= 4 && distance(terme, mot.slice(0, terme.length)) <= 1);
+  mot.startsWith(terme) ||
+  (terme.length >= 5 && [-1, 0, 1].some((d) => distance(terme, mot.slice(0, terme.length + d)) <= 1));
 
 /** Vrai si chaque terme de la requête correspond au début d'un mot du texte (texte déjà normalisé). */
 export function correspond(requete, texteNormalise) {

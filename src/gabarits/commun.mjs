@@ -116,7 +116,7 @@ ${sousMenu}
           ${LOGO}
         </a>
         <div class="site-nav__actions">
-          <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher">${icone('recherche')}</a>
+          <a href="/boutique/#recherche" class="site-nav__icon" data-recherche-ouvrir aria-haspopup="dialog" aria-label="Rechercher">${icone('recherche')}</a>
           <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"${actif('/favoris/')}>${icone('coeur', 'icon--coeur')}<span class="site-nav__count" data-fav-count hidden></span></a>
           <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier">${icone('sac')}<span class="site-nav__count" data-cart-count hidden></span></button>
         </div>
@@ -192,6 +192,29 @@ ${contenu.replace(/\n+$/, '')}
 ${pied(ctx.categories)}
 
     <dialog class="dialog dialog--drawer" id="panier" aria-label="Votre panier"></dialog>
+    <dialog class="dialog dialog--recherche" id="recherche-site" aria-labelledby="recherche-titre">
+      <div class="recherche">
+        <form class="recherche__barre" role="search" action="/boutique/" data-recherche-form>
+          <h2 id="recherche-titre" class="visually-hidden">Rechercher une pièce</h2>
+          <label for="recherche-champ" class="visually-hidden">Pièce, matière ou couleur</label>
+          ${icone('recherche')}
+          <input id="recherche-champ" name="q" type="search" placeholder="Robe en lin, raphia, marinière…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="recherche__fermer" data-dialog-close aria-label="Fermer la recherche">${icone('fermer')}</button>
+        </form>
+        <div class="recherche__corps">
+          <p class="recherche__statut" role="status" data-recherche-statut></p>
+          <div class="recherche__suggestions" data-recherche-suggestions>
+            <p class="recherche__libelle">Suggestions</p>
+            <ul class="recherche__termes">
+${['Lin', 'Raphia', 'Marinière', 'Vichy', 'Maillot', 'Sandales'].map((t) => `              <li><button type="button" data-recherche-terme>${t}</button></li>`).join('\n')}
+            </ul>
+          </div>
+          <ul class="recherche__categories" data-recherche-categories hidden></ul>
+          <ul class="recherche__resultats" data-recherche-resultats></ul>
+          <p class="recherche__tout" data-recherche-tout hidden><a class="lien-fleche" href="/boutique/">Voir tous les résultats dans la collection</a></p>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
 `;

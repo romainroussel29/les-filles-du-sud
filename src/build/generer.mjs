@@ -88,4 +88,15 @@ ${urls.join('\n')}
 </urlset>
 `,
 );
+// Index de la recherche de l'en-tête (chargé à la première ouverture) : seulement des données publiques des fiches
+const index = {
+  categories: categories.map((c) => ({ nom: c.nom, url: `/boutique/${c.slug}/` })),
+  produits: produits.map((p) => {
+    const cat = categories.find((c) => c.slug === p.categorie).nom;
+    return { nom: p.nom, url: urlProduit(p), prix: p.prix, image: img(p.slug, 480), detail: `${cat} · ${p.coloris}`, texte: `${p.nom} ${cat} ${p.coloris} ${p.matiere}` };
+  }),
+};
+fs.mkdirSync(path.join(SORTIE, 'assets'), { recursive: true });
+fs.writeFileSync(path.join(SORTIE, 'assets/recherche.json'), JSON.stringify(index));
+
 console.log(`${pages.length} pages et sitemap (${urls.length} adresses) générés dans ${path.relative(RACINE, SORTIE) || '.'} · css ${ctx.versions.css} · js ${ctx.versions.js}`);
