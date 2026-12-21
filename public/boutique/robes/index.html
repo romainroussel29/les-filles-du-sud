@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
+    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -170,7 +170,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="catalogue" data-shop>
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -178,16 +178,12 @@
           <li><span aria-current="page">Robes</span></li>
         </ol>
       </nav>
-
-      <section class="section shop" data-shop aria-labelledby="shop-title">
-        <header class="section-header shop-header">
-          <p class="eyebrow">Boutique — <span data-shop-count>9 pièces</span></p>
-          <h1 id="shop-title" class="section-title title-display">Robes</h1>
-          <p class="shop-header__intro">Robes longues en lin lavé qui flottent au vent, robes courtes en vichy pour les pique-niques, imprimés fleuris pour les dîners en terrasse : chaque robe est dessinée dans notre atelier marseillais et produite en petite série.</p>
+        <header class="catalogue__entete">
+          <h1 id="shop-title" class="catalogue__titre title-display">Robes</h1>
+          <p class="catalogue__intro">Robes longues en lin lavé qui flottent au vent, robes courtes en vichy pour les pique-niques, imprimés fleuris pour les dîners en terrasse : chaque robe est dessinée dans notre atelier marseillais et produite en petite série.</p>
         </header>
 
-        <div class="shop-filters">
-          <nav class="shop-filters__categories" aria-label="Catégories">
+        <nav class="catalogue__categories" aria-label="Catégories">
             <a href="/boutique/" class="filter-chip">Tout voir</a>
             <a href="/boutique/nouveautes/" class="filter-chip">Nouveautés</a>
             <a href="/boutique/robes/" class="filter-chip" aria-current="page">Robes</a>
@@ -197,29 +193,37 @@
             <a href="/boutique/maillots-de-bain/" class="filter-chip">Maillots de bain</a>
             <a href="/boutique/sacs/" class="filter-chip">Sacs</a>
             <a href="/boutique/accessoires/" class="filter-chip">Accessoires</a>
-          </nav>
-          <div class="shop-filters__tools">
-            <label class="search-field">
-              <span class="visually-hidden">Rechercher une pièce</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
-              <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
-            </label>
-            <label class="sort-field">
-              <span class="visually-hidden">Trier par</span>
-              <select data-shop-sort>
-                <option value="default">Notre sélection</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        </nav>
 
-        <div class="product-grid" data-shop-grid>
-          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes">
+        <div class="catalogue__barre">
+          <button type="button" class="catalogue__filtrer" data-filtres-ouvrir aria-haspopup="dialog" aria-controls="filtres">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#filtres"></use></svg>Filtrer<span class="catalogue__nb-filtres" data-filtres-nombre hidden></span>
+          </button>
+          <p class="catalogue__compte" data-shop-count>9 pièces</p>
+          <label class="catalogue__recherche">
+            <span class="visually-hidden">Rechercher dans cette page</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+            <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
+          </label>
+          <label class="catalogue__tri">
+            <span class="catalogue__tri-libelle">Trier</span>
+            <select data-shop-sort>
+              <option value="default">Notre sélection</option>
+              <option value="nouveau">Nouveautés d’abord</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue__actifs" data-filtres-actifs hidden></div>
+        <p class="visually-hidden" role="status" data-shop-annonce></p>
+
+        <div class="product-grid product-grid--catalogue" data-shop-grid>
+          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes" data-categorie="robes" data-teintes="bleu" data-matieres="lin" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/robes/robe-calanque/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="eager" fetchpriority="high" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="robe-calanque" aria-pressed="false" aria-label="Ajouter Robe Calanque aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -231,10 +235,11 @@
             </div>
             <p class="product-card__meta">Bleu calanque · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="2" data-name="Robe Cassis" data-price="69" data-color="Vichy framboise" data-image="/assets/img/robe-cassis-480w.webp" data-url="/boutique/robes/robe-cassis/" data-sizes="XS|S|M|L|XL" data-search="Robe Cassis Vichy framboise 100 % coton Robes">
+          <article class="product-card" data-product-card data-id="2" data-name="Robe Cassis" data-price="69" data-color="Vichy framboise" data-image="/assets/img/robe-cassis-480w.webp" data-url="/boutique/robes/robe-cassis/" data-sizes="XS|S|M|L|XL" data-search="Robe Cassis Vichy framboise 100 % coton Robes" data-categorie="robes" data-teintes="rose" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-cassis/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-cassis-896w.webp" srcset="/assets/img/robe-cassis-480w.webp 480w, /assets/img/robe-cassis-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Cassis, vichy framboise — 100 % coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-cassis-896w.webp" srcset="/assets/img/robe-cassis-480w.webp 480w, /assets/img/robe-cassis-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Cassis, vichy framboise — 100 % coton" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-cassis" aria-pressed="false" aria-label="Ajouter Robe Cassis aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Cassis" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -245,10 +250,11 @@
             </div>
             <p class="product-card__meta">Vichy framboise · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="3" data-name="Robe Lavandin" data-price="95" data-color="Lavande fleurie" data-image="/assets/img/robe-lavandin-480w.webp" data-url="/boutique/robes/robe-lavandin/" data-sizes="XS|S|M|L|XL" data-search="Robe Lavandin Lavande fleurie Viscose écoresponsable Robes">
+          <article class="product-card" data-product-card data-id="3" data-name="Robe Lavandin" data-price="95" data-color="Lavande fleurie" data-image="/assets/img/robe-lavandin-480w.webp" data-url="/boutique/robes/robe-lavandin/" data-sizes="XS|S|M|L|XL" data-search="Robe Lavandin Lavande fleurie Viscose écoresponsable Robes" data-categorie="robes" data-teintes="lavande" data-matieres="viscose" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/robes/robe-lavandin/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-lavandin-896w.webp" srcset="/assets/img/robe-lavandin-480w.webp 480w, /assets/img/robe-lavandin-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Lavandin, lavande fleurie — Viscose écoresponsable" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-lavandin-896w.webp" srcset="/assets/img/robe-lavandin-480w.webp 480w, /assets/img/robe-lavandin-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Lavandin, lavande fleurie — Viscose écoresponsable" loading="eager" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="robe-lavandin" aria-pressed="false" aria-label="Ajouter Robe Lavandin aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -260,10 +266,11 @@
             </div>
             <p class="product-card__meta">Lavande fleurie · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="4" data-name="Robe Mimosa" data-price="65" data-color="Jaune mimosa à pois" data-image="/assets/img/robe-mimosa-480w.webp" data-url="/boutique/robes/robe-mimosa/" data-sizes="XS|S|M|L|XL" data-search="Robe Mimosa Jaune mimosa à pois Coton et lin Robes">
+          <article class="product-card" data-product-card data-id="4" data-name="Robe Mimosa" data-price="65" data-color="Jaune mimosa à pois" data-image="/assets/img/robe-mimosa-480w.webp" data-url="/boutique/robes/robe-mimosa/" data-sizes="XS|S|M|L|XL" data-search="Robe Mimosa Jaune mimosa à pois Coton et lin Robes" data-categorie="robes" data-teintes="jaune" data-matieres="lin coton">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-mimosa/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-mimosa-896w.webp" srcset="/assets/img/robe-mimosa-480w.webp 480w, /assets/img/robe-mimosa-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Mimosa, jaune mimosa à pois — Coton et lin" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-mimosa-896w.webp" srcset="/assets/img/robe-mimosa-480w.webp 480w, /assets/img/robe-mimosa-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Mimosa, jaune mimosa à pois — Coton et lin" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-mimosa" aria-pressed="false" aria-label="Ajouter Robe Mimosa aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Mimosa" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -274,10 +281,11 @@
             </div>
             <p class="product-card__meta">Jaune mimosa à pois · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="5" data-name="Robe Porquerolles" data-price="72" data-color="Rayé marine" data-image="/assets/img/robe-porquerolles-480w.webp" data-url="/boutique/robes/robe-porquerolles/" data-sizes="XS|S|M|L|XL" data-search="Robe Porquerolles Rayé marine Jersey de coton Robes">
+          <article class="product-card" data-product-card data-id="5" data-name="Robe Porquerolles" data-price="72" data-color="Rayé marine" data-image="/assets/img/robe-porquerolles-480w.webp" data-url="/boutique/robes/robe-porquerolles/" data-sizes="XS|S|M|L|XL" data-search="Robe Porquerolles Rayé marine Jersey de coton Robes" data-categorie="robes" data-teintes="bleu" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-porquerolles/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/robe-porquerolles-896w.webp" srcset="/assets/img/robe-porquerolles-480w.webp 480w, /assets/img/robe-porquerolles-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Porquerolles, rayé marine — Jersey de coton" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-porquerolles" aria-pressed="false" aria-label="Ajouter Robe Porquerolles aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Porquerolles" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -288,10 +296,11 @@
             </div>
             <p class="product-card__meta">Rayé marine · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="6" data-name="Robe Garrigue" data-price="99" data-color="Vert olivier" data-image="/assets/img/robe-garrigue-480w.webp" data-url="/boutique/robes/robe-garrigue/" data-sizes="XS|S|M|L|XL" data-search="Robe Garrigue Vert olivier 100 % lin lavé Robes">
+          <article class="product-card" data-product-card data-id="6" data-name="Robe Garrigue" data-price="99" data-color="Vert olivier" data-image="/assets/img/robe-garrigue-480w.webp" data-url="/boutique/robes/robe-garrigue/" data-sizes="XS|S|M|L|XL" data-search="Robe Garrigue Vert olivier 100 % lin lavé Robes" data-categorie="robes" data-teintes="vert" data-matieres="lin">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-garrigue/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/robe-garrigue-896w.webp" srcset="/assets/img/robe-garrigue-480w.webp 480w, /assets/img/robe-garrigue-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Garrigue, vert olivier — 100 % lin lavé" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-garrigue" aria-pressed="false" aria-label="Ajouter Robe Garrigue aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Garrigue" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -302,10 +311,11 @@
             </div>
             <p class="product-card__meta">Vert olivier · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="7" data-name="Robe Ramatuelle" data-price="79" data-color="Corail fleuri" data-image="/assets/img/robe-ramatuelle-480w.webp" data-url="/boutique/robes/robe-ramatuelle/" data-sizes="XS|S|M|L|XL" data-search="Robe Ramatuelle Corail fleuri Viscose écoresponsable Robes">
+          <article class="product-card" data-product-card data-id="7" data-name="Robe Ramatuelle" data-price="79" data-color="Corail fleuri" data-image="/assets/img/robe-ramatuelle-480w.webp" data-url="/boutique/robes/robe-ramatuelle/" data-sizes="XS|S|M|L|XL" data-search="Robe Ramatuelle Corail fleuri Viscose écoresponsable Robes" data-categorie="robes" data-teintes="rose" data-matieres="viscose">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-ramatuelle/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/robe-ramatuelle-896w.webp" srcset="/assets/img/robe-ramatuelle-480w.webp 480w, /assets/img/robe-ramatuelle-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Ramatuelle, corail fleuri — Viscose écoresponsable" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-ramatuelle" aria-pressed="false" aria-label="Ajouter Robe Ramatuelle aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Ramatuelle" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -316,10 +326,11 @@
             </div>
             <p class="product-card__meta">Corail fleuri · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="8" data-name="Robe Collioure" data-price="75" data-color="Rayé tomate" data-image="/assets/img/robe-collioure-480w.webp" data-url="/boutique/robes/robe-collioure/" data-sizes="XS|S|M|L|XL" data-search="Robe Collioure Rayé tomate Popeline de coton Robes">
+          <article class="product-card" data-product-card data-id="8" data-name="Robe Collioure" data-price="75" data-color="Rayé tomate" data-image="/assets/img/robe-collioure-480w.webp" data-url="/boutique/robes/robe-collioure/" data-sizes="XS|S|M|L|XL" data-search="Robe Collioure Rayé tomate Popeline de coton Robes" data-categorie="robes" data-teintes="rose" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-collioure/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/robe-collioure-896w.webp" srcset="/assets/img/robe-collioure-480w.webp 480w, /assets/img/robe-collioure-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Collioure, rayé tomate — Popeline de coton" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-collioure" aria-pressed="false" aria-label="Ajouter Robe Collioure aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Collioure" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -330,10 +341,11 @@
             </div>
             <p class="product-card__meta">Rayé tomate · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="9" data-name="Robe Sainte-Victoire" data-price="110" data-color="Écru" data-image="/assets/img/robe-sainte-victoire-480w.webp" data-url="/boutique/robes/robe-sainte-victoire/" data-sizes="XS|S|M|L|XL" data-search="Robe Sainte-Victoire Écru Lin et coton brodés Robes">
+          <article class="product-card" data-product-card data-id="9" data-name="Robe Sainte-Victoire" data-price="110" data-color="Écru" data-image="/assets/img/robe-sainte-victoire-480w.webp" data-url="/boutique/robes/robe-sainte-victoire/" data-sizes="XS|S|M|L|XL" data-search="Robe Sainte-Victoire Écru Lin et coton brodés Robes" data-categorie="robes" data-teintes="blanc" data-matieres="lin coton">
             <div class="product-card__media">
               <a href="/boutique/robes/robe-sainte-victoire/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/robe-sainte-victoire-896w.webp" srcset="/assets/img/robe-sainte-victoire-480w.webp 480w, /assets/img/robe-sainte-victoire-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Sainte-Victoire, écru — Lin et coton brodés" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="robe-sainte-victoire" aria-pressed="false" aria-label="Ajouter Robe Sainte-Victoire aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Sainte-Victoire" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -346,12 +358,63 @@
           </article>
         </div>
 
-        <div class="shop-empty" role="status" data-shop-empty hidden>
-          <p>Aucune pièce ne correspond à « <span data-shop-query></span> ».</p>
-          <button type="button" class="btn btn--dark" data-shop-reset>Effacer la recherche</button>
+        <div class="catalogue__vide" data-shop-empty hidden>
+          <p class="catalogue__vide-titre">Aucune pièce ne correspond à votre sélection.</p>
+          <p>Retirez un filtre ou essayez une autre recherche : <a href="/boutique/robes/">robes</a>, <a href="/boutique/?matiere=lin">lin</a>, <a href="/boutique/?couleur=bleu">tons bleus</a>.</p>
+          <button type="button" class="btn btn--dark" data-shop-reset>Tout effacer</button>
         </div>
-      </section>
       </div>
+
+      <dialog class="dialog dialog--filtres" id="filtres" aria-labelledby="filtres-titre">
+        <form class="filtres" data-filtres method="dialog">
+          <header class="filtres__entete">
+            <h2 id="filtres-titre" class="filtres__titre">Filtrer</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer les filtres"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <div class="filtres__corps">
+          <fieldset class="filtres__groupe filtres__groupe--tailles">
+            <legend>Taille</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XS"><span>XS</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="S"><span>S</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="M"><span>M</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="L"><span>L</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XL"><span>XL</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Prix</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="prix" value="60-80"><span>60 à 80 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="80-"><span>80 € et plus</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Couleur</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="bleu"><span><i class="filtres__pastille" style="background:#4f7d96"></i>Bleu</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="blanc"><span><i class="filtres__pastille" style="background:#f3ecdf"></i>Blanc et écru</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="rose"><span><i class="filtres__pastille" style="background:#cf6f62"></i>Rose et rouge</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="jaune"><span><i class="filtres__pastille" style="background:#e2bb4a"></i>Jaune</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="vert"><span><i class="filtres__pastille" style="background:#7c8450"></i>Vert</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="lavande"><span><i class="filtres__pastille" style="background:#a99bc7"></i>Lavande</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Matière</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="lin"><span>Lin</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="coton"><span>Coton</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="viscose"><span>Viscose</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <footer class="filtres__pied">
+            <button type="button" class="btn btn--line" data-filtres-effacer>Effacer</button>
+            <button type="submit" class="btn btn--dark" data-filtres-voir>Voir les pièces</button>
+          </footer>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">

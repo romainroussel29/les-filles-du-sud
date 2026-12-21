@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
+    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -158,7 +158,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="catalogue" data-shop>
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -166,16 +166,12 @@
           <li><span aria-current="page">Accessoires</span></li>
         </ol>
       </nav>
-
-      <section class="section shop" data-shop aria-labelledby="shop-title">
-        <header class="section-header shop-header">
-          <p class="eyebrow">Boutique — <span data-shop-count>7 pièces</span></p>
-          <h1 id="shop-title" class="section-title title-display">Accessoires</h1>
-          <p class="shop-header__intro">Une capeline qui protège vraiment du soleil de midi, un foulard à nouer dans les cheveux, des créoles qu’on ne quitte plus, des sandales en cuir qui se patinent avec l’été : les finitions qui font la vibe.</p>
+        <header class="catalogue__entete">
+          <h1 id="shop-title" class="catalogue__titre title-display">Accessoires</h1>
+          <p class="catalogue__intro">Une capeline qui protège vraiment du soleil de midi, un foulard à nouer dans les cheveux, des créoles qu’on ne quitte plus, des sandales en cuir qui se patinent avec l’été : les finitions qui font la vibe.</p>
         </header>
 
-        <div class="shop-filters">
-          <nav class="shop-filters__categories" aria-label="Catégories">
+        <nav class="catalogue__categories" aria-label="Catégories">
             <a href="/boutique/" class="filter-chip">Tout voir</a>
             <a href="/boutique/nouveautes/" class="filter-chip">Nouveautés</a>
             <a href="/boutique/robes/" class="filter-chip">Robes</a>
@@ -185,29 +181,37 @@
             <a href="/boutique/maillots-de-bain/" class="filter-chip">Maillots de bain</a>
             <a href="/boutique/sacs/" class="filter-chip">Sacs</a>
             <a href="/boutique/accessoires/" class="filter-chip" aria-current="page">Accessoires</a>
-          </nav>
-          <div class="shop-filters__tools">
-            <label class="search-field">
-              <span class="visually-hidden">Rechercher une pièce</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
-              <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
-            </label>
-            <label class="sort-field">
-              <span class="visually-hidden">Trier par</span>
-              <select data-shop-sort>
-                <option value="default">Notre sélection</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        </nav>
 
-        <div class="product-grid" data-shop-grid>
-          <article class="product-card" data-product-card data-id="37" data-name="Capeline Soleil" data-price="45" data-color="Paille et ruban rose" data-image="/assets/img/capeline-soleil-480w.webp" data-url="/boutique/accessoires/capeline-soleil/" data-sizes="Taille unique" data-search="Capeline Soleil Paille et ruban rose Paille naturelle Accessoires">
+        <div class="catalogue__barre">
+          <button type="button" class="catalogue__filtrer" data-filtres-ouvrir aria-haspopup="dialog" aria-controls="filtres">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#filtres"></use></svg>Filtrer<span class="catalogue__nb-filtres" data-filtres-nombre hidden></span>
+          </button>
+          <p class="catalogue__compte" data-shop-count>7 pièces</p>
+          <label class="catalogue__recherche">
+            <span class="visually-hidden">Rechercher dans cette page</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+            <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
+          </label>
+          <label class="catalogue__tri">
+            <span class="catalogue__tri-libelle">Trier</span>
+            <select data-shop-sort>
+              <option value="default">Notre sélection</option>
+              <option value="nouveau">Nouveautés d’abord</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue__actifs" data-filtres-actifs hidden></div>
+        <p class="visually-hidden" role="status" data-shop-annonce></p>
+
+        <div class="product-grid product-grid--catalogue" data-shop-grid>
+          <article class="product-card" data-product-card data-id="37" data-name="Capeline Soleil" data-price="45" data-color="Paille et ruban rose" data-image="/assets/img/capeline-soleil-480w.webp" data-url="/boutique/accessoires/capeline-soleil/" data-sizes="Taille unique" data-search="Capeline Soleil Paille et ruban rose Paille naturelle Accessoires" data-categorie="accessoires" data-teintes="rose naturel" data-matieres="raphia">
             <div class="product-card__media">
               <a href="/boutique/accessoires/capeline-soleil/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/capeline-soleil-896w.webp" srcset="/assets/img/capeline-soleil-480w.webp 480w, /assets/img/capeline-soleil-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Capeline Soleil, paille et ruban rose — Paille naturelle" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/capeline-soleil-896w.webp" srcset="/assets/img/capeline-soleil-480w.webp 480w, /assets/img/capeline-soleil-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Capeline Soleil, paille et ruban rose — Paille naturelle" loading="eager" fetchpriority="high" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="capeline-soleil" aria-pressed="false" aria-label="Ajouter Capeline Soleil aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Capeline Soleil au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -218,10 +222,11 @@
             </div>
             <p class="product-card__meta">Paille et ruban rose · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="38" data-name="Chapeau Saintes-Maries" data-price="49" data-color="Paille claire et ruban marine" data-image="/assets/img/chapeau-saintes-maries-480w.webp" data-url="/boutique/accessoires/chapeau-saintes-maries/" data-sizes="Taille unique" data-search="Chapeau Saintes-Maries Paille claire et ruban marine Paille naturelle Accessoires">
+          <article class="product-card" data-product-card data-id="38" data-name="Chapeau Saintes-Maries" data-price="49" data-color="Paille claire et ruban marine" data-image="/assets/img/chapeau-saintes-maries-480w.webp" data-url="/boutique/accessoires/chapeau-saintes-maries/" data-sizes="Taille unique" data-search="Chapeau Saintes-Maries Paille claire et ruban marine Paille naturelle Accessoires" data-categorie="accessoires" data-teintes="bleu naturel" data-matieres="raphia">
             <div class="product-card__media">
               <a href="/boutique/accessoires/chapeau-saintes-maries/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/chapeau-saintes-maries-896w.webp" srcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Chapeau Saintes-Maries, paille claire et ruban marine — Paille naturelle" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/chapeau-saintes-maries-896w.webp" srcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Chapeau Saintes-Maries, paille claire et ruban marine — Paille naturelle" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="chapeau-saintes-maries" aria-pressed="false" aria-label="Ajouter Chapeau Saintes-Maries aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Chapeau Saintes-Maries au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -232,10 +237,11 @@
             </div>
             <p class="product-card__meta">Paille claire et ruban marine · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="39" data-name="Foulard Cigalon" data-price="29" data-color="Ciel fleuri" data-image="/assets/img/foulard-cigalon-480w.webp" data-url="/boutique/accessoires/foulard-cigalon/" data-sizes="Taille unique" data-search="Foulard Cigalon Ciel fleuri Soie et coton Accessoires">
+          <article class="product-card" data-product-card data-id="39" data-name="Foulard Cigalon" data-price="29" data-color="Ciel fleuri" data-image="/assets/img/foulard-cigalon-480w.webp" data-url="/boutique/accessoires/foulard-cigalon/" data-sizes="Taille unique" data-search="Foulard Cigalon Ciel fleuri Soie et coton Accessoires" data-categorie="accessoires" data-teintes="bleu" data-matieres="coton soie">
             <div class="product-card__media">
               <a href="/boutique/accessoires/foulard-cigalon/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/foulard-cigalon-896w.webp" srcset="/assets/img/foulard-cigalon-480w.webp 480w, /assets/img/foulard-cigalon-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Cigalon, ciel fleuri — Soie et coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/foulard-cigalon-896w.webp" srcset="/assets/img/foulard-cigalon-480w.webp 480w, /assets/img/foulard-cigalon-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Cigalon, ciel fleuri — Soie et coton" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="foulard-cigalon" aria-pressed="false" aria-label="Ajouter Foulard Cigalon aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Foulard Cigalon au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -246,10 +252,11 @@
             </div>
             <p class="product-card__meta">Ciel fleuri · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="40" data-name="Foulard Calisson" data-price="25" data-color="Vichy jaune" data-image="/assets/img/foulard-calisson-480w.webp" data-url="/boutique/accessoires/foulard-calisson/" data-sizes="Taille unique" data-search="Foulard Calisson Vichy jaune 100 % coton Accessoires">
+          <article class="product-card" data-product-card data-id="40" data-name="Foulard Calisson" data-price="25" data-color="Vichy jaune" data-image="/assets/img/foulard-calisson-480w.webp" data-url="/boutique/accessoires/foulard-calisson/" data-sizes="Taille unique" data-search="Foulard Calisson Vichy jaune 100 % coton Accessoires" data-categorie="accessoires" data-teintes="jaune" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/accessoires/foulard-calisson/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/foulard-calisson-896w.webp" srcset="/assets/img/foulard-calisson-480w.webp 480w, /assets/img/foulard-calisson-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Calisson, vichy jaune — 100 % coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/foulard-calisson-896w.webp" srcset="/assets/img/foulard-calisson-480w.webp 480w, /assets/img/foulard-calisson-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Calisson, vichy jaune — 100 % coton" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="foulard-calisson" aria-pressed="false" aria-label="Ajouter Foulard Calisson aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Foulard Calisson au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -260,10 +267,11 @@
             </div>
             <p class="product-card__meta">Vichy jaune · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="41" data-name="Créoles Soleil" data-price="35" data-color="Doré" data-image="/assets/img/creoles-soleil-480w.webp" data-url="/boutique/accessoires/creoles-soleil/" data-sizes="Taille unique" data-search="Créoles Soleil Doré Laiton doré à l’or fin Accessoires">
+          <article class="product-card" data-product-card data-id="41" data-name="Créoles Soleil" data-price="35" data-color="Doré" data-image="/assets/img/creoles-soleil-480w.webp" data-url="/boutique/accessoires/creoles-soleil/" data-sizes="Taille unique" data-search="Créoles Soleil Doré Laiton doré à l’or fin Accessoires" data-categorie="accessoires" data-teintes="naturel" data-matieres="autres" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/accessoires/creoles-soleil/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/creoles-soleil-896w.webp" srcset="/assets/img/creoles-soleil-480w.webp 480w, /assets/img/creoles-soleil-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Créoles Soleil, doré — Laiton doré à l’or fin" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="creoles-soleil" aria-pressed="false" aria-label="Ajouter Créoles Soleil aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -275,10 +283,11 @@
             </div>
             <p class="product-card__meta">Doré · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="42" data-name="Lunettes Côte d’Azur" data-price="59" data-color="Écaille" data-image="/assets/img/lunettes-cote-d-azur-480w.webp" data-url="/boutique/accessoires/lunettes-cote-d-azur/" data-sizes="Taille unique" data-search="Lunettes Côte d’Azur Écaille Acétate, verres catégorie 3 Accessoires">
+          <article class="product-card" data-product-card data-id="42" data-name="Lunettes Côte d’Azur" data-price="59" data-color="Écaille" data-image="/assets/img/lunettes-cote-d-azur-480w.webp" data-url="/boutique/accessoires/lunettes-cote-d-azur/" data-sizes="Taille unique" data-search="Lunettes Côte d’Azur Écaille Acétate, verres catégorie 3 Accessoires" data-categorie="accessoires" data-teintes="naturel" data-matieres="autres">
             <div class="product-card__media">
               <a href="/boutique/accessoires/lunettes-cote-d-azur/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/lunettes-cote-d-azur-896w.webp" srcset="/assets/img/lunettes-cote-d-azur-480w.webp 480w, /assets/img/lunettes-cote-d-azur-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Lunettes Côte d’Azur, écaille — Acétate, verres catégorie 3" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="lunettes-cote-d-azur" aria-pressed="false" aria-label="Ajouter Lunettes Côte d’Azur aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Lunettes Côte d’Azur au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -289,10 +298,11 @@
             </div>
             <p class="product-card__meta">Écaille · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="43" data-name="Sandales Camargue" data-price="69" data-color="Cuir naturel" data-image="/assets/img/sandales-camargue-480w.webp" data-url="/boutique/accessoires/sandales-camargue/" data-sizes="36|37|38|39|40|41" data-search="Sandales Camargue Cuir naturel Cuir tanné végétal Accessoires">
+          <article class="product-card" data-product-card data-id="43" data-name="Sandales Camargue" data-price="69" data-color="Cuir naturel" data-image="/assets/img/sandales-camargue-480w.webp" data-url="/boutique/accessoires/sandales-camargue/" data-sizes="36|37|38|39|40|41" data-search="Sandales Camargue Cuir naturel Cuir tanné végétal Accessoires" data-categorie="accessoires" data-teintes="naturel" data-matieres="cuir">
             <div class="product-card__media">
               <a href="/boutique/accessoires/sandales-camargue/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/sandales-camargue-896w.webp" srcset="/assets/img/sandales-camargue-480w.webp 480w, /assets/img/sandales-camargue-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Sandales Camargue, cuir naturel — Cuir tanné végétal" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="sandales-camargue" aria-pressed="false" aria-label="Ajouter Sandales Camargue aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Sandales Camargue" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -305,12 +315,66 @@
           </article>
         </div>
 
-        <div class="shop-empty" role="status" data-shop-empty hidden>
-          <p>Aucune pièce ne correspond à « <span data-shop-query></span> ».</p>
-          <button type="button" class="btn btn--dark" data-shop-reset>Effacer la recherche</button>
+        <div class="catalogue__vide" data-shop-empty hidden>
+          <p class="catalogue__vide-titre">Aucune pièce ne correspond à votre sélection.</p>
+          <p>Retirez un filtre ou essayez une autre recherche : <a href="/boutique/robes/">robes</a>, <a href="/boutique/?matiere=lin">lin</a>, <a href="/boutique/?couleur=bleu">tons bleus</a>.</p>
+          <button type="button" class="btn btn--dark" data-shop-reset>Tout effacer</button>
         </div>
-      </section>
       </div>
+
+      <dialog class="dialog dialog--filtres" id="filtres" aria-labelledby="filtres-titre">
+        <form class="filtres" data-filtres method="dialog">
+          <header class="filtres__entete">
+            <h2 id="filtres-titre" class="filtres__titre">Filtrer</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer les filtres"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <div class="filtres__corps">
+          <fieldset class="filtres__groupe filtres__groupe--tailles">
+            <legend>Taille</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="taille" value="36"><span>36</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="37"><span>37</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="38"><span>38</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="39"><span>39</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="40"><span>40</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="41"><span>41</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="Taille unique"><span>Taille unique</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Prix</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="prix" value="0-40"><span>Moins de 40 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="40-60"><span>40 à 60 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="60-80"><span>60 à 80 €</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Couleur</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="bleu"><span><i class="filtres__pastille" style="background:#4f7d96"></i>Bleu</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="rose"><span><i class="filtres__pastille" style="background:#cf6f62"></i>Rose et rouge</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="jaune"><span><i class="filtres__pastille" style="background:#e2bb4a"></i>Jaune</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="naturel"><span><i class="filtres__pastille" style="background:#c8a878"></i>Tons naturels</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Matière</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="coton"><span>Coton</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="raphia"><span>Raphia et paille</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="cuir"><span>Cuir</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="soie"><span>Soie</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="autres"><span>Autres matières</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <footer class="filtres__pied">
+            <button type="button" class="btn btn--line" data-filtres-effacer>Effacer</button>
+            <button type="submit" class="btn btn--dark" data-filtres-voir>Voir les pièces</button>
+          </footer>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">

@@ -23,9 +23,21 @@
     transition: transform 0.8s var(--ease-out);
   }
 }
+// Deuxième vue du même article (si elle existe), en fondu au survol
+.product-card__image .media--survol {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
 @media (hover: hover) {
   .product-card:hover .product-card__image .media {
     transform: scale(1.03);
+  }
+  .product-card:hover .media--survol {
+    opacity: 1;
   }
 }
 

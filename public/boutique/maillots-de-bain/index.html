@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
+    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -134,7 +134,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="catalogue" data-shop>
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -142,16 +142,12 @@
           <li><span aria-current="page">Maillots de bain</span></li>
         </ol>
       </nav>
-
-      <section class="section shop" data-shop aria-labelledby="shop-title">
-        <header class="section-header shop-header">
-          <p class="eyebrow">Boutique — <span data-shop-count>3 pièces</span></p>
-          <h1 id="shop-title" class="section-title title-display">Maillots de bain</h1>
-          <p class="shop-header__intro">Des maillots une pièce en polyamide recyclé, coupés pour nager autant que pour lézarder sur les rochers : rayures marines, rouge tomate qu’on repère de loin et vichy framboise assorti à la Robe Cassis.</p>
+        <header class="catalogue__entete">
+          <h1 id="shop-title" class="catalogue__titre title-display">Maillots de bain</h1>
+          <p class="catalogue__intro">Des maillots une pièce en polyamide recyclé, coupés pour nager autant que pour lézarder sur les rochers : rayures marines, rouge tomate qu’on repère de loin et vichy framboise assorti à la Robe Cassis.</p>
         </header>
 
-        <div class="shop-filters">
-          <nav class="shop-filters__categories" aria-label="Catégories">
+        <nav class="catalogue__categories" aria-label="Catégories">
             <a href="/boutique/" class="filter-chip">Tout voir</a>
             <a href="/boutique/nouveautes/" class="filter-chip">Nouveautés</a>
             <a href="/boutique/robes/" class="filter-chip">Robes</a>
@@ -161,29 +157,37 @@
             <a href="/boutique/maillots-de-bain/" class="filter-chip" aria-current="page">Maillots de bain</a>
             <a href="/boutique/sacs/" class="filter-chip">Sacs</a>
             <a href="/boutique/accessoires/" class="filter-chip">Accessoires</a>
-          </nav>
-          <div class="shop-filters__tools">
-            <label class="search-field">
-              <span class="visually-hidden">Rechercher une pièce</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
-              <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
-            </label>
-            <label class="sort-field">
-              <span class="visually-hidden">Trier par</span>
-              <select data-shop-sort>
-                <option value="default">Notre sélection</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        </nav>
 
-        <div class="product-grid" data-shop-grid>
-          <article class="product-card" data-product-card data-id="28" data-name="Maillot Sanary" data-price="65" data-color="Rayé marine" data-image="/assets/img/maillot-sanary-480w.webp" data-url="/boutique/maillots-de-bain/maillot-sanary/" data-sizes="34|36|38|40|42" data-search="Maillot Sanary Rayé marine Polyamide recyclé Maillots de bain">
+        <div class="catalogue__barre">
+          <button type="button" class="catalogue__filtrer" data-filtres-ouvrir aria-haspopup="dialog" aria-controls="filtres">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#filtres"></use></svg>Filtrer<span class="catalogue__nb-filtres" data-filtres-nombre hidden></span>
+          </button>
+          <p class="catalogue__compte" data-shop-count>3 pièces</p>
+          <label class="catalogue__recherche">
+            <span class="visually-hidden">Rechercher dans cette page</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+            <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
+          </label>
+          <label class="catalogue__tri">
+            <span class="catalogue__tri-libelle">Trier</span>
+            <select data-shop-sort>
+              <option value="default">Notre sélection</option>
+              <option value="nouveau">Nouveautés d’abord</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue__actifs" data-filtres-actifs hidden></div>
+        <p class="visually-hidden" role="status" data-shop-annonce></p>
+
+        <div class="product-grid product-grid--catalogue" data-shop-grid>
+          <article class="product-card" data-product-card data-id="28" data-name="Maillot Sanary" data-price="65" data-color="Rayé marine" data-image="/assets/img/maillot-sanary-480w.webp" data-url="/boutique/maillots-de-bain/maillot-sanary/" data-sizes="34|36|38|40|42" data-search="Maillot Sanary Rayé marine Polyamide recyclé Maillots de bain" data-categorie="maillots-de-bain" data-teintes="bleu" data-matieres="polyamide">
             <div class="product-card__media">
               <a href="/boutique/maillots-de-bain/maillot-sanary/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/maillot-sanary-896w.webp" srcset="/assets/img/maillot-sanary-480w.webp 480w, /assets/img/maillot-sanary-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Sanary, rayé marine — Polyamide recyclé" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/maillot-sanary-896w.webp" srcset="/assets/img/maillot-sanary-480w.webp 480w, /assets/img/maillot-sanary-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Sanary, rayé marine — Polyamide recyclé" loading="eager" fetchpriority="high" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="maillot-sanary" aria-pressed="false" aria-label="Ajouter Maillot Sanary aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Maillot Sanary" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -194,10 +198,11 @@
             </div>
             <p class="product-card__meta">Rayé marine · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="29" data-name="Maillot Agay" data-price="59" data-color="Rouge tomate" data-image="/assets/img/maillot-agay-480w.webp" data-url="/boutique/maillots-de-bain/maillot-agay/" data-sizes="34|36|38|40|42" data-search="Maillot Agay Rouge tomate Polyamide recyclé Maillots de bain">
+          <article class="product-card" data-product-card data-id="29" data-name="Maillot Agay" data-price="59" data-color="Rouge tomate" data-image="/assets/img/maillot-agay-480w.webp" data-url="/boutique/maillots-de-bain/maillot-agay/" data-sizes="34|36|38|40|42" data-search="Maillot Agay Rouge tomate Polyamide recyclé Maillots de bain" data-categorie="maillots-de-bain" data-teintes="rose" data-matieres="polyamide">
             <div class="product-card__media">
               <a href="/boutique/maillots-de-bain/maillot-agay/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/maillot-agay-896w.webp" srcset="/assets/img/maillot-agay-480w.webp 480w, /assets/img/maillot-agay-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Agay, rouge tomate — Polyamide recyclé" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/maillot-agay-896w.webp" srcset="/assets/img/maillot-agay-480w.webp 480w, /assets/img/maillot-agay-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Agay, rouge tomate — Polyamide recyclé" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="maillot-agay" aria-pressed="false" aria-label="Ajouter Maillot Agay aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Maillot Agay" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -208,10 +213,11 @@
             </div>
             <p class="product-card__meta">Rouge tomate · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="30" data-name="Maillot Pampelonne" data-price="62" data-color="Vichy framboise" data-image="/assets/img/maillot-pampelonne-480w.webp" data-url="/boutique/maillots-de-bain/maillot-pampelonne/" data-sizes="34|36|38|40|42" data-search="Maillot Pampelonne Vichy framboise Polyamide recyclé Maillots de bain">
+          <article class="product-card" data-product-card data-id="30" data-name="Maillot Pampelonne" data-price="62" data-color="Vichy framboise" data-image="/assets/img/maillot-pampelonne-480w.webp" data-url="/boutique/maillots-de-bain/maillot-pampelonne/" data-sizes="34|36|38|40|42" data-search="Maillot Pampelonne Vichy framboise Polyamide recyclé Maillots de bain" data-categorie="maillots-de-bain" data-teintes="rose" data-matieres="polyamide" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/maillots-de-bain/maillot-pampelonne/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/maillot-pampelonne-896w.webp" srcset="/assets/img/maillot-pampelonne-480w.webp 480w, /assets/img/maillot-pampelonne-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Pampelonne, vichy framboise — Polyamide recyclé" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/maillot-pampelonne-896w.webp" srcset="/assets/img/maillot-pampelonne-480w.webp 480w, /assets/img/maillot-pampelonne-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Pampelonne, vichy framboise — Polyamide recyclé" loading="eager" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="maillot-pampelonne" aria-pressed="false" aria-label="Ajouter Maillot Pampelonne aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -225,12 +231,51 @@
           </article>
         </div>
 
-        <div class="shop-empty" role="status" data-shop-empty hidden>
-          <p>Aucune pièce ne correspond à « <span data-shop-query></span> ».</p>
-          <button type="button" class="btn btn--dark" data-shop-reset>Effacer la recherche</button>
+        <div class="catalogue__vide" data-shop-empty hidden>
+          <p class="catalogue__vide-titre">Aucune pièce ne correspond à votre sélection.</p>
+          <p>Retirez un filtre ou essayez une autre recherche : <a href="/boutique/robes/">robes</a>, <a href="/boutique/?matiere=lin">lin</a>, <a href="/boutique/?couleur=bleu">tons bleus</a>.</p>
+          <button type="button" class="btn btn--dark" data-shop-reset>Tout effacer</button>
         </div>
-      </section>
       </div>
+
+      <dialog class="dialog dialog--filtres" id="filtres" aria-labelledby="filtres-titre">
+        <form class="filtres" data-filtres method="dialog">
+          <header class="filtres__entete">
+            <h2 id="filtres-titre" class="filtres__titre">Filtrer</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer les filtres"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <div class="filtres__corps">
+          <fieldset class="filtres__groupe filtres__groupe--tailles">
+            <legend>Taille</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="taille" value="34"><span>34</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="36"><span>36</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="38"><span>38</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="40"><span>40</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="42"><span>42</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Prix</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="prix" value="40-60"><span>40 à 60 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="60-80"><span>60 à 80 €</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Couleur</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="bleu"><span><i class="filtres__pastille" style="background:#4f7d96"></i>Bleu</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="rose"><span><i class="filtres__pastille" style="background:#cf6f62"></i>Rose et rouge</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <footer class="filtres__pied">
+            <button type="button" class="btn btn--line" data-filtres-effacer>Effacer</button>
+            <button type="submit" class="btn btn--dark" data-filtres-voir>Voir les pièces</button>
+          </footer>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">

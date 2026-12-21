@@ -1,4 +1,5 @@
 // Gabarits partagés par toutes les pages : <head>, en-tête, pied de page, carte produit.
+import { matieres } from './filtres.mjs';
 export const SITE = 'https://vibe-du-sud.fr';
 export const IMAGE_PARTAGE = `${SITE}/assets/img/vibe-du-sud-mode-femme-marseille.jpg`;
 
@@ -196,17 +197,23 @@ ${pied(ctx.categories)}
 `;
 }
 
-/** Carte produit. options.sizes : attribut sizes de l'image ; options.chargement : 'lazy' (défaut) ou 'eager'. */
+/**
+ * Carte produit. options.sizes : attribut sizes de l'image ; options.chargement : 'lazy' (défaut) ou 'eager' ;
+ * options.prioritaire : image chargée en priorité (premier produit visible).
+ * p.vueSurvol (facultatif) : nom de base d'une deuxième photo du même article, affichée au survol sur ordinateur.
+ */
 export function carteProduit(p, ctx, titre = 'h3', options = {}) {
   const url = urlProduit(p);
   const nomCat = ctx.categories.find((c) => c.slug === p.categorie).nom;
   const unique = p.tailles[0] === 'Taille unique';
   const nom = echapper(p.nom);
+  const tailles = options.sizes || '(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw';
   const variantes = unique ? 'Taille unique' : `${p.tailles.length} ${p.categorie === 'accessoires' ? 'pointures' : 'tailles'}`;
-  return `          <article class="product-card" data-product-card data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}">
+  return `          <article class="product-card" data-product-card data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}" data-categorie="${p.categorie}" data-teintes="${p.teintes.join(' ')}" data-matieres="${matieres(p).join(' ')}"${p.nouveau ? ' data-nouveau' : ''}>
             <div class="product-card__media">
               <a href="${url}" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="${img(p.slug, 896)}" srcset="${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w" sizes="${options.sizes || '(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw'}" width="896" height="1200" alt="${echapper(altProduit(p))}" loading="${options.chargement || 'lazy'}" decoding="async">
+                <img class="media" src="${img(p.slug, 896)}" srcset="${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="${echapper(altProduit(p))}" loading="${options.chargement || 'lazy'}"${options.prioritaire ? ' fetchpriority="high"' : ''} decoding="async">
+${p.vueSurvol ? `                <img class="media media--survol" src="${img(p.vueSurvol, 896)}" srcset="${img(p.vueSurvol, 480)} 480w, ${img(p.vueSurvol, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="" loading="lazy" decoding="async">\n` : ''}
               </a>
 ${p.nouveau ? '              <span class="product-card__badge">Nouveau</span>\n' : ''}              <button type="button" class="product-card__fav" data-fav="${p.slug}" aria-pressed="false" aria-label="Ajouter ${nom} aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="${unique ? `Ajouter ${nom} au panier"` : `Ajout rapide de ${nom}" aria-expanded="false"`}><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>

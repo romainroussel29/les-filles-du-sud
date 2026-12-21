@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
+    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -164,7 +164,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="catalogue" data-shop>
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -172,16 +172,12 @@
           <li><span aria-current="page">Hauts</span></li>
         </ol>
       </nav>
-
-      <section class="section shop" data-shop aria-labelledby="shop-title">
-        <header class="section-header shop-header">
-          <p class="eyebrow">Boutique — <span data-shop-count>8 pièces</span></p>
-          <h1 id="shop-title" class="section-title title-display">Hauts</h1>
-          <p class="shop-header__intro">Blouses en voile de coton presque transparentes au soleil, marinières à manches courtes, chemises en lin qu’on retrousse et caracos satinés : des hauts simples qui vont avec tout, du marché du matin au dîner en terrasse.</p>
+        <header class="catalogue__entete">
+          <h1 id="shop-title" class="catalogue__titre title-display">Hauts</h1>
+          <p class="catalogue__intro">Blouses en voile de coton presque transparentes au soleil, marinières à manches courtes, chemises en lin qu’on retrousse et caracos satinés : des hauts simples qui vont avec tout, du marché du matin au dîner en terrasse.</p>
         </header>
 
-        <div class="shop-filters">
-          <nav class="shop-filters__categories" aria-label="Catégories">
+        <nav class="catalogue__categories" aria-label="Catégories">
             <a href="/boutique/" class="filter-chip">Tout voir</a>
             <a href="/boutique/nouveautes/" class="filter-chip">Nouveautés</a>
             <a href="/boutique/robes/" class="filter-chip">Robes</a>
@@ -191,29 +187,37 @@
             <a href="/boutique/maillots-de-bain/" class="filter-chip">Maillots de bain</a>
             <a href="/boutique/sacs/" class="filter-chip">Sacs</a>
             <a href="/boutique/accessoires/" class="filter-chip">Accessoires</a>
-          </nav>
-          <div class="shop-filters__tools">
-            <label class="search-field">
-              <span class="visually-hidden">Rechercher une pièce</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
-              <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
-            </label>
-            <label class="sort-field">
-              <span class="visually-hidden">Trier par</span>
-              <select data-shop-sort>
-                <option value="default">Notre sélection</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        </nav>
 
-        <div class="product-grid" data-shop-grid>
-          <article class="product-card" data-product-card data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL" data-search="Blouse Mistral Blanc chaux Voile de coton Hauts">
+        <div class="catalogue__barre">
+          <button type="button" class="catalogue__filtrer" data-filtres-ouvrir aria-haspopup="dialog" aria-controls="filtres">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#filtres"></use></svg>Filtrer<span class="catalogue__nb-filtres" data-filtres-nombre hidden></span>
+          </button>
+          <p class="catalogue__compte" data-shop-count>8 pièces</p>
+          <label class="catalogue__recherche">
+            <span class="visually-hidden">Rechercher dans cette page</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+            <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
+          </label>
+          <label class="catalogue__tri">
+            <span class="catalogue__tri-libelle">Trier</span>
+            <select data-shop-sort>
+              <option value="default">Notre sélection</option>
+              <option value="nouveau">Nouveautés d’abord</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue__actifs" data-filtres-actifs hidden></div>
+        <p class="visually-hidden" role="status" data-shop-annonce></p>
+
+        <div class="product-grid product-grid--catalogue" data-shop-grid>
+          <article class="product-card" data-product-card data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL" data-search="Blouse Mistral Blanc chaux Voile de coton Hauts" data-categorie="hauts" data-teintes="blanc" data-matieres="coton" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/hauts/blouse-mistral/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" loading="eager" fetchpriority="high" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="blouse-mistral" aria-pressed="false" aria-label="Ajouter Blouse Mistral aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -225,10 +229,11 @@
             </div>
             <p class="product-card__meta">Blanc chaux · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="11" data-name="Marinière Cigale" data-price="45" data-color="Blanc et marine" data-image="/assets/img/mariniere-cigale-480w.webp" data-url="/boutique/hauts/mariniere-cigale/" data-sizes="XS|S|M|L|XL" data-search="Marinière Cigale Blanc et marine Jersey de coton bio Hauts">
+          <article class="product-card" data-product-card data-id="11" data-name="Marinière Cigale" data-price="45" data-color="Blanc et marine" data-image="/assets/img/mariniere-cigale-480w.webp" data-url="/boutique/hauts/mariniere-cigale/" data-sizes="XS|S|M|L|XL" data-search="Marinière Cigale Blanc et marine Jersey de coton bio Hauts" data-categorie="hauts" data-teintes="bleu blanc" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/hauts/mariniere-cigale/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/mariniere-cigale-896w.webp" srcset="/assets/img/mariniere-cigale-480w.webp 480w, /assets/img/mariniere-cigale-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Marinière Cigale, blanc et marine — Jersey de coton bio" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/mariniere-cigale-896w.webp" srcset="/assets/img/mariniere-cigale-480w.webp 480w, /assets/img/mariniere-cigale-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Marinière Cigale, blanc et marine — Jersey de coton bio" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="mariniere-cigale" aria-pressed="false" aria-label="Ajouter Marinière Cigale aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Marinière Cigale" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -239,10 +244,11 @@
             </div>
             <p class="product-card__meta">Blanc et marine · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="12" data-name="Débardeur Olivette" data-price="29" data-color="Olive" data-image="/assets/img/debardeur-olivette-480w.webp" data-url="/boutique/hauts/debardeur-olivette/" data-sizes="XS|S|M|L|XL" data-search="Débardeur Olivette Olive Côtes de coton Hauts">
+          <article class="product-card" data-product-card data-id="12" data-name="Débardeur Olivette" data-price="29" data-color="Olive" data-image="/assets/img/debardeur-olivette-480w.webp" data-url="/boutique/hauts/debardeur-olivette/" data-sizes="XS|S|M|L|XL" data-search="Débardeur Olivette Olive Côtes de coton Hauts" data-categorie="hauts" data-teintes="vert" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/hauts/debardeur-olivette/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/debardeur-olivette-896w.webp" srcset="/assets/img/debardeur-olivette-480w.webp 480w, /assets/img/debardeur-olivette-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Débardeur Olivette, olive — Côtes de coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/debardeur-olivette-896w.webp" srcset="/assets/img/debardeur-olivette-480w.webp 480w, /assets/img/debardeur-olivette-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Débardeur Olivette, olive — Côtes de coton" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="debardeur-olivette" aria-pressed="false" aria-label="Ajouter Débardeur Olivette aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Débardeur Olivette" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -253,10 +259,11 @@
             </div>
             <p class="product-card__meta">Olive · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="13" data-name="Top Gordes" data-price="35" data-color="Vichy ciel" data-image="/assets/img/top-gordes-480w.webp" data-url="/boutique/hauts/top-gordes/" data-sizes="XS|S|M|L|XL" data-search="Top Gordes Vichy ciel 100 % coton Hauts">
+          <article class="product-card" data-product-card data-id="13" data-name="Top Gordes" data-price="35" data-color="Vichy ciel" data-image="/assets/img/top-gordes-480w.webp" data-url="/boutique/hauts/top-gordes/" data-sizes="XS|S|M|L|XL" data-search="Top Gordes Vichy ciel 100 % coton Hauts" data-categorie="hauts" data-teintes="bleu" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/hauts/top-gordes/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/top-gordes-896w.webp" srcset="/assets/img/top-gordes-480w.webp 480w, /assets/img/top-gordes-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Top Gordes, vichy ciel — 100 % coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/top-gordes-896w.webp" srcset="/assets/img/top-gordes-480w.webp 480w, /assets/img/top-gordes-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Top Gordes, vichy ciel — 100 % coton" loading="eager" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="top-gordes" aria-pressed="false" aria-label="Ajouter Top Gordes aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Top Gordes" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -267,10 +274,11 @@
             </div>
             <p class="product-card__meta">Vichy ciel · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="14" data-name="Chemise Camargue" data-price="59" data-color="Rayé ciel" data-image="/assets/img/chemise-camargue-480w.webp" data-url="/boutique/hauts/chemise-camargue/" data-sizes="XS|S|M|L|XL" data-search="Chemise Camargue Rayé ciel Popeline de coton Hauts">
+          <article class="product-card" data-product-card data-id="14" data-name="Chemise Camargue" data-price="59" data-color="Rayé ciel" data-image="/assets/img/chemise-camargue-480w.webp" data-url="/boutique/hauts/chemise-camargue/" data-sizes="XS|S|M|L|XL" data-search="Chemise Camargue Rayé ciel Popeline de coton Hauts" data-categorie="hauts" data-teintes="bleu" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/hauts/chemise-camargue/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/chemise-camargue-896w.webp" srcset="/assets/img/chemise-camargue-480w.webp 480w, /assets/img/chemise-camargue-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Chemise Camargue, rayé ciel — Popeline de coton" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="chemise-camargue" aria-pressed="false" aria-label="Ajouter Chemise Camargue aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Chemise Camargue" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -281,10 +289,11 @@
             </div>
             <p class="product-card__meta">Rayé ciel · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="15" data-name="Blouse Arles" data-price="55" data-color="Écru fleuri rouge" data-image="/assets/img/blouse-arles-480w.webp" data-url="/boutique/hauts/blouse-arles/" data-sizes="XS|S|M|L|XL" data-search="Blouse Arles Écru fleuri rouge Viscose écoresponsable Hauts">
+          <article class="product-card" data-product-card data-id="15" data-name="Blouse Arles" data-price="55" data-color="Écru fleuri rouge" data-image="/assets/img/blouse-arles-480w.webp" data-url="/boutique/hauts/blouse-arles/" data-sizes="XS|S|M|L|XL" data-search="Blouse Arles Écru fleuri rouge Viscose écoresponsable Hauts" data-categorie="hauts" data-teintes="blanc rose" data-matieres="viscose">
             <div class="product-card__media">
               <a href="/boutique/hauts/blouse-arles/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/blouse-arles-896w.webp" srcset="/assets/img/blouse-arles-480w.webp 480w, /assets/img/blouse-arles-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Blouse Arles, écru fleuri rouge — Viscose écoresponsable" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="blouse-arles" aria-pressed="false" aria-label="Ajouter Blouse Arles aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Blouse Arles" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -295,10 +304,11 @@
             </div>
             <p class="product-card__meta">Écru fleuri rouge · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="16" data-name="Caraco Menton" data-price="39" data-color="Rose laurier" data-image="/assets/img/caraco-menton-480w.webp" data-url="/boutique/hauts/caraco-menton/" data-sizes="XS|S|M|L|XL" data-search="Caraco Menton Rose laurier Satin de viscose Hauts">
+          <article class="product-card" data-product-card data-id="16" data-name="Caraco Menton" data-price="39" data-color="Rose laurier" data-image="/assets/img/caraco-menton-480w.webp" data-url="/boutique/hauts/caraco-menton/" data-sizes="XS|S|M|L|XL" data-search="Caraco Menton Rose laurier Satin de viscose Hauts" data-categorie="hauts" data-teintes="rose" data-matieres="viscose" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/hauts/caraco-menton/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/caraco-menton-896w.webp" srcset="/assets/img/caraco-menton-480w.webp 480w, /assets/img/caraco-menton-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Caraco Menton, rose laurier — Satin de viscose" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="caraco-menton" aria-pressed="false" aria-label="Ajouter Caraco Menton aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -310,10 +320,11 @@
             </div>
             <p class="product-card__meta">Rose laurier · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="17" data-name="Chemise Uzès" data-price="65" data-color="Sable" data-image="/assets/img/chemise-uzes-480w.webp" data-url="/boutique/hauts/chemise-uzes/" data-sizes="XS|S|M|L|XL" data-search="Chemise Uzès Sable 100 % lin lavé Hauts">
+          <article class="product-card" data-product-card data-id="17" data-name="Chemise Uzès" data-price="65" data-color="Sable" data-image="/assets/img/chemise-uzes-480w.webp" data-url="/boutique/hauts/chemise-uzes/" data-sizes="XS|S|M|L|XL" data-search="Chemise Uzès Sable 100 % lin lavé Hauts" data-categorie="hauts" data-teintes="naturel" data-matieres="lin">
             <div class="product-card__media">
               <a href="/boutique/hauts/chemise-uzes/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/chemise-uzes-896w.webp" srcset="/assets/img/chemise-uzes-480w.webp 480w, /assets/img/chemise-uzes-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Chemise Uzès, sable — 100 % lin lavé" loading="lazy" decoding="async">
+
               </a>
               <button type="button" class="product-card__fav" data-fav="chemise-uzes" aria-pressed="false" aria-label="Ajouter Chemise Uzès aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
               <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Chemise Uzès" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
@@ -326,12 +337,63 @@
           </article>
         </div>
 
-        <div class="shop-empty" role="status" data-shop-empty hidden>
-          <p>Aucune pièce ne correspond à « <span data-shop-query></span> ».</p>
-          <button type="button" class="btn btn--dark" data-shop-reset>Effacer la recherche</button>
+        <div class="catalogue__vide" data-shop-empty hidden>
+          <p class="catalogue__vide-titre">Aucune pièce ne correspond à votre sélection.</p>
+          <p>Retirez un filtre ou essayez une autre recherche : <a href="/boutique/robes/">robes</a>, <a href="/boutique/?matiere=lin">lin</a>, <a href="/boutique/?couleur=bleu">tons bleus</a>.</p>
+          <button type="button" class="btn btn--dark" data-shop-reset>Tout effacer</button>
         </div>
-      </section>
       </div>
+
+      <dialog class="dialog dialog--filtres" id="filtres" aria-labelledby="filtres-titre">
+        <form class="filtres" data-filtres method="dialog">
+          <header class="filtres__entete">
+            <h2 id="filtres-titre" class="filtres__titre">Filtrer</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer les filtres"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <div class="filtres__corps">
+          <fieldset class="filtres__groupe filtres__groupe--tailles">
+            <legend>Taille</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XS"><span>XS</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="S"><span>S</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="M"><span>M</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="L"><span>L</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XL"><span>XL</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Prix</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="prix" value="0-40"><span>Moins de 40 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="40-60"><span>40 à 60 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="60-80"><span>60 à 80 €</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Couleur</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="bleu"><span><i class="filtres__pastille" style="background:#4f7d96"></i>Bleu</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="blanc"><span><i class="filtres__pastille" style="background:#f3ecdf"></i>Blanc et écru</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="rose"><span><i class="filtres__pastille" style="background:#cf6f62"></i>Rose et rouge</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="vert"><span><i class="filtres__pastille" style="background:#7c8450"></i>Vert</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="naturel"><span><i class="filtres__pastille" style="background:#c8a878"></i>Tons naturels</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Matière</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="lin"><span>Lin</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="coton"><span>Coton</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="viscose"><span>Viscose</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <footer class="filtres__pied">
+            <button type="button" class="btn btn--line" data-filtres-effacer>Effacer</button>
+            <button type="submit" class="btn btn--dark" data-filtres-voir>Voir les pièces</button>
+          </footer>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">

@@ -27,9 +27,9 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=2abfc7a2">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=185724f7">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=8bd9d63c" defer></script>
+    <script src="/assets/js/main.min.js?v=87523bf0" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -164,7 +164,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="catalogue" data-shop>
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -172,16 +172,12 @@
           <li><span aria-current="page">Nouveautés</span></li>
         </ol>
       </nav>
-
-      <section class="section shop" data-shop aria-labelledby="shop-title">
-        <header class="section-header shop-header">
-          <p class="eyebrow">Boutique — <span data-shop-count>8 pièces</span></p>
-          <h1 id="shop-title" class="section-title title-display">Nouveautés</h1>
-          <p class="shop-header__intro">Tout frais, tout chaud : les dernières pièces sorties de l’atelier pour l’été 2026. Elles partent vite, et nous ne les rééditons pas toujours.</p>
+        <header class="catalogue__entete">
+          <h1 id="shop-title" class="catalogue__titre title-display">Nouveautés</h1>
+          <p class="catalogue__intro">Tout frais, tout chaud : les dernières pièces sorties de l’atelier pour l’été 2026. Elles partent vite, et nous ne les rééditons pas toujours.</p>
         </header>
 
-        <div class="shop-filters">
-          <nav class="shop-filters__categories" aria-label="Catégories">
+        <nav class="catalogue__categories" aria-label="Catégories">
             <a href="/boutique/" class="filter-chip">Tout voir</a>
             <a href="/boutique/nouveautes/" class="filter-chip" aria-current="page">Nouveautés</a>
             <a href="/boutique/robes/" class="filter-chip">Robes</a>
@@ -191,29 +187,37 @@
             <a href="/boutique/maillots-de-bain/" class="filter-chip">Maillots de bain</a>
             <a href="/boutique/sacs/" class="filter-chip">Sacs</a>
             <a href="/boutique/accessoires/" class="filter-chip">Accessoires</a>
-          </nav>
-          <div class="shop-filters__tools">
-            <label class="search-field">
-              <span class="visually-hidden">Rechercher une pièce</span>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
-              <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
-            </label>
-            <label class="sort-field">
-              <span class="visually-hidden">Trier par</span>
-              <select data-shop-sort>
-                <option value="default">Notre sélection</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Prix décroissant</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        </nav>
 
-        <div class="product-grid" data-shop-grid>
-          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes">
+        <div class="catalogue__barre">
+          <button type="button" class="catalogue__filtrer" data-filtres-ouvrir aria-haspopup="dialog" aria-controls="filtres">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#filtres"></use></svg>Filtrer<span class="catalogue__nb-filtres" data-filtres-nombre hidden></span>
+          </button>
+          <p class="catalogue__compte" data-shop-count>8 pièces</p>
+          <label class="catalogue__recherche">
+            <span class="visually-hidden">Rechercher dans cette page</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#recherche"></use></svg>
+            <input id="recherche" type="search" placeholder="Rechercher" data-shop-search autocomplete="off">
+          </label>
+          <label class="catalogue__tri">
+            <span class="catalogue__tri-libelle">Trier</span>
+            <select data-shop-sort>
+              <option value="default">Notre sélection</option>
+              <option value="nouveau">Nouveautés d’abord</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue__actifs" data-filtres-actifs hidden></div>
+        <p class="visually-hidden" role="status" data-shop-annonce></p>
+
+        <div class="product-grid product-grid--catalogue" data-shop-grid>
+          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes" data-categorie="robes" data-teintes="bleu" data-matieres="lin" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/robes/robe-calanque/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="eager" fetchpriority="high" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="robe-calanque" aria-pressed="false" aria-label="Ajouter Robe Calanque aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -225,10 +229,11 @@
             </div>
             <p class="product-card__meta">Bleu calanque · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="3" data-name="Robe Lavandin" data-price="95" data-color="Lavande fleurie" data-image="/assets/img/robe-lavandin-480w.webp" data-url="/boutique/robes/robe-lavandin/" data-sizes="XS|S|M|L|XL" data-search="Robe Lavandin Lavande fleurie Viscose écoresponsable Robes">
+          <article class="product-card" data-product-card data-id="3" data-name="Robe Lavandin" data-price="95" data-color="Lavande fleurie" data-image="/assets/img/robe-lavandin-480w.webp" data-url="/boutique/robes/robe-lavandin/" data-sizes="XS|S|M|L|XL" data-search="Robe Lavandin Lavande fleurie Viscose écoresponsable Robes" data-categorie="robes" data-teintes="lavande" data-matieres="viscose" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/robes/robe-lavandin/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/robe-lavandin-896w.webp" srcset="/assets/img/robe-lavandin-480w.webp 480w, /assets/img/robe-lavandin-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Lavandin, lavande fleurie — Viscose écoresponsable" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/robe-lavandin-896w.webp" srcset="/assets/img/robe-lavandin-480w.webp 480w, /assets/img/robe-lavandin-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Lavandin, lavande fleurie — Viscose écoresponsable" loading="eager" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="robe-lavandin" aria-pressed="false" aria-label="Ajouter Robe Lavandin aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -240,10 +245,11 @@
             </div>
             <p class="product-card__meta">Lavande fleurie · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL" data-search="Blouse Mistral Blanc chaux Voile de coton Hauts">
+          <article class="product-card" data-product-card data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL" data-search="Blouse Mistral Blanc chaux Voile de coton Hauts" data-categorie="hauts" data-teintes="blanc" data-matieres="coton" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/hauts/blouse-mistral/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" loading="eager" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="blouse-mistral" aria-pressed="false" aria-label="Ajouter Blouse Mistral aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -255,10 +261,11 @@
             </div>
             <p class="product-card__meta">Blanc chaux · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="16" data-name="Caraco Menton" data-price="39" data-color="Rose laurier" data-image="/assets/img/caraco-menton-480w.webp" data-url="/boutique/hauts/caraco-menton/" data-sizes="XS|S|M|L|XL" data-search="Caraco Menton Rose laurier Satin de viscose Hauts">
+          <article class="product-card" data-product-card data-id="16" data-name="Caraco Menton" data-price="39" data-color="Rose laurier" data-image="/assets/img/caraco-menton-480w.webp" data-url="/boutique/hauts/caraco-menton/" data-sizes="XS|S|M|L|XL" data-search="Caraco Menton Rose laurier Satin de viscose Hauts" data-categorie="hauts" data-teintes="rose" data-matieres="viscose" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/hauts/caraco-menton/" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="/assets/img/caraco-menton-896w.webp" srcset="/assets/img/caraco-menton-480w.webp 480w, /assets/img/caraco-menton-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Caraco Menton, rose laurier — Satin de viscose" loading="lazy" decoding="async">
+                <img class="media" src="/assets/img/caraco-menton-896w.webp" srcset="/assets/img/caraco-menton-480w.webp 480w, /assets/img/caraco-menton-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Caraco Menton, rose laurier — Satin de viscose" loading="eager" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="caraco-menton" aria-pressed="false" aria-label="Ajouter Caraco Menton aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -270,10 +277,11 @@
             </div>
             <p class="product-card__meta">Rose laurier · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="26" data-name="Pantalon Sirocco" data-price="69" data-color="Rayé sable" data-image="/assets/img/pantalon-sirocco-480w.webp" data-url="/boutique/pantalons/pantalon-sirocco/" data-sizes="XS|S|M|L|XL" data-search="Pantalon Sirocco Rayé sable Popeline de coton Pantalons">
+          <article class="product-card" data-product-card data-id="26" data-name="Pantalon Sirocco" data-price="69" data-color="Rayé sable" data-image="/assets/img/pantalon-sirocco-480w.webp" data-url="/boutique/pantalons/pantalon-sirocco/" data-sizes="XS|S|M|L|XL" data-search="Pantalon Sirocco Rayé sable Popeline de coton Pantalons" data-categorie="pantalons" data-teintes="naturel" data-matieres="coton" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/pantalons/pantalon-sirocco/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/pantalon-sirocco-896w.webp" srcset="/assets/img/pantalon-sirocco-480w.webp 480w, /assets/img/pantalon-sirocco-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Pantalon Sirocco, rayé sable — Popeline de coton" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="pantalon-sirocco" aria-pressed="false" aria-label="Ajouter Pantalon Sirocco aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -285,10 +293,11 @@
             </div>
             <p class="product-card__meta">Rayé sable · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="30" data-name="Maillot Pampelonne" data-price="62" data-color="Vichy framboise" data-image="/assets/img/maillot-pampelonne-480w.webp" data-url="/boutique/maillots-de-bain/maillot-pampelonne/" data-sizes="34|36|38|40|42" data-search="Maillot Pampelonne Vichy framboise Polyamide recyclé Maillots de bain">
+          <article class="product-card" data-product-card data-id="30" data-name="Maillot Pampelonne" data-price="62" data-color="Vichy framboise" data-image="/assets/img/maillot-pampelonne-480w.webp" data-url="/boutique/maillots-de-bain/maillot-pampelonne/" data-sizes="34|36|38|40|42" data-search="Maillot Pampelonne Vichy framboise Polyamide recyclé Maillots de bain" data-categorie="maillots-de-bain" data-teintes="rose" data-matieres="polyamide" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/maillots-de-bain/maillot-pampelonne/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/maillot-pampelonne-896w.webp" srcset="/assets/img/maillot-pampelonne-480w.webp 480w, /assets/img/maillot-pampelonne-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Maillot Pampelonne, vichy framboise — Polyamide recyclé" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="maillot-pampelonne" aria-pressed="false" aria-label="Ajouter Maillot Pampelonne aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -300,10 +309,11 @@
             </div>
             <p class="product-card__meta">Vichy framboise · 5 tailles</p>
           </article>
-          <article class="product-card" data-product-card data-id="34" data-name="Panier Moustiers" data-price="55" data-color="Raphia et mimosa" data-image="/assets/img/panier-moustiers-480w.webp" data-url="/boutique/sacs/panier-moustiers/" data-sizes="Taille unique" data-search="Panier Moustiers Raphia et mimosa Raphia tressé main Sacs">
+          <article class="product-card" data-product-card data-id="34" data-name="Panier Moustiers" data-price="55" data-color="Raphia et mimosa" data-image="/assets/img/panier-moustiers-480w.webp" data-url="/boutique/sacs/panier-moustiers/" data-sizes="Taille unique" data-search="Panier Moustiers Raphia et mimosa Raphia tressé main Sacs" data-categorie="sacs" data-teintes="jaune naturel" data-matieres="raphia" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/sacs/panier-moustiers/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/panier-moustiers-896w.webp" srcset="/assets/img/panier-moustiers-480w.webp 480w, /assets/img/panier-moustiers-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Panier Moustiers, raphia et mimosa — Raphia tressé main" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="panier-moustiers" aria-pressed="false" aria-label="Ajouter Panier Moustiers aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -315,10 +325,11 @@
             </div>
             <p class="product-card__meta">Raphia et mimosa · Taille unique</p>
           </article>
-          <article class="product-card" data-product-card data-id="41" data-name="Créoles Soleil" data-price="35" data-color="Doré" data-image="/assets/img/creoles-soleil-480w.webp" data-url="/boutique/accessoires/creoles-soleil/" data-sizes="Taille unique" data-search="Créoles Soleil Doré Laiton doré à l’or fin Accessoires">
+          <article class="product-card" data-product-card data-id="41" data-name="Créoles Soleil" data-price="35" data-color="Doré" data-image="/assets/img/creoles-soleil-480w.webp" data-url="/boutique/accessoires/creoles-soleil/" data-sizes="Taille unique" data-search="Créoles Soleil Doré Laiton doré à l’or fin Accessoires" data-categorie="accessoires" data-teintes="naturel" data-matieres="autres" data-nouveau>
             <div class="product-card__media">
               <a href="/boutique/accessoires/creoles-soleil/" class="product-card__image" tabindex="-1" aria-hidden="true">
                 <img class="media" src="/assets/img/creoles-soleil-896w.webp" srcset="/assets/img/creoles-soleil-480w.webp 480w, /assets/img/creoles-soleil-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Créoles Soleil, doré — Laiton doré à l’or fin" loading="lazy" decoding="async">
+
               </a>
               <span class="product-card__badge">Nouveau</span>
               <button type="button" class="product-card__fav" data-fav="creoles-soleil" aria-pressed="false" aria-label="Ajouter Créoles Soleil aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
@@ -332,12 +343,85 @@
           </article>
         </div>
 
-        <div class="shop-empty" role="status" data-shop-empty hidden>
-          <p>Aucune pièce ne correspond à « <span data-shop-query></span> ».</p>
-          <button type="button" class="btn btn--dark" data-shop-reset>Effacer la recherche</button>
+        <div class="catalogue__vide" data-shop-empty hidden>
+          <p class="catalogue__vide-titre">Aucune pièce ne correspond à votre sélection.</p>
+          <p>Retirez un filtre ou essayez une autre recherche : <a href="/boutique/robes/">robes</a>, <a href="/boutique/?matiere=lin">lin</a>, <a href="/boutique/?couleur=bleu">tons bleus</a>.</p>
+          <button type="button" class="btn btn--dark" data-shop-reset>Tout effacer</button>
         </div>
-      </section>
       </div>
+
+      <dialog class="dialog dialog--filtres" id="filtres" aria-labelledby="filtres-titre">
+        <form class="filtres" data-filtres method="dialog">
+          <header class="filtres__entete">
+            <h2 id="filtres-titre" class="filtres__titre">Filtrer</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer les filtres"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <div class="filtres__corps">
+          <fieldset class="filtres__groupe">
+            <legend>Catégorie</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="robes"><span>Robes</span></label>
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="hauts"><span>Hauts</span></label>
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="pantalons"><span>Pantalons</span></label>
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="maillots-de-bain"><span>Maillots de bain</span></label>
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="sacs"><span>Sacs</span></label>
+              <label class="filtres__option"><input type="checkbox" name="categorie" value="accessoires"><span>Accessoires</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe filtres__groupe--tailles">
+            <legend>Taille</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XS"><span>XS</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="S"><span>S</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="M"><span>M</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="L"><span>L</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="XL"><span>XL</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="34"><span>34</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="36"><span>36</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="38"><span>38</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="40"><span>40</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="42"><span>42</span></label>
+              <label class="filtres__option"><input type="checkbox" name="taille" value="Taille unique"><span>Taille unique</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Prix</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="prix" value="0-40"><span>Moins de 40 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="40-60"><span>40 à 60 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="60-80"><span>60 à 80 €</span></label>
+              <label class="filtres__option"><input type="checkbox" name="prix" value="80-"><span>80 € et plus</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Couleur</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="bleu"><span><i class="filtres__pastille" style="background:#4f7d96"></i>Bleu</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="blanc"><span><i class="filtres__pastille" style="background:#f3ecdf"></i>Blanc et écru</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="rose"><span><i class="filtres__pastille" style="background:#cf6f62"></i>Rose et rouge</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="jaune"><span><i class="filtres__pastille" style="background:#e2bb4a"></i>Jaune</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="lavande"><span><i class="filtres__pastille" style="background:#a99bc7"></i>Lavande</span></label>
+              <label class="filtres__option"><input type="checkbox" name="couleur" value="naturel"><span><i class="filtres__pastille" style="background:#c8a878"></i>Tons naturels</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filtres__groupe">
+            <legend>Matière</legend>
+            <div class="filtres__options">
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="lin"><span>Lin</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="coton"><span>Coton</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="viscose"><span>Viscose</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="raphia"><span>Raphia et paille</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="polyamide"><span>Polyamide recyclé</span></label>
+              <label class="filtres__option"><input type="checkbox" name="matiere" value="autres"><span>Autres matières</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <footer class="filtres__pied">
+            <button type="button" class="btn btn--line" data-filtres-effacer>Effacer</button>
+            <button type="submit" class="btn btn--dark" data-filtres-voir>Voir les pièces</button>
+          </footer>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">

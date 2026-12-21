@@ -1,126 +1,179 @@
-// Filtres de la boutique : catégories (liens vers chaque page), recherche et tri.
+// Tiroir de filtres du catalogue (src/js/modules/boutique.js) : à gauche sur ordinateur, plein écran en bas sur mobile.
 @use '../base/variables' as *;
 
-.shop-filters {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  margin-bottom: 40px;
-}
-.shop-filters__categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
+.dialog.dialog--filtres {
+  margin: 0 auto 0 0;
+  width: min(420px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--ivoire);
+  &[open] {
+    animation: filtres-entree 0.35s var(--ease-out);
+  }
   @media (max-width: $mobile) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 4px;
-  }
-}
-.shop-filters__tools {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-
-  @media (max-width: $mobile) {
-    width: 100%;
-    justify-content: space-between;
-  }
-}
-
-// Pastilles de catégories
-.filter-chip {
-  display: inline-block;
-  padding: 7px 16px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: var(--color-white);
-  color: var(--color-muted);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.071em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
-
-  &:hover {
-    border-color: var(--color-coral);
-    color: var(--color-coral-text);
-    transform: translateY(-1px);
-  }
-  &[aria-current='page'] {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-white);
-  }
-}
-
-.search-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: var(--color-white);
-
-  &:focus-within {
-    border-color: var(--color-coral);
-  }
-  input {
-    width: 11rem;
-    border: none;
-    outline: none;
-    background: none;
-    font-size: 11px;
-    letter-spacing: 0.071em;
-    text-transform: uppercase;
-  }
-  input::placeholder {
-    color: var(--color-muted);
-  }
-
-  @media (max-width: $mobile) {
-    flex: 1;
-
-    input {
-      width: 100%;
+    margin: auto 0 0;
+    width: 100vw;
+    height: 88dvh;
+    &[open] {
+      animation-name: filtres-monte;
     }
   }
 }
-
-.sort-field select {
-  appearance: none;
-  cursor: pointer;
-  border: none;
-  border-radius: 0;
-  background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23151515' stroke-width='1.2'/%3E%3C/svg%3E")
-    no-repeat right center / 9px;
-  padding: 4px 18px 4px 0;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.071em;
-  text-transform: uppercase;
+@keyframes filtres-entree {
+  from {
+    translate: -100% 0;
+  }
+}
+@keyframes filtres-monte {
+  from {
+    translate: 0 100%;
+  }
 }
 
-.shop-empty {
+.filtres {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.filtres__entete {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--filet);
+  .dialog__close {
+    top: 50%;
+    right: 16px;
+    translate: 0 -50%;
+    background: transparent;
+  }
+}
+.filtres__titre {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+.filtres__corps {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+  overscroll-behavior: contain;
+}
+.filtres__groupe {
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
+  legend {
+    float: left; // place la légende dans le flux, au-dessus des options
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: var(--t-mini);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+.filtres__options {
+  clear: both;
   display: grid;
-  justify-items: center;
-  gap: 24px;
-  padding: 64px 0;
-  text-align: center;
+  gap: 2px;
+}
+.filtres__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    &::before {
+      content: '';
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--charbon);
+      transition: background-color 0.2s, box-shadow 0.2s;
+    }
+  }
+  input:checked + span::before {
+    background: var(--charbon);
+    box-shadow: inset 0 0 0 3px var(--ivoire);
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--bleu-calanque);
+    outline-offset: 2px;
+  }
+}
+// Couleurs : la pastille fait office de case à cocher
+.filtres__option:has(.filtres__pastille) span::before {
+  display: none;
+}
+.filtres__pastille {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(37, 35, 31, 0.25);
+  transition: box-shadow 0.2s;
+  input:checked + span & {
+    box-shadow:
+      inset 0 0 0 1px rgba(37, 35, 31, 0.25),
+      0 0 0 3px var(--ivoire),
+      0 0 0 4px var(--charbon);
+  }
+}
+// Tailles : boutons carrés alignés (« Taille unique » sur deux cases)
+.filtres__option:has(input[value='Taille unique']) {
+  grid-column: span 2;
+}
+.filtres__groupe--tailles {
+  .filtres__options {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 8px;
+  }
+  .filtres__option span {
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--filet);
+    font-size: var(--t-petit);
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    &::before {
+      display: none;
+    }
+  }
+  .filtres__option:hover span {
+    border-color: var(--charbon);
+  }
+  input:checked + span {
+    background: var(--charbon);
+    border-color: var(--charbon);
+    color: var(--ivoire);
+  }
+}
+.filtres__pied {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 16px 24px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--filet);
+  background: var(--ivoire);
+}
 
-  &[hidden] {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .dialog--filtres[open] {
+    animation: none;
   }
 }
