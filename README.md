@@ -111,8 +111,11 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 **Champs facultatifs d'un produit** :
 
 - `teintes` : familles de couleur pour le filtre « Couleur » (bleu, blanc, rose, jaune, vert, lavande, naturel). Les matières du filtre sont déduites de `matiere`.
-- `vueSurvol` : nom de base d'une deuxième photo du **même article**, affichée au survol des cartes (ex. `robe-calanque-dos` pour `robe-calanque-dos-480w.webp` et `-896w.webp`).
-- `photos` : vues supplémentaires de la fiche, `[{ "vue": "dos", "alt": "Robe Calanque vue de dos" }]` pour `robe-calanque-dos-896w.webp`.
+- `vueSurvol` : nom de base de la photo affichée au survol des cartes. Par défaut, la vue de dos si elle existe.
+- `cadrages` : point de cadrage par vue, quand une photo doit être recadrée (cartes du catalogue) : `{ "face": "50% 20%" }`. Par défaut `50% 15%`, pour ne jamais couper la tête.
+
+**Vues des fiches** : quatre photos du **même article**, détectées automatiquement si elles existent dans `public/assets/img/` (en 480w et 896w) :
+`<slug>-1-face` (silhouette entière, photo principale), `<slug>-2-dos`, `<slug>-3-detail` (gros plan matière), `<slug>-4-situation`. Déposez-les dans `src/img-originales/portrait/` puis lancez `npm run images`. Sans vue `1-face`, la photo actuelle `<slug>` reste la principale. Les dimensions réelles sont lues dans les fichiers : aucune photo n’est rognée sur la fiche.
 
 **Fiches produits** : la nouvelle fiche « Riviera » est d'abord appliquée aux trois fiches listées dans `PILOTES` (`src/gabarits/fiche-produit.mjs`) ; les autres gardent l'ancienne jusqu'à validation.
 

@@ -25,7 +25,7 @@ function donneesProduit(p, cat) {
     description: p.description,
     sku: p.sku,
     url,
-    image: [SITE + img(p.slug, 896), SITE + img(p.slug, 480)],
+    image: (p.vues ?? [{ base: p.photo }]).map((v) => SITE + img(v.base, 896)),
     brand: { '@type': 'Brand', name: 'Vibe du Sud' },
     category: cat.nom,
     color: p.coloris,
@@ -87,10 +87,10 @@ ${p.tailles.map((t) => `                <label class="size-picker__option"><inpu
     titre: `${p.nom} · ${p.matiere} | Vibe du Sud`,
     description: p.metaDescription,
     ogType: 'product',
-    ogImage: SITE + img(p.slug, 896),
+    ogImage: SITE + img(p.photo, 896),
     prechargerImage: {
-      href: img(p.slug, 896),
-      srcset: `${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w`,
+      href: img(p.photo, 896),
+      srcset: `${img(p.photo, 480)} 480w, ${img(p.photo, 896)} 896w`,
       sizes: '(max-width: 1020px) 100vw, 640px',
     },
     donneesStructurees: [donneesProduit(p, cat), filAriane(etapes)],
@@ -100,7 +100,7 @@ ${filArianeHtml(etapes)}
 
       <article class="product-detail">
         <div class="product-detail__media">
-          <img class="media" src="${img(p.slug, 896)}" srcset="${page.prechargerImage.srcset}" sizes="${page.prechargerImage.sizes}" width="896" height="1200" alt="${echapper(altProduit(p))}" fetchpriority="high" decoding="async">
+          <img class="media" src="${img(p.photo, 896)}" srcset="${page.prechargerImage.srcset}" sizes="${page.prechargerImage.sizes}" width="896" height="1200" alt="${echapper(altProduit(p))}" fetchpriority="high" decoding="async">
         </div>
 
         <div class="product-detail__info">
@@ -113,7 +113,7 @@ ${p.nouveau ? '            <span class="badge-new">Nouveau</span>\n' : ''}      
           <p class="product-detail__color">Coloris : ${echapper(p.coloris)}</p>
           <p class="product-detail__status">En stock, expédié sous 24 h ouvrées.</p>
 
-          <form class="product-detail__form" data-product-form data-id="${p.id}" data-name="${echapper(p.nom)}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}">
+          <form class="product-detail__form" data-product-form data-id="${p.id}" data-name="${echapper(p.nom)}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.photo, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}">
 ${choixTaille}
             <button type="submit" class="btn btn--dark btn--block">Ajouter au panier, ${prix(p.prix)}</button>
           </form>
@@ -174,7 +174,6 @@ export function completerLeLook(p, produits) {
   return choix;
 }
 
-const vues = (p) => [{ base: p.slug, alt: altProduit(p) }, ...(p.photos || []).map((v) => ({ base: `${p.slug}-${v.vue}`, alt: v.alt }))];
 
 function ficheRiviera(p, ctx) {
   const cat = ctx.categories.find((c) => c.slug === p.categorie);
@@ -184,9 +183,9 @@ function ficheRiviera(p, ctx) {
   const Mot = mot[0].toUpperCase() + mot.slice(1);
   const unique = p.tailles[0] === 'Taille unique';
   const guide = guideTailles(p);
-  const images = vues(p);
+  const images = p.vues ?? [{ base: p.photo ?? p.slug, type: 'face', alt: altProduit(p), largeur: 896, hauteur: 1200 }];
   const nom = echapper(p.nom);
-  const tailles = '(max-width: 1020px) 100vw, 56vw';
+  const tailles = '(max-width: 1020px) 85vw, 600px';
   const memeCat = ctx.produits.filter((x) => x.categorie === p.categorie);
   const rang = memeCat.indexOf(p);
   const aimerez = [1, 2, 3, 4].map((k) => memeCat[(rang + k) % memeCat.length]).filter((x, i, l) => x !== p && l.indexOf(x) === i);
@@ -196,8 +195,8 @@ function ficheRiviera(p, ctx) {
     titre: `${p.nom} · ${p.matiere} | Vibe du Sud`,
     description: p.metaDescription,
     ogType: 'product',
-    ogImage: SITE + img(p.slug, 896),
-    prechargerImage: { href: img(p.slug, 896), srcset: `${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w`, sizes: tailles },
+    ogImage: SITE + img(p.photo, 896),
+    prechargerImage: { href: img(p.photo, 896), srcset: `${img(p.photo, 480)} 480w, ${img(p.photo, 896)} 896w`, sizes: tailles },
     donneesStructurees: [donneesProduit(p, cat), filAriane(etapes)],
   };
   const choixTaille = unique
@@ -212,13 +211,13 @@ ${p.tailles.map((t) => `                  <label class="fiche__taille"><input ty
   const contenu = `      <div class="fiche-page">
 ${filArianeHtml(etapes)}
         <article class="fiche">
-          <div class="fiche__galerie" data-galerie>
+          <div class="fiche__galerie" data-galerie style="--ratio: ${(images[0].largeur / images[0].hauteur).toFixed(3)}">
             <ul class="fiche__vues" data-galerie-vues aria-label="Photos de ${nom}">
 ${images
   .map(
-    (v, i) => `              <li class="fiche__vue">
+    (v, i) => `              <li class="fiche__vue fiche__vue--${v.type}">
                 <button type="button" class="fiche__zoom" data-zoom="${img(v.base, 896)}" aria-label="Agrandir la photo ${i + 1} sur ${images.length}">
-                  <img src="${img(v.base, 896)}" srcset="${img(v.base, 480)} 480w, ${img(v.base, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="${echapper(v.alt)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+                  <img src="${img(v.base, 896)}" srcset="${img(v.base, 480)} 480w, ${img(v.base, 896)} 896w" sizes="${tailles}" width="${v.largeur}" height="${v.hauteur}" alt="${echapper(v.alt)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
                 </button>
               </li>`,
   )
@@ -233,7 +232,7 @@ ${images.length > 1 ? `            <p class="fiche__compteur" aria-hidden="true"
               <p class="fiche__prix">${prix(p.prix)}</p>
               <p class="fiche__description">${echapper(p.description)}</p>
 
-              <form class="fiche__achat" data-product-form data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}">
+              <form class="fiche__achat" data-product-form data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.photo, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}">
                 <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> ${echapper(p.coloris)}</p>
 ${choixTaille}
                 <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>

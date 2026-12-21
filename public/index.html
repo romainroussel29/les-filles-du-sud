@@ -27,11 +27,11 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" imagesizes="100vw" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
-    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w" imagesizes="68vh" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=3c6eddf5">
+    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" imagesizes="calc((100vh - 106px) * 1.777)" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.avif" imagesrcset="/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.avif 640w, /assets/img/femme-robe-lin-bleue-calanques-mobile-760w.avif 760w, /assets/img/femme-robe-lin-bleue-calanques-mobile-982w.avif 982w" imagesizes="min(100vw, 50svh)" type="image/avif" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=95e0666e">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=f674f21f" defer></script>
+    <script src="/assets/js/main.min.js?v=3bc35fdc" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -74,7 +74,7 @@
   </head>
   <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
-    <header class="site-header" data-transparent>
+    <header class="site-header">
       <p class="site-header__annonce"><span class="site-header__livraison">Livraison offerte dès 80 €</span><span class="site-header__sep" aria-hidden="true">·</span><span class="site-header__demo">Boutique de démonstration Phénix Dev, aucun achat réel</span></p>
       <nav class="site-nav" aria-label="Navigation principale">
         <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon icon--menu" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg><svg class="icon icon--fermer" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
@@ -120,8 +120,9 @@
       <section class="hero" aria-labelledby="hero-titre">
         <div class="hero__media" data-parallaxe>
           <picture>
-            <source media="(max-aspect-ratio: 4/5)" srcset="/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w" sizes="68vh">
-            <img class="hero__image" src="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" srcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" sizes="100vw" width="1672" height="941" alt="Femme en longue robe de lin bleu ciel sur les rochers d’une calanque, au-dessus d’une eau turquoise" fetchpriority="high" decoding="async">
+            <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.avif 640w, /assets/img/femme-robe-lin-bleue-calanques-mobile-760w.avif 760w, /assets/img/femme-robe-lin-bleue-calanques-mobile-982w.avif 982w" sizes="(max-aspect-ratio: 1/1) min(100vw, 50svh)" width="982" height="941">
+            <source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.webp 640w, /assets/img/femme-robe-lin-bleue-calanques-mobile-760w.webp 760w, /assets/img/femme-robe-lin-bleue-calanques-mobile-982w.webp 982w" sizes="(max-aspect-ratio: 1/1) min(100vw, 50svh)" width="982" height="941">
+            <img class="hero__image" src="/assets/img/femme-robe-lin-bleue-calanques-1376w.webp" srcset="/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w" sizes="calc((100vh - 106px) * 1.777)" width="1672" height="941" alt="Femme en longue robe de lin bleu ciel sur les rochers d’une calanque, au-dessus d’une eau turquoise" fetchpriority="high" decoding="async">
           </picture>
           <!-- Vidéo à venir (courte, sans son) : décommenter et renseigner le fichier ; la photo reste affichée sur mobile, en mode économie de données et si les animations sont réduites.
           <video class="hero__video" data-hero-video data-src="/assets/video/campagne-riviera.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>

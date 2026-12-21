@@ -3,7 +3,7 @@ import { prefersReducedMotion } from './utils.js';
 
 export function initHero() {
   const media = document.querySelector('[data-parallaxe]');
-  if (!media || prefersReducedMotion()) return;
+  if (!media || prefersReducedMotion() || window.matchMedia('(max-aspect-ratio: 1/1)').matches) return; // en portrait, la photo est dans le flux
   const hero = media.parentElement;
 
   // Parallaxe : la photo défile à 75 % de la vitesse de la page, seulement tant que le hero est visible

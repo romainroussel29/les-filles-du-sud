@@ -11,19 +11,24 @@
 }
 .fiche {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(32px, 5vw, 80px);
   align-items: start;
   @media (max-width: $tablette) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 }
 
 // ---------- Galerie ----------
+// Aucune photo n'est recadrée : chacune garde ses proportions (largeur et hauteur réelles dans le HTML).
+// Ordinateur : la vue de face tient entière dans l'écran (la colonne prend la largeur qui lui correspond),
+// puis dos et détail côte à côte, mise en situation en pleine largeur.
 .fiche__galerie {
   position: relative;
+  width: min(calc((100svh - 190px) * var(--ratio, 0.75)), 52vw, 760px);
   @media (max-width: $tablette) {
+    width: auto;
     margin: 0 calc(var(--gutter) * -1);
   }
 }
@@ -33,18 +38,25 @@
   gap: 8px;
   list-style: none;
   > :first-child,
-  > :only-child {
+  > :last-child:nth-child(even) {
     grid-column: 1 / -1;
   }
+  // Mobile : carrousel tactile, photos un peu moins hautes, la suivante dépasse pour inviter à glisser
   @media (max-width: $tablette) {
+    --hauteur: min(112vw, 54svh);
     display: flex;
-    gap: 0;
+    gap: 8px;
+    padding: 0 var(--gutter);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
     scrollbar-width: none;
     > * {
-      flex: 0 0 100%;
+      flex: none;
       scroll-snap-align: start;
+    }
+    > :only-child {
+      margin: 0 auto;
     }
   }
 }
@@ -55,9 +67,9 @@
   background: var(--pierre);
   cursor: zoom-in;
   img {
+    display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    height: auto;
     transition: scale 1.2s var(--ease-out);
   }
   @media (hover: hover) {
@@ -65,11 +77,18 @@
       scale: 1.03;
     }
   }
+  @media (max-width: $tablette) {
+    width: auto;
+    img {
+      width: auto;
+      height: var(--hauteur);
+    }
+  }
 }
 .fiche__compteur {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: calc(var(--gutter) + 8px);
+  bottom: 8px;
   padding: 4px 10px;
   background: rgba(250, 245, 235, 0.9);
   font-size: var(--t-mini);
@@ -291,6 +310,10 @@
 }
 
 // ---------- Barre d'achat mobile ----------
+// Place réservée en bas de page : la barre ne masque jamais la fin du contenu ni le pied de page
+body:has(.achat-mobile:not([hidden])) {
+  padding-bottom: 76px;
+}
 .achat-mobile {
   position: fixed;
   z-index: 20;

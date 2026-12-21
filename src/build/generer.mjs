@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { SITE, img, urlProduit, miseEnPage, carteProduit } from '../gabarits/commun.mjs';
+import { SITE, img, urlProduit, miseEnPage, carteProduit, altProduit } from '../gabarits/commun.mjs';
 import { ficheProduit } from '../gabarits/fiche-produit.mjs';
 import { listeProduits } from '../gabarits/liste-produits.mjs';
 
@@ -14,6 +14,42 @@ const lireJson = (f) => JSON.parse(fs.readFileSync(path.join(RACINE, f), 'utf8')
 const produits = lireJson('src/donnees/produits.json');
 const { listes, categories } = lireJson('src/donnees/categories.json');
 const pagesUniques = lireJson('src/pages/pages.json');
+
+// Dimensions d'une image WebP (en-têtes VP8, VP8L et VP8X), pour réserver la place exacte sans recadrer
+function dimensionsWebp(fichier) {
+  const b = fs.readFileSync(fichier);
+  const type = b.toString('ascii', 12, 16);
+  if (type === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (type === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (type === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  throw new Error(`Format WebP non reconnu : ${fichier}`);
+}
+const existe = (base) => fs.existsSync(path.join(RACINE, 'public', img(base, 896)));
+
+// Vues produit (noms de src/img-originales/inventaire-photos.md) : utilisées dès que le fichier existe.
+// Sans vue « 1-face », la photo actuelle (slug) reste la photo principale.
+const VUES = [
+  ['1-face', 'face', (p) => altProduit(p)],
+  ['2-dos', 'dos', (p) => `${p.nom}, vue de dos`],
+  ['3-detail', 'detail', (p) => `Détail de la matière de ${p.nom} : ${p.matiere}`],
+  ['4-situation', 'situation', (p) => `${p.nom} portée en situation`],
+];
+for (const p of produits) {
+  p.photo = existe(`${p.slug}-1-face`) ? `${p.slug}-1-face` : p.slug;
+  const vues = VUES.filter(([suffixe], i) => i > 0 && existe(`${p.slug}-${suffixe}`));
+  p.vues = [
+    { base: p.photo, type: 'face', alt: altProduit(p) },
+    ...vues.map(([suffixe, type, alt]) => ({ base: `${p.slug}-${suffixe}`, type, alt: alt(p) })),
+  ].map((v) => {
+    const [largeur, hauteur] = dimensionsWebp(path.join(RACINE, 'public', img(v.base, 896)));
+    // cadrages : point de cadrage par vue (« 50% 20% »), appliqué quand la photo doit être recadrée (cartes)
+    return { ...v, largeur, hauteur, cadrage: p.cadrages?.[v.type] };
+  });
+  p.vueSurvol ??= p.vues.find((v) => v.type === 'dos')?.base;
+}
 
 // Contrôles de cohérence des données avant toute écriture
 const ids = new Set();
@@ -60,7 +96,7 @@ const listesAGenerer = [
   ...categories.map((c) => ({ url: `/boutique/${c.slug}/`, nomFil: c.nom, h1: c.nom, ...c, produits: produits.filter((p) => p.categorie === c.slug) })),
 ];
 for (const l of listesAGenerer) pages.push({ url: l.url, html: listeProduits(l, ctx), indexable: true });
-for (const p of produits) pages.push({ url: urlProduit(p), html: ficheProduit(p, ctx), image: img(p.slug, 896), indexable: true });
+for (const p of produits) pages.push({ url: urlProduit(p), html: ficheProduit(p, ctx), image: img(p.photo, 896), indexable: true });
 
 for (const p of pages) {
   const fichier = path.join(SORTIE, p.fichier || p.url.slice(1) + 'index.html');
@@ -93,7 +129,7 @@ const index = {
   categories: categories.map((c) => ({ nom: c.nom, url: `/boutique/${c.slug}/` })),
   produits: produits.map((p) => {
     const cat = categories.find((c) => c.slug === p.categorie).nom;
-    return { nom: p.nom, url: urlProduit(p), prix: p.prix, image: img(p.slug, 480), detail: `${cat} · ${p.coloris}`, texte: `${p.nom} ${cat} ${p.coloris} ${p.matiere}` };
+    return { nom: p.nom, url: urlProduit(p), prix: p.prix, image: img(p.photo, 480), detail: `${cat} · ${p.coloris}`, texte: `${p.nom} ${cat} ${p.coloris} ${p.matiere}` };
   }),
 };
 fs.mkdirSync(path.join(SORTIE, 'assets'), { recursive: true });

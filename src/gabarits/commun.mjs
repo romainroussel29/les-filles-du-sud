@@ -9,6 +9,8 @@ export const prix = (n) => `${n.toFixed(2).replace('.', ',')}\u00a0€`;
 export const minuscule = (s) => s[0].toLowerCase() + s.slice(1);
 export const urlProduit = (p) => `/boutique/${p.categorie}/${p.slug}/`;
 export const img = (slug, largeur) => `/assets/img/${slug}-${largeur}w.webp`;
+// Carte 3:4 : si la photo n'est pas au même format, le point de cadrage garde la tête (par défaut, haut de l'image)
+const cadrage = (vue) => (vue && (vue.cadrage || Math.abs(vue.largeur / vue.hauteur - 0.75) > 0.01) ? ` style="object-position: ${vue.cadrage || '50% 15%'}"` : '');
 export const altProduit = (p) => `${p.nom}, ${p.coloris.toLowerCase()} — ${p.matiere}`;
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o, null, 2)}</script>`;
 
@@ -70,7 +72,7 @@ ${ogImage === IMAGE_PARTAGE ? '    <meta property="og:image:width" content="1200
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-${[pre, page.prechargerImageMobile].filter(Boolean).map((i) => `    <link rel="preload" as="image" href="${i.href}" imagesrcset="${i.srcset}" imagesizes="${i.sizes}"${i.media ? ` media="${i.media}"` : ''} fetchpriority="high">\n`).join('')}    <link rel="stylesheet" href="/assets/css/style.min.css?v=${v.css}">
+${[pre, page.prechargerImageMobile].filter(Boolean).map((i) => `    <link rel="preload" as="image" href="${i.href}" imagesrcset="${i.srcset}" imagesizes="${i.sizes}"${i.type ? ` type="${i.type}"` : ''}${i.media ? ` media="${i.media}"` : ''} fetchpriority="high">\n`).join('')}    <link rel="stylesheet" href="/assets/css/style.min.css?v=${v.css}">
     <script>document.documentElement.classList.add('js')</script>
     <script src="/assets/js/main.min.js?v=${v.js}" defer></script>
 ${(page.donneesStructurees || []).map((o) => '    ' + json(o)).join('\n')}
@@ -183,7 +185,7 @@ ${liste([['/mentions-legales/', 'Mentions légales'], ['/politique-confidentiali
 let catalogueCache;
 function catalogueJson(produits) {
   catalogueCache ??= JSON.stringify(
-    Object.fromEntries(produits.map((p) => [p.id, { nom: p.nom, prix: p.prix, tailles: p.tailles, coloris: p.coloris, image: img(p.slug, 480), url: urlProduit(p) }])),
+    Object.fromEntries(produits.map((p) => [p.id, { nom: p.nom, prix: p.prix, tailles: p.tailles, coloris: p.coloris, image: img(p.photo, 480), url: urlProduit(p) }])),
   ).replace(/</g, '\\u003c');
   return catalogueCache;
 }
@@ -242,10 +244,10 @@ export function carteProduit(p, ctx, titre = 'h3', options = {}) {
   const nom = echapper(p.nom);
   const tailles = options.sizes || '(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw';
   const variantes = unique ? 'Taille unique' : `${p.tailles.length} ${p.categorie === 'accessoires' ? 'pointures' : 'tailles'}`;
-  return `          <article class="product-card" data-product-card data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}" data-categorie="${p.categorie}" data-teintes="${p.teintes.join(' ')}" data-matieres="${matieres(p).join(' ')}"${p.nouveau ? ' data-nouveau' : ''}>
+  return `          <article class="product-card" data-product-card data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.photo, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}" data-categorie="${p.categorie}" data-teintes="${p.teintes.join(' ')}" data-matieres="${matieres(p).join(' ')}"${p.nouveau ? ' data-nouveau' : ''}>
             <div class="product-card__media">
               <a href="${url}" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="${img(p.slug, 896)}" srcset="${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="${echapper(altProduit(p))}" loading="${options.chargement || 'lazy'}"${options.prioritaire ? ' fetchpriority="high"' : ''} decoding="async">
+                <img class="media" src="${img(p.photo, 896)}" srcset="${img(p.photo, 480)} 480w, ${img(p.photo, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="${echapper(altProduit(p))}"${cadrage(p.vues?.[0])} loading="${options.chargement || 'lazy'}"${options.prioritaire ? ' fetchpriority="high"' : ''} decoding="async">
 ${p.vueSurvol ? `                <img class="media media--survol" src="${img(p.vueSurvol, 896)}" srcset="${img(p.vueSurvol, 480)} 480w, ${img(p.vueSurvol, 896)} 896w" sizes="${tailles}" width="896" height="1200" alt="" loading="lazy" decoding="async">\n` : ''}
               </a>
 ${p.nouveau ? '              <span class="product-card__badge">Nouveau</span>\n' : ''}              <button type="button" class="product-card__fav" data-fav="${p.slug}" aria-pressed="false" aria-label="Ajouter ${nom} aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>

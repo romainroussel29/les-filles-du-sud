@@ -22,10 +22,10 @@
     "prechargerImage": {
       "href": "/assets/img/femme-robe-lin-bleue-calanques-1376w.webp",
       "srcset": "/assets/img/femme-robe-lin-bleue-calanques-960w.webp 960w, /assets/img/femme-robe-lin-bleue-calanques-1376w.webp 1376w, /assets/img/femme-robe-lin-bleue-calanques-1672w.webp 1672w",
-      "sizes": "100vw",
-      "media": "not all and (max-aspect-ratio: 4/5)"
+      "sizes": "calc((100vh - 106px) * 1.777)",
+      "media": "not all and (max-aspect-ratio: 1/1)"
     },
-    "enteteTransparente": true,
+    "enteteTransparente": false,
     "donneesStructurees": [
       {
         "@context": "https://schema.org",
@@ -68,10 +68,11 @@
       }
     ],
     "prechargerImageMobile": {
-      "href": "/assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp",
-      "srcset": "/assets/img/femme-robe-lin-bleue-calanques-portrait-420w.webp 420w, /assets/img/femme-robe-lin-bleue-calanques-portrait-640w.webp 640w",
-      "sizes": "68vh",
-      "media": "(max-aspect-ratio: 4/5)"
+      "href": "/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.avif",
+      "srcset": "/assets/img/femme-robe-lin-bleue-calanques-mobile-640w.avif 640w, /assets/img/femme-robe-lin-bleue-calanques-mobile-760w.avif 760w, /assets/img/femme-robe-lin-bleue-calanques-mobile-982w.avif 982w",
+      "sizes": "min(100vw, 50svh)",
+      "media": "(max-aspect-ratio: 1/1)",
+      "type": "image/avif"
     }
   },
   "a-propos": {

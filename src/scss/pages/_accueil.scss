@@ -2,25 +2,26 @@
 @use '../base/variables' as *;
 
 // ---------- 1. Premier écran ----------
+// Règle de cadrage : la tête et la silhouette ne sont jamais coupées.
+// Paysage : la photo garde toute sa hauteur, calée à droite ; à gauche, un dégradé aux couleurs de la mer accueille le texte.
+// Portrait (mobile, tablette verticale) : la photo entière au-dessus, le texte dessous.
 .hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 100svh;
-  min-height: max(620px, 100svh);
+  min-height: max(560px, calc(100svh - var(--header-height) - 34px));
   overflow: hidden;
   color: var(--ivoire);
-  background: #3d4b4f; // teinte de la photo, affichée pendant son chargement
+  background: linear-gradient(180deg, #4b4d4a 0%, #284149 42%, #0d3241 100%); // bord gauche de la photo
   &::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(25, 23, 20, 0.55) 0%, rgba(25, 23, 20, 0.15) 50%, transparent 72%),
-      linear-gradient(0deg, rgba(25, 23, 20, 0.45), transparent 42%);
+      linear-gradient(90deg, rgba(10, 28, 34, 0.55) 0%, rgba(10, 28, 34, 0.2) 45%, transparent 65%),
+      linear-gradient(0deg, rgba(10, 28, 34, 0.35), transparent 40%);
   }
 }
-// Photo (ou vidéo) : zoom cinématique très lent, une seule fois ; parallaxe légère posée par hero.js via « translate »
 .hero__media {
   position: absolute;
   inset: 0;
@@ -29,13 +30,15 @@
 .hero__image,
 .hero__video {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
   height: 100%;
-  object-fit: cover;
-  object-position: 70% 40%;
+  width: auto;
+  max-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 14%); // fondu dans le dégradé de gauche
 }
 .hero__image {
+  transform-origin: 72% 45%; // le léger zoom n'atteint jamais la tête ni les pieds
   animation: hero-zoom 22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 .hero__video {
@@ -47,7 +50,7 @@
 }
 @keyframes hero-zoom {
   from {
-    scale: 1.12;
+    scale: 1.04;
   }
 }
 // Apparition séquencée : surtitre, titre ligne par ligne (masque), texte, boutons — le tout en moins d'une seconde et demie
@@ -90,7 +93,7 @@ em.hero__ligne > span {
   position: relative;
   z-index: 1;
   max-width: 660px;
-  padding: 0 var(--gutter) clamp(56px, 11vh, 120px) clamp(20px, 6vw, 96px);
+  padding: 0 var(--gutter) clamp(48px, 10vh, 112px) clamp(20px, 6vw, 96px);
 }
 .hero__surtitre {
   margin-bottom: 20px;
@@ -115,36 +118,92 @@ em.hero__ligne > span {
   flex-wrap: wrap;
   gap: 14px;
 }
-@media (max-width: $mobile) {
+
+@media (max-aspect-ratio: 1/1) {
   .hero {
-    min-height: max(560px, 100svh);
+    display: block;
+    min-height: 0;
+    color: var(--charbon);
+    background: var(--ivoire);
     &::after {
-      background: linear-gradient(0deg, rgba(25, 23, 20, 0.78) 0%, rgba(25, 23, 20, 0.3) 52%, rgba(25, 23, 20, 0.1) 100%);
+      display: none;
     }
   }
+  .hero__media {
+    position: relative;
+    height: min(48svh, calc(100vw * 941 / 982));
+    overflow: hidden;
+  }
   .hero__image {
-    object-position: 50% 30%;
+    position: static;
+    display: block;
+    height: 100%;
+    margin: 0 auto;
+    mask-image: none;
   }
   .hero__contenu {
-    width: 100%;
-    padding: 0 20px max(24px, 4svh);
+    max-width: none;
+    padding: 20px var(--gutter) 28px;
   }
   .hero__surtitre {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    color: var(--terracotta-texte);
   }
   .hero__titre {
-    font-size: clamp(3rem, min(15vw, 8.5svh), 5.25rem);
+    font-size: clamp(2.75rem, min(14vw, 8svh), 5rem);
+    em {
+      color: var(--terracotta-texte);
+    }
   }
   .hero__texte {
-    margin: 14px 0 20px;
+    margin: 12px 0 18px;
     font-size: 1rem;
   }
   .hero__actions {
-    flex-direction: column;
     gap: 8px;
+  }
+  .hero .btn--light {
+    background: var(--charbon);
+    color: var(--ivoire);
+  }
+  .hero .btn--ghost {
+    border-color: var(--charbon);
+    color: var(--charbon);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: $mobile) {
+  .hero__actions {
+    flex-direction: column;
     .btn {
       width: 100%;
     }
+  }
+}
+// Tablette verticale : photo plus grande, texte centré sous elle
+@media (max-aspect-ratio: 1/1) and (min-width: ($mobile + 1)) {
+  .hero__media {
+    height: min(calc(100svh - 480px), calc(100vw * 941 / 982));
+  }
+  .hero__contenu {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding-top: 28px;
+  }
+  .hero__titre em {
+    padding-left: 0;
+  }
+}
+// Petits écrans : on garde le titre et les boutons dans le premier écran
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .hero__media {
+    height: min(42svh, calc(100vw * 941 / 982));
+  }
+  .hero__texte {
+    display: none;
+  }
+  .hero__actions {
+    margin-top: 14px;
   }
 }
 
