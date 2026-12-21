@@ -179,6 +179,15 @@ ${liste([['/mentions-legales/', 'Mentions légales'], ['/politique-confidentiali
 }
 
 /** Page complète : tête, en-tête commun, contenu principal, pied de page commun, tiroir du panier. */
+// Référence des prix et tailles pour le panier : le navigateur ne garde que l'identifiant, la taille et la quantité
+let catalogueCache;
+function catalogueJson(produits) {
+  catalogueCache ??= JSON.stringify(
+    Object.fromEntries(produits.map((p) => [p.id, { nom: p.nom, prix: p.prix, tailles: p.tailles, coloris: p.coloris, image: img(p.slug, 480), url: urlProduit(p) }])),
+  ).replace(/</g, '\\u003c');
+  return catalogueCache;
+}
+
 export function miseEnPage(page, contenu, ctx) {
   return `${tete(page, ctx.versions)}
   <body>
@@ -191,6 +200,7 @@ ${contenu.replace(/\n+$/, '')}
 
 ${pied(ctx.categories)}
 
+    <script type="application/json" id="catalogue">${catalogueJson(ctx.produits)}</script>
     <dialog class="dialog dialog--drawer" id="panier" aria-label="Votre panier"></dialog>
     <dialog class="dialog dialog--recherche" id="recherche-site" aria-labelledby="recherche-titre">
       <div class="recherche">
