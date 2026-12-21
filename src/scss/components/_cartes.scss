@@ -1,64 +1,94 @@
-// Carte produit : photo, nom, prix et ajout rapide « + » (src/js/modules/ajout-rapide.js).
+// Carte produit : photo 3:4, favori, ajout rapide « + » (src/js/modules/ajout-rapide.js), nom et prix.
 @use '../base/variables' as *;
 
 .product-card {
+  position: relative;
   min-width: 0;
-
-  &:hover .product-card__media {
-    transform: translateY(-6px);
-    box-shadow: 0 22px 40px -22px rgba(255, 90, 60, 0.7);
-  }
-  &:hover .product-card__image .media {
-    transform: scale(1.06);
-  }
 }
 
 .product-card__media {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 20px;
-  background: var(--color-sand);
-  transition:
-    transform 0.45s var(--ease-out),
-    box-shadow 0.45s;
-
-  @media (max-width: $mobile) {
-    border-radius: 14px;
-  }
+  background: var(--pierre);
 }
 .product-card__image {
   display: block;
   width: 100%;
   height: 100%;
-
   .media {
-    transition: transform 0.9s var(--ease-out);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+}
+@media (hover: hover) {
+  .product-card:hover .product-card__image .media {
+    transform: scale(1.03);
   }
 }
 
-// Bouton « + » d'ajout rapide
+// Mention « Nouveau », en texte simple
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  background: var(--ivoire);
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+// Boutons ronds posés sur la photo : favori (haut) et ajout rapide (bas)
+.product-card__fav,
 .product-card__add {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: 36px;
-  height: 36px;
+  right: 8px;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: rgba(250, 245, 235, 0.92);
+  color: var(--charbon);
   transition:
-    background 0.25s,
-    color 0.25s,
-    transform 0.3s;
-
+    background 0.2s,
+    color 0.2s;
   &:hover {
-    background: var(--gradient-sunset);
-    transform: rotate(90deg) scale(1.08);
+    background: var(--charbon);
+    color: var(--ivoire);
   }
   .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+.product-card__fav {
+  top: 8px;
+  &[aria-pressed='true'] {
+    color: var(--terracotta-texte);
+    .icon--coeur {
+      fill: currentColor;
+    }
+  }
+  &[aria-pressed='true']:hover {
+    color: var(--ivoire);
+  }
+}
+.icon--coeur {
+  fill: none;
+  transition: transform 0.3s var(--ease-out);
+}
+.product-card__fav.is-pulse .icon--coeur {
+  transform: scale(1.25);
+}
+.product-card__add {
+  bottom: 8px;
+  .icon {
+    width: 14px;
+    height: 14px;
     transition: transform 0.2s;
   }
   &[aria-expanded='true'] .icon {
@@ -69,158 +99,73 @@
 // Choix de la taille, déplié par le bouton « + »
 .product-card__sizes {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: auto 0 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  padding: 10px 56px 10px 10px;
-  border-radius: 0 0 20px 20px;
-  background: var(--color-white);
-
+  padding: 10px 60px 10px 10px;
+  background: var(--ivoire);
   &[hidden] {
     display: none;
   }
   button {
-    min-width: 40px;
-    padding: 8px 6px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 500;
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--filet);
+    font-size: var(--t-petit);
+    font-weight: 600;
   }
-  button:hover {
-    background: var(--gradient-sunset);
-    color: var(--color-ink);
-  }
-
-  @media (max-width: $mobile) {
-    border-radius: 0 0 14px 14px;
+  button:hover,
+  button:focus-visible {
+    border-color: var(--charbon);
+    background: var(--charbon);
+    color: var(--ivoire);
   }
 }
 
 .product-card__info {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   margin-top: 14px;
 }
 .product-card__name {
-  font: inherit;
-
-  a {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.067em;
-    text-transform: uppercase;
-  }
+  font-size: var(--t-texte);
+  font-weight: 600;
+  line-height: 1.35;
   a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  // Toute la carte est cliquable, sans dupliquer le lien
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
 }
 .product-card__price {
+  flex: none;
+  font-size: var(--t-texte);
+  font-variant-numeric: tabular-nums;
+}
+.product-card__meta {
   margin-top: 2px;
-  font-size: 12px;
-  letter-spacing: 0.067em;
-  text-transform: uppercase;
+  color: var(--gris);
+  font-size: var(--t-petit);
+}
+// Les boutons restent au-dessus du lien étendu à toute la carte
+.product-card__fav,
+.product-card__add,
+.product-card__sizes {
+  z-index: 2;
 }
 
-// Étiquette « Nouveau »
+// Ancienne étiquette (pages pas encore refaites)
 .badge-new {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--color-pink);
-  color: var(--color-white);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.093em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  transform: rotate(-3deg);
-  animation: wiggle 3.5s ease-in-out infinite;
-}
-@keyframes wiggle {
-  0%,
-  88%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  92% {
-    transform: rotate(4deg) scale(1.08);
-  }
-  96% {
-    transform: rotate(-5deg);
-  }
-}
-
-// Tuiles de catégories (bande sombre de l'accueil)
-.tile {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 26px;
-  background: #3a2c22;
-  color: var(--color-white);
-  transition:
-    transform 0.5s var(--ease-out),
-    box-shadow 0.5s;
-
-  &:hover {
-    transform: translateY(-8px) rotate(-1.2deg);
-    box-shadow: 0 30px 60px -24px rgba(255, 90, 60, 0.65);
-  }
-  li:nth-child(even) > &:hover {
-    transform: translateY(-8px) rotate(1.2deg);
-  }
-  &:hover .tile__media {
-    transform: scale(1.07);
-  }
-  &:hover .tile__label > span {
-    background: var(--gradient-sunset);
-    transform: scale(1.06);
-  }
-
-  @media (max-width: $mobile) {
-    border-radius: 18px;
-  }
-}
-.tile__media {
-  transition: transform 0.9s var(--ease-out);
-}
-.tile__label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-
-  > span {
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: var(--color-white);
-    color: var(--color-ink);
-    font-weight: 600;
-    text-shadow: none;
-    white-space: nowrap;
-    transition:
-      background 0.3s,
-      transform 0.3s;
-  }
-}
-.tile__icon {
-  width: 30px;
-  height: 30px;
-  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.4));
+  font-size: var(--t-mini);
+  font-weight: 600;
+  color: var(--terracotta-texte);
 }

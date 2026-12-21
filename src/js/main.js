@@ -4,10 +4,9 @@
 
 import { initHeader } from './modules/header.js';
 import { initReveal } from './modules/reveal.js';
-import { initScrollProgress } from './modules/progression.js';
-import { initHeroVideo } from './modules/video-accueil.js';
 import { initCart } from './modules/panier.js';
 import { initQuickAdd } from './modules/ajout-rapide.js';
+import { initFavoris } from './modules/favoris.js';
 import { initProductForm } from './modules/fiche-produit.js';
 import { initShop } from './modules/boutique.js';
 import { initNewsletter } from './modules/newsletter.js';
@@ -16,10 +15,9 @@ import { cleanUpLegacy } from './modules/nettoyage.js';
 
 initHeader();
 initReveal();
-initScrollProgress();
-initHeroVideo();
 initCart();
 initQuickAdd();
+initFavoris();
 initProductForm();
 initShop();
 initNewsletter();

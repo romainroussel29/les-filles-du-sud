@@ -1,0 +1,25 @@
+// Page Favoris : cartes filtrées par src/js/modules/favoris.js.
+.favoris__info {
+  margin-bottom: 24px;
+  color: var(--gris);
+  font-size: var(--t-petit);
+}
+// Les cartes restent masquées jusqu'au premier tri par le script (pas d'affichage furtif des 43 pièces)
+[data-fav-list]:not(.is-ready) > * {
+  display: none;
+}
+.favoris__vide {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 48px 0 24px;
+  &[hidden] {
+    display: none;
+  }
+  .title-display {
+    font-size: var(--t-3);
+  }
+  .btn {
+    margin-top: 12px;
+  }
+}

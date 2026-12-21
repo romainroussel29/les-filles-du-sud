@@ -42,25 +42,8 @@
   flex: none;
 }
 
-// Fine barre dégradée qui suit la lecture de la page (CSS pur si le navigateur le permet)
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  height: 3px;
-  background: var(--gradient-sunset);
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root);
-  }
-}
-@keyframes scroll-progress {
-  to {
-    transform: scaleX(1);
-  }
+
+// Bloque le défilement de la page derrière le menu mobile
+.no-scroll {
+  overflow: hidden;
 }

@@ -57,7 +57,7 @@ ${canon ? `    <link rel="canonical" href="${SITE}${page.url}">\n` : ''}
     <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#ff5a3c">
+    <meta name="theme-color" content="#faf5eb">
 
     <meta property="og:type" content="${page.ogType || 'website'}">
     <meta property="og:site_name" content="Vibe du Sud">
@@ -67,8 +67,8 @@ ${canon ? `    <link rel="canonical" href="${SITE}${page.url}">\n` : ''}
 ${canon ? `    <meta property="og:url" content="${SITE}${page.url}">\n` : ''}    <meta property="og:image" content="${ogImage}">
 ${ogImage === IMAGE_PARTAGE ? '    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n' : ''}    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/unbounded-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 ${pre ? `    <link rel="preload" as="image" href="${pre.href}" imagesrcset="${pre.srcset}" imagesizes="${pre.sizes}" fetchpriority="high">\n` : ''}    <link rel="stylesheet" href="/assets/css/style.min.css?v=${v.css}">
     <script>document.documentElement.classList.add('js')</script>
     <script src="/assets/js/main.min.js?v=${v.js}" defer></script>
@@ -76,110 +76,104 @@ ${(page.donneesStructurees || []).map((o) => '    ' + json(o)).join('\n')}
   </head>`;
 }
 
-const NAV = [
-  ['/boutique/', 'Boutique'],
-  ['/boutique/nouveautes/', 'Nouveautés'],
-  ['/boutique/robes/', 'Robes'],
-  ['/boutique/maillots-de-bain/', 'Maillots'],
-  ['/boutique/sacs/', 'Sacs'],
-  ['/boutique/accessoires/', 'Accessoires'],
-];
-const ANNONCES = ['Livraison offerte dès 80 €', 'Retours gratuits sous 30 jours', 'Nouveau drop été 2026', 'Dessiné à Marseille'];
-const defilant = (classe, items) => {
-  const groupe = items
-    .map((t) => `<span class="marquee__item">${t}<span class="marquee__star" aria-hidden="true">✺</span></span>`)
-    .join('');
-  return `<div class="marquee ${classe}"><div class="marquee__track"><span class="marquee__group">${groupe}</span><span class="marquee__group" aria-hidden="true">${groupe}</span></div></div>`;
-};
+const icone = (nom, classe = '') => `<svg class="icon${classe ? ' ' + classe : ''}" aria-hidden="true"><use href="/assets/icons/sprite.svg#${nom}"></use></svg>`;
+export const MENTION_DEMO = 'Boutique de démonstration réalisée par Phénix Dev. Aucun achat ni paiement réel n’est possible.';
 
-function entete(page) {
-  const liens = NAV.map(
-    ([url, nom]) =>
-      `          <li><a href="${url}" class="site-nav__link"${url === page.navActive ? ' aria-current="page"' : ''}>${nom}</a></li>`,
-  ).join('\n');
-  return `    <header class="site-header"${page.enteteTransparente ? ' data-transparent' : ''}>
-      ${defilant('marquee--announcement', ANNONCES)}
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a href="/" class="site-nav__home" aria-label="Vibe du Sud, accueil">
-          <span class="logo">
-          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
-            <g class="logo__rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+const LOGO = `<svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M20 4 V8" /><path d="M8.7 8.7 L11.5 11.5" /><path d="M31.3 8.7 L28.5 11.5" /><path d="M3 18 H7" /><path d="M33 18 H37" />
             </g>
             <path d="M9.5 22 A10.5 10.5 0 0 1 30.5 22 Z" fill="currentColor" />
             <path d="M2 27.5 q4.5 -3 9 0 t9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             <path d="M6.5 33 q4.5 -3 9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
-            <span class="logo__text title-display">Vibe <em>du</em> Sud</span>
-          </span>
-        </a>
+          <span class="logo__text">Vibe <em>du</em> Sud</span>`;
+
+function entete(page, categories) {
+  const actif = (url) => (url === page.navActive ? ' aria-current="page"' : '');
+  const lien = (url, nom) => `<a href="${url}" class="site-nav__link"${actif(url)}>${nom}</a>`;
+  const sousMenu = [['/boutique/', 'Toute la collection'], ...categories.map((c) => [`/boutique/${c.slug}/`, echapper(c.nom)])]
+    .map(([url, nom]) => `              <li><a href="${url}"${actif(url)}>${nom}</a></li>`)
+    .join('\n');
+  return `    <header class="site-header"${page.enteteTransparente ? ' data-transparent' : ''}>
+      <p class="site-header__annonce"><span class="site-header__livraison">Livraison offerte dès 80 €</span><span class="site-header__sep" aria-hidden="true">·</span><span class="site-header__demo">Boutique de démonstration Phénix Dev, aucun achat réel</span></p>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">${icone('menu')}</button>
         <ul class="site-nav__links" id="menu-principal">
-${liens}
+          <li>${lien('/boutique/nouveautes/', 'Nouveautés')}</li>
+          <li class="site-nav__groupe">
+            <button type="button" class="site-nav__link" data-submenu-toggle aria-expanded="false" aria-controls="sous-menu-collection">Collection<span class="site-nav__chevron" aria-hidden="true"></span></button>
+            <ul class="site-nav__sous-menu" id="sous-menu-collection">
+${sousMenu}
+            </ul>
+          </li>
+          <li>${lien('/boutique/robes/', 'Robes')}</li>
+          <li>${lien('/boutique/maillots-de-bain/', 'Maillots de bain')}</li>
+          <li>${lien('/a-propos/', 'Notre histoire')}</li>
         </ul>
+        <a href="/" class="site-nav__home logo" aria-label="Vibe du Sud, accueil">
+          ${LOGO}
+        </a>
         <div class="site-nav__actions">
-          <a href="/boutique/#recherche" class="site-nav__link">Recherche</a>
-          <button type="button" class="site-nav__link" data-cart-open aria-label="Ouvrir le panier">Panier (<span data-cart-count>0</span>)</button>
+          <a href="/boutique/#recherche" class="site-nav__icon" aria-label="Rechercher">${icone('recherche')}</a>
+          <a href="/favoris/" class="site-nav__icon" data-fav-link aria-label="Favoris"${actif('/favoris/')}>${icone('coeur', 'icon--coeur')}<span class="site-nav__count" data-fav-count hidden>0</span></a>
+          <button type="button" class="site-nav__icon" data-cart-open aria-label="Ouvrir le panier">${icone('sac')}<span class="site-nav__count" data-cart-count hidden>0</span></button>
         </div>
-        <button type="button" class="site-nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#menu"></use></svg></button>
       </nav>
     </header>`;
 }
 
 function pied(categories) {
-  const collection = categories
-    .map((c) => `              <li><a href="/boutique/${c.slug}/">${echapper(c.nom)}</a></li>`)
-    .join('\n');
+  const liste = (liens) => liens.map(([url, nom]) => `              <li><a href="${url}">${nom}</a></li>`).join('\n');
   return `    <footer class="site-footer">
-      <div class="site-footer__top">
-        <section class="newsletter" aria-labelledby="newsletter-title">
-          <h2 id="newsletter-title" class="newsletter__title title-display">Rejoins la vibe</h2>
-          <p>Les drops, les ventes privées et un peu de soleil direct dans ta boîte mail.</p>
-          <form class="newsletter__form" data-newsletter>
-            <label for="newsletter-email" class="visually-hidden">Votre adresse e-mail</label>
-            <input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="Votre adresse e-mail">
-            <button type="submit">S’inscrire</button>
+      <div class="site-footer__haut">
+        <section class="newsletter" aria-labelledby="newsletter-titre">
+          <h2 id="newsletter-titre" class="newsletter__titre title-display">Des nouvelles <em>du Sud</em></h2>
+          <p class="newsletter__texte">Les nouvelles pièces et les carnets d’été, une fois par mois.</p>
+          <form class="newsletter__form" data-newsletter novalidate>
+            <label for="newsletter-email">Adresse e-mail</label>
+            <div class="newsletter__champ">
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" required aria-describedby="newsletter-aide">
+              <button type="submit" class="btn btn--dark">S’inscrire</button>
+            </div>
+            <p id="newsletter-aide" class="newsletter__aide">Inscription simulée : aucune adresse n’est enregistrée ni transmise.</p>
           </form>
-          <address class="site-footer__contact">
-            Vibe du Sud · 14 chemin des Cigales, 13007 Marseille<br>
-            <a href="mailto:contact@vibe-du-sud.fr">contact@vibe-du-sud.fr</a>
-          </address>
         </section>
 
         <nav class="footer-nav" aria-label="Pied de page">
           <div>
-            <h2 class="title-wide">Collection</h2>
+            <h2 class="footer-nav__titre">La collection</h2>
             <ul class="footer-nav__list">
-              <li><a href="/boutique/nouveautes/">Nouveautés</a></li>
-${collection}
+${liste([['/boutique/nouveautes/', 'Nouveautés'], ...categories.map((c) => [`/boutique/${c.slug}/`, echapper(c.nom)])])}
             </ul>
           </div>
           <div>
-            <h2 class="title-wide">Aide</h2>
+            <h2 class="footer-nav__titre">Service client</h2>
             <ul class="footer-nav__list">
-              <li><a href="/contact/#livraison">Livraison</a></li>
-              <li><a href="/contact/#retours">Retours et échanges</a></li>
-              <li><a href="/contact/#guide-des-tailles">Guide des tailles</a></li>
-              <li><a href="/contact/">Nous contacter</a></li>
+${liste([['/contact/#livraison', 'Livraison'], ['/contact/#retours', 'Retours et échanges'], ['/contact/#guide-des-tailles', 'Guide des tailles'], ['/contact/', 'Nous écrire']])}
             </ul>
           </div>
           <div>
-            <h2 class="title-wide">La maison</h2>
+            <h2 class="footer-nav__titre">Notre univers</h2>
             <ul class="footer-nav__list">
-              <li><a href="/a-propos/">Notre histoire</a></li>
-              <li><a href="/contact/">Contact</a></li>
-              <li><a href="/mentions-legales/">Mentions légales</a></li>
-              <li><a href="/politique-confidentialite/">Confidentialité</a></li>
+${liste([['/a-propos/', 'Notre histoire'], ['/favoris/', 'Vos favoris']])}
+            </ul>
+          </div>
+          <div class="footer-nav__demo">
+            <h2 class="footer-nav__titre">Cette démonstration</h2>
+            <p>Vibe du Sud est une marque fictive. ${MENTION_DEMO}</p>
+            <ul class="footer-nav__list">
+${liste([['/mentions-legales/', 'Mentions légales'], ['/politique-confidentialite/', 'Confidentialité']])}
             </ul>
           </div>
         </nav>
       </div>
-
-      <div aria-hidden="true">${defilant('marquee--footer', ['Vibe du Sud', 'Soleil, sel &amp; lin', 'vibe-du-sud.fr'])}</div>
-      <div class="site-footer__brand" aria-hidden="true">
-        <svg class="site-footer__emblem" aria-hidden="true"><use href="/assets/icons/sprite.svg#soleil"></use></svg>
-        <p class="site-footer__wordmark title-display text-gradient">Vibe du Sud</p>
+      <div class="site-footer__bas">
+        <a href="/" class="logo" aria-label="Vibe du Sud, accueil">
+          ${LOGO}
+        </a>
+        <p>© <span data-year>2026</span> Vibe du Sud · Conception et réalisation <a href="https://phenixdev.fr" rel="noopener">Phénix Dev</a></p>
       </div>
-      <p class="site-footer__legal">© <span data-year>2026</span> Vibe du Sud. Tous droits réservés.</p>
     </footer>`;
 }
 
@@ -188,8 +182,7 @@ export function miseEnPage(page, contenu, ctx) {
   return `${tete(page, ctx.versions)}
   <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
-${entete(page)}
+${entete(page, ctx.categories)}
 
     <main id="contenu">
 ${contenu.replace(/\n+$/, '')}
@@ -203,20 +196,26 @@ ${pied(ctx.categories)}
 `;
 }
 
-export function carteProduit(p, ctx, titre = 'h3') {
+/** Carte produit. options.sizes : attribut sizes de l'image ; options.chargement : 'lazy' (défaut) ou 'eager'. */
+export function carteProduit(p, ctx, titre = 'h3', options = {}) {
   const url = urlProduit(p);
   const nomCat = ctx.categories.find((c) => c.slug === p.categorie).nom;
-  const tailles = p.tailles.join('|');
-  return `          <article class="product-card reveal" data-product-card data-id="${p.id}" data-name="${echapper(p.nom)}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(tailles)}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}">
+  const unique = p.tailles[0] === 'Taille unique';
+  const nom = echapper(p.nom);
+  const variantes = unique ? 'Taille unique' : `${p.tailles.length} ${p.categorie === 'accessoires' ? 'pointures' : 'tailles'}`;
+  return `          <article class="product-card" data-product-card data-id="${p.id}" data-name="${nom}" data-price="${p.prix}" data-color="${echapper(p.coloris)}" data-image="${img(p.slug, 480)}" data-url="${url}" data-sizes="${echapper(p.tailles.join('|'))}" data-search="${echapper(`${p.nom} ${p.coloris} ${p.matiere} ${nomCat}`)}">
             <div class="product-card__media">
               <a href="${url}" class="product-card__image" tabindex="-1" aria-hidden="true">
-                <img class="media" src="${img(p.slug, 896)}" srcset="${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w" sizes="(max-width: 640px) 72vw, (max-width: 1020px) 50vw, 400px" width="896" height="1200" alt="${echapper(altProduit(p))}" loading="lazy" decoding="async">
+                <img class="media" src="${img(p.slug, 896)}" srcset="${img(p.slug, 480)} 480w, ${img(p.slug, 896)} 896w" sizes="${options.sizes || '(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw'}" width="896" height="1200" alt="${echapper(altProduit(p))}" loading="${options.chargement || 'lazy'}" decoding="async">
               </a>
-              <button type="button" class="product-card__add" data-quick-add aria-label="${p.tailles[0] === 'Taille unique' ? `Ajouter ${echapper(p.nom)} au panier"` : `Ajout rapide de ${echapper(p.nom)}" aria-expanded="false"`}><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+${p.nouveau ? '              <span class="product-card__badge">Nouveau</span>\n' : ''}              <button type="button" class="product-card__fav" data-fav="${p.slug}" aria-pressed="false" aria-label="Ajouter ${nom} aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="${unique ? `Ajouter ${nom} au panier"` : `Ajout rapide de ${nom}" aria-expanded="false"`}><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
             </div>
             <div class="product-card__info">
-              <${titre} class="product-card__name"><a href="${url}">${echapper(p.nom)}</a></${titre}>
-${p.nouveau ? '              <span class="badge-new">Nouveau</span>\n' : ''}            </div>
-            <p class="product-card__price">${prix(p.prix)}</p>
+              <${titre} class="product-card__name"><a href="${url}">${nom}</a></${titre}>
+              <p class="product-card__price">${prix(p.prix)}</p>
+            </div>
+            <p class="product-card__meta">${echapper(p.coloris)} · ${variantes}</p>
           </article>`;
 }
+

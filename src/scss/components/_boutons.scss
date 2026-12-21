@@ -1,83 +1,87 @@
-// Boutons : plein sombre, contour clair (sur photo) et dégradé coucher de soleil.
+// Boutons : plein charbon, clair (sur photo), contour, et lien souligné.
 @use '../base/variables' as *;
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 17px 40px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.067em;
-  text-transform: uppercase;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   transition:
-    transform 0.25s var(--ease-out),
-    box-shadow 0.25s,
-    background-color 0.2s,
-    color 0.2s,
-    background-position 0.6s;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
-
-  @media (max-width: $mobile) {
-    padding: 15px 28px;
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 .btn--block {
   width: 100%;
 }
-
 .btn--dark {
-  background: var(--color-ink);
-  color: var(--color-white);
-
+  background: var(--charbon);
+  color: var(--ivoire);
   &:hover {
-    box-shadow: rgba(0, 0, 0, 0.15) 0 2px 10px 0;
+    background: var(--terracotta-texte);
   }
 }
-
+.btn--light {
+  background: var(--ivoire);
+  color: var(--charbon);
+  &:hover {
+    background: #fff;
+  }
+}
+.btn--line {
+  border-color: currentColor;
+  &:hover {
+    background: var(--charbon);
+    border-color: var(--charbon);
+    color: var(--ivoire);
+  }
+}
+// Contour clair, sur une photo sombre
 .btn--ghost {
-  border-color: var(--color-white);
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-
+  border-color: rgba(250, 245, 235, 0.8);
+  color: var(--ivoire);
   &:hover {
-    background: var(--color-white);
-    color: var(--color-ink);
+    background: rgba(250, 245, 235, 0.14);
   }
 }
-
+// Ancienne variante, alignée sur le bouton contour le temps de refaire les pages
 .btn--gradient {
-  position: relative;
-  overflow: hidden;
-  background: var(--gradient-sunset);
-  background-size: 200% 100%;
-  color: var(--color-ink);
-  font-weight: 600;
+  @extend .btn--line;
+}
 
-  &:hover {
-    background-position: 100% 0;
-    transform: translateY(-3px) rotate(-1.5deg);
-    box-shadow: 0 14px 34px -10px rgba(255, 61, 139, 0.6);
-  }
-  // Reflet qui traverse le bouton au survol
+// Lien d'action souligné (« Voir les nouveautés → »)
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 0.2s;
   &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transform: translateX(-120%) skewX(-20deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    content: '→';
+    transition: transform 0.25s var(--ease-out);
+  }
+  &:hover {
+    color: var(--terracotta-texte);
   }
   &:hover::after {
-    transform: translateX(120%) skewX(-20deg);
-    transition: transform 0.7s;
+    transform: translateX(4px);
   }
 }

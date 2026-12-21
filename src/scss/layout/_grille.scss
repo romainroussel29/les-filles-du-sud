@@ -70,21 +70,19 @@
 // Grille de produits
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 56px 20px;
-
-  > :nth-child(3n + 2) {
-    --reveal-delay: 80ms;
-  }
-  > :nth-child(3n + 3) {
-    --reveal-delay: 160ms;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 20px;
 
   @media (max-width: $tablette) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media (max-width: $mobile) {
-    gap: 40px 12px;
+    gap: 32px 12px;
+  }
+}
+.product-grid--4 {
+  @media (min-width: ($tablette + 1)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

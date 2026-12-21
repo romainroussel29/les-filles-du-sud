@@ -1,119 +1,344 @@
-// En-tête fixe : plein par défaut ; transparent sur les grandes photos (attribut data-transparent)
-// tant que la page n'a pas défilé (classe is-scrolled posée par src/js/modules/header.js).
+// En-tête : bandeau statique, navigation, menu « Collection », icônes recherche / favoris / panier.
+// Collant en haut de page ; transparent sur la photo d'accueil ([data-transparent]) jusqu'au défilement.
 @use '../base/variables' as *;
 
+$annonce: 34px;
+
 .site-header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 30;
-  color: var(--color-ink);
-  background: rgba(255, 247, 236, 0.86);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: -$annonce; // le bandeau défile, la navigation reste
+  z-index: 40;
+  color: var(--charbon);
+  background: var(--ivoire);
+  border-bottom: 1px solid var(--filet);
   transition:
     background-color 0.3s,
-    color 0.3s;
+    color 0.3s,
+    border-color 0.3s,
+    top 0.3s var(--ease-out);
 }
-.site-header[data-transparent]:not(.is-scrolled):not(.is-menu-open) {
-  color: var(--color-white);
-  background: transparent;
-  backdrop-filter: none;
-  border-bottom-color: transparent;
+
+.site-header__annonce {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: $annonce;
+  padding: 0 16px;
+  background: var(--charbon);
+  color: var(--ivoire);
+  font-size: var(--t-mini);
+  letter-spacing: 0.02em;
+  text-align: center;
+  gap: 0.5em;
+  @media (max-width: $mobile) {
+    .site-header__livraison,
+    .site-header__sep {
+      display: none;
+    }
+  }
 }
 
 .site-nav {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  height: 60px;
+  gap: 16px;
+  height: var(--header-height);
   padding: 0 var(--gutter);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.071em;
-  text-transform: uppercase;
 }
 .site-nav__home {
-  display: inline-flex;
+  grid-column: 2;
+  grid-row: 1;
 }
+
+// Liens principaux (ordinateur)
 .site-nav__links {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
-  gap: 28px;
-  margin-left: auto;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 30px);
 }
-.site-nav__actions {
-  display: flex;
-  gap: 28px;
-}
-
-// Soulignement dégradé qui se déroule au survol
 .site-nav__link {
-  padding-bottom: 3px;
-  font-weight: 500;
-  background: linear-gradient(90deg, var(--color-coral), var(--color-pink)) no-repeat left bottom / 0 2px;
-  transition: background-size 0.3s var(--ease-out);
-
-  &:hover,
-  &[aria-current='page'] {
-    background-size: 100% 2px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--t-petit);
+  font-weight: 600;
+  white-space: nowrap;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  &:hover::after,
+  &[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+}
+.site-nav__chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+  [aria-expanded='true'] > & {
+    transform: translateY(3px) rotate(-135deg);
   }
 }
 
-// Bouton du menu mobile
-.site-nav__toggle {
-  display: none;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  margin-right: -8px;
+// Menu déroulant « Collection »
+.site-nav__groupe {
+  position: relative;
+}
+.site-nav__sous-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -24px;
+  min-width: 240px;
+  padding: 14px 0;
+  background: var(--ivoire);
+  color: var(--charbon);
+  border: 1px solid var(--filet);
+  box-shadow: 0 18px 40px -24px rgba(37, 35, 31, 0.35);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s var(--ease-out),
+    visibility 0.2s;
+  [aria-expanded='true'] + & {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  a {
+    display: block;
+    padding: 9px 24px;
+    font-size: var(--t-petit);
+  }
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--terracotta-texte);
+  }
+  li:first-child a {
+    font-weight: 600;
+  }
+}
 
+// Icônes
+.site-nav__actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.site-nav__icon,
+.site-nav__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  &:hover {
+    background: rgba(37, 35, 31, 0.06);
+  }
   .icon {
     width: 22px;
     height: 22px;
   }
+  &[aria-current='page'] .icon--coeur {
+    fill: currentColor;
+  }
+}
+.site-nav__count {
+  position: absolute;
+  top: 5px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--terracotta-texte);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  &[hidden] {
+    display: none;
+  }
+}
+.site-nav__toggle {
+  display: none;
 }
 
+// Logo
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.logo__mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.logo__text {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  em {
+    font-size: 0.82em;
+    color: var(--terracotta-texte);
+  }
+}
+
+// Version transparente sur la grande photo d'accueil
+.site-header[data-transparent] {
+  position: fixed;
+  inset: 0 0 auto;
+  top: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ivoire);
+  .logo__text em {
+    color: inherit;
+  }
+  .site-nav__icon:hover {
+    background: rgba(250, 245, 235, 0.14);
+  }
+  // Voile discret pour garder le texte lisible sur le ciel
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -40px;
+    z-index: -1;
+    background: linear-gradient(rgba(25, 23, 20, 0.38), transparent);
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+}
+.site-header[data-transparent].is-scrolled,
+.site-header[data-transparent].is-menu-open {
+  background: var(--ivoire);
+  border-color: var(--filet);
+  color: var(--charbon);
+  top: -$annonce;
+  &::before {
+    opacity: 0;
+  }
+  .logo__text em {
+    color: var(--terracotta-texte);
+  }
+  .site-nav__icon:hover {
+    background: rgba(37, 35, 31, 0.06);
+  }
+}
+.site-header[data-transparent].is-menu-open {
+  top: 0;
+}
+
+// Tablette et mobile : menu dans un tiroir sous la barre
 @media (max-width: $tablette) {
   .site-nav {
-    gap: 16px;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px;
+    padding: 0 8px;
   }
   .site-nav__toggle {
     display: grid;
+    grid-column: 1;
   }
-  .site-nav__actions {
-    margin-left: auto;
+  .site-nav__home {
+    justify-self: center;
   }
-  // Le menu se déplie sous l'en-tête
+  .logo__text {
+    font-size: 1.5rem;
+  }
+  .logo__mark {
+    width: 26px;
+    height: 26px;
+  }
+  // Tiroir ancré sous la barre : reste juste quel que soit l'état de l'en-tête
   .site-nav__links {
     position: absolute;
+    grid-column: auto; // sinon la zone de grille (et non le bord de la barre) sert de référence
     top: 100%;
     left: 0;
     right: 0;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: 8px var(--gutter) 24px;
-    background: var(--color-cream);
-    color: var(--color-ink);
-    border-bottom: 1px solid var(--color-line);
-    font-size: 13px;
-
-    li a {
-      display: block;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--color-line);
-      background: none;
+    height: calc(100dvh - var(--header-height));
+    display: block;
+    padding: 12px var(--gutter) 40px;
+    overflow-y: auto;
+    background: var(--ivoire);
+    color: var(--charbon);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+    > li {
+      border-bottom: 1px solid var(--filet);
+    }
+    .site-nav__link {
+      width: 100%;
+      justify-content: space-between;
+      min-height: 60px;
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      &::after {
+        display: none;
+      }
     }
   }
-  .site-header.is-menu-open .site-nav__links {
-    display: flex;
+  .is-menu-open .site-nav__links {
+    visibility: visible;
+    opacity: 1;
+  }
+  .site-nav__sous-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 16px;
+    border: 0;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    [aria-expanded='true'] + & {
+      display: block;
+    }
+    a {
+      padding: 10px 0;
+      font-size: var(--t-texte);
+    }
   }
 }
-
-@media (max-width: $mobile) {
-  .site-nav__actions {
-    gap: 16px;
+@media (max-width: 380px) {
+  .logo__mark {
+    display: none;
   }
 }

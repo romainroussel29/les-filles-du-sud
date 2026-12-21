@@ -22,7 +22,7 @@
     "prechargerImage": {
       "href": "/assets/img/femme-robe-lin-calanque-marseille-1376w.webp",
       "srcset": "/assets/img/femme-robe-lin-calanque-marseille-480w.webp 480w, /assets/img/femme-robe-lin-calanque-marseille-960w.webp 960w, /assets/img/femme-robe-lin-calanque-marseille-1376w.webp 1376w",
-      "sizes": "100vw"
+      "sizes": "(max-aspect-ratio: 1/1) 180vh, 100vw"
     },
     "enteteTransparente": true,
     "donneesStructurees": [
@@ -290,5 +290,17 @@
         ]
       }
     ]
+  },
+  "favoris": {
+    "fichier": "favoris/index.html",
+    "titre": "Vos favoris | Vibe du Sud",
+    "description": "Les pièces Vibe du Sud que vous avez mises de côté, enregistrées dans ce navigateur, sans compte.",
+    "robots": "noindex, follow",
+    "canonique": false,
+    "ogType": "website",
+    "ogImage": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
+    "prechargerImage": null,
+    "enteteTransparente": false,
+    "donneesStructurees": []
   }
 }

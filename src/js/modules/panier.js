@@ -18,7 +18,10 @@ export function closeCart() {
 }
 
 function renderCounts({ count }) {
-  for (const element of document.querySelectorAll('[data-cart-count]')) element.textContent = String(count);
+  for (const element of document.querySelectorAll('[data-cart-count]')) {
+    element.textContent = String(count);
+    element.hidden = count === 0;
+  }
   for (const button of document.querySelectorAll('[data-cart-open]')) {
     button.setAttribute('aria-label', `Ouvrir le panier, ${count} ${pluralize(count, 'article')}`);
   }

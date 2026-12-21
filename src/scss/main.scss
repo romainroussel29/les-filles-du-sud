@@ -15,8 +15,6 @@
 
 // Composants réutilisables
 @use 'components/boutons';
-@use 'components/logo';
-@use 'components/bandeaux';
 @use 'components/pastille';
 @use 'components/fil-ariane';
 @use 'components/cartes';
@@ -34,3 +32,4 @@
 @use 'pages/contact';
 @use 'pages/legal';
 @use 'pages/erreur';
+@use 'pages/favoris';

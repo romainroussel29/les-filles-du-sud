@@ -1,35 +1,46 @@
-// Variables de design.
-// Base éditoriale (monospace pour l'interface, titres larges) réchauffée par une palette
-// coucher de soleil : jaune, corail, rose et bleu Méditerranée.
+// Variables de design — direction « Riviera » (V2).
+// Palette méditerranéenne sobre, titres éditoriaux (Cormorant Garamond), interface lisible (Manrope).
 
 // Points de rupture, utilisables dans les autres fichiers avec : @use '../base/variables' as *;
 $tablette: 1020px;
 $mobile: 640px;
 
 :root {
-  --color-ink: #1a0f0a; // texte, boutons pleins, bandes sombres
-  --color-white: #ffffff;
-  --color-cream: #fff7ec; // fond du site
-  --color-sand: #fbeadb; // bandes secondaires, fonds de photos
-  --color-muted: #75655b;
-  --color-line: #ead8c8;
-  --color-danger: #b3261e;
+  // Palette (contrastes mesurés sur l'ivoire : charbon 14,4 ; terracotta texte 5,2 ; bleu calanque 6,8)
+  --ivoire: #faf5eb; // fond du site
+  --pierre: #f1e8d8; // fonds secondaires, emplacements de photos
+  --sable: #c5a26d; // décor uniquement (2,2 sur ivoire), ou texte sur fond charbon (6,6)
+  --charbon: #25231f; // texte, boutons pleins
+  --terracotta: #b95b42; // aplats et décor
+  --terracotta-texte: #a34e37; // liens, prix, petits textes sur ivoire
+  --bleu-calanque: #285c72;
+  --gris: #6b665d; // texte secondaire (5,4 sur ivoire)
+  --filet: #e3d9c6; // séparateurs
 
-  --color-sun: #ffb800;
-  --color-coral: #ff5a3c;
-  --color-coral-text: #c9361a; // corail assez foncé pour du petit texte sur fond clair
-  --color-pink: #ff3d8b;
-  --color-azure: #00a6c7;
-  --gradient-sunset: linear-gradient(100deg, var(--color-sun), var(--color-coral) 45%, var(--color-pink));
-
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-wide: 'Archivo', 'Arial', sans-serif;
-  --font-display: 'Unbounded', 'Archivo', 'Arial', sans-serif;
-  --font-script: 'Caveat', 'Segoe Script', cursive;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(20px, 4vw, 56px);
+  --content-width: 1320px;
+  --header-height: 72px;
 
-  --gutter: clamp(16px, 3vw, 40px);
-  --content-width: 1200px;
-  --header-height: 88px;
+  // Anciens noms, reliés à la nouvelle palette le temps de refaire toutes les pages
+  --color-ink: var(--charbon);
+  --color-white: #ffffff;
+  --color-cream: var(--ivoire);
+  --color-sand: var(--pierre);
+  --color-muted: var(--gris);
+  --color-line: var(--filet);
+  --color-danger: #a1261c;
+  --color-sun: var(--sable);
+  --color-coral: var(--terracotta);
+  --color-coral-text: var(--terracotta-texte);
+  --color-pink: var(--terracotta);
+  --color-azure: var(--bleu-calanque);
+  --gradient-sunset: var(--terracotta);
+  --font-mono: var(--sans);
+  --font-wide: var(--sans);
+  --font-display: var(--serif);
+  --font-script: var(--serif);
 }

@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { SITE, img, urlProduit, miseEnPage } from '../gabarits/commun.mjs';
+import { SITE, img, urlProduit, miseEnPage, carteProduit } from '../gabarits/commun.mjs';
 import { ficheProduit } from '../gabarits/fiche-produit.mjs';
 import { listeProduits } from '../gabarits/liste-produits.mjs';
 
@@ -29,10 +29,29 @@ for (const p of produits) {
 const empreinte = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(RACINE, 'public/assets', f))).digest('hex').slice(0, 8);
 const ctx = { produits, categories, versions: { css: empreinte('css/style.min.css'), js: empreinte('js/main.min.js') } };
 
+// Balises utilisables dans src/pages/*.html :
+//   {{cartes:h3:robe-calanque,blouse-mistral}} cartes produits ({{cartes:h2:*}} : tous les produits)
+//   {{nombre:robes}} nombre de pièces d'une catégorie ({{nombre:nouveautes}}, {{nombre:tous}})
+function balises(html, page) {
+  return html
+    .replace(/\{\{cartes:(h[2-4]):([^}]+)\}\}/g, (_, titre, liste) => {
+      const choisis = liste === '*' ? produits : liste.split(',').map((slug) => produits.find((p) => p.slug === slug.trim()) ?? erreur(`Produit inconnu « ${slug} » dans src/pages/${page}.html`));
+      return choisis.map((p) => carteProduit(p, ctx, titre)).join('\n');
+    })
+    .replace(/\{\{nombre:([a-z-]+)\}\}/g, (_, cle) => {
+      const n = cle === 'tous' ? produits.length : cle === 'nouveautes' ? produits.filter((p) => p.nouveau).length : produits.filter((p) => p.categorie === cle).length;
+      if (!n) erreur(`Catégorie inconnue « ${cle} » dans src/pages/${page}.html`);
+      return String(n);
+    });
+}
+function erreur(message) {
+  throw new Error(message);
+}
+
 const pages = []; // [url, html, imageSitemap]
 for (const [nom, meta] of Object.entries(pagesUniques)) {
   const url = meta.fichier === 'index.html' ? '/' : '/' + meta.fichier.replace(/index\.html$/, '');
-  const contenu = fs.readFileSync(path.join(RACINE, 'src/pages', nom + '.html'), 'utf8');
+  const contenu = balises(fs.readFileSync(path.join(RACINE, 'src/pages', nom + '.html'), 'utf8'), nom);
   pages.push({ nom, url, fichier: meta.fichier, html: miseEnPage({ ...meta, url }, contenu, ctx), image: meta.prechargerImage?.href, indexable: meta.robots.startsWith('index') });
 }
 const listesAGenerer = [

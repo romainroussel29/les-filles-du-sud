@@ -1,108 +1,107 @@
-// Polices auto-hébergées (public/assets/fonts), sous-ensemble latin : aucune requête vers Google Fonts.
-// font-display: swap affiche le texte tout de suite avec une police système.
+// Polices auto-hébergées (public/assets/fonts, sous-ensemble latin, licence OFL) : aucune requête externe.
+// Deux familles, quatre fichiers : Cormorant Garamond 500 (droit et italique) pour les titres, Manrope 400 et 600 pour l'interface.
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/ibm-plex-mono-latin-400.woff2') format('woff2');
+  src: url('../fonts/manrope-latin-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Manrope';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../fonts/ibm-plex-mono-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Unbounded';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url('../fonts/unbounded-latin-900.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('../fonts/caveat-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url('../fonts/archivo-variable-latin.woff2') format('woff2-variations');
+  src: url('../fonts/manrope-latin-600.woff2') format('woff2');
 }
 
-// Surtitre en petites capitales
+// Échelle typographique (de 390 px à 1 920 px)
+:root {
+  --t-affiche: clamp(3.5rem, 1.6rem + 7.8vw, 9.25rem); // titre du premier écran
+  --t-1: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem); // titres de page
+  --t-2: clamp(2rem, 1.5rem + 2vw, 3.25rem); // titres de section
+  --t-3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); // sous-titres éditoriaux
+  --t-texte: 1rem;
+  --t-petit: 0.875rem;
+  --t-mini: 0.75rem;
+}
+
+// Surtitre : petites capitales espacées, réservé aux libellés courts
 .eyebrow {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.093em;
+  font-family: var(--sans);
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-// Titres larges (Archivo étiré)
-.title-wide {
-  font-family: var(--font-wide);
-  font-stretch: 125%;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-// Titres d'affiche (Unbounded, police ronde et épaisse)
+// Titres éditoriaux
 .title-display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  em,
+  i {
+    font-style: italic;
+  }
 }
 
-// Texte en dégradé coucher de soleil, qui ondule lentement
+// Titres d'interface (noms de produits, rubriques)
+.title-wide {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+// Ancien texte en dégradé : simple accent terracotta, sans animation
 .text-gradient {
-  background: var(--gradient-sunset);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s ease-in-out infinite alternate;
+  color: var(--terracotta-texte);
 }
 
 // Texte courant mis en forme (pages de contenu)
 .prose {
+  max-width: 68ch;
   p,
   li {
-    font-size: 13px;
+    font-size: var(--t-texte);
   }
   p + p {
-    margin-top: 12px;
+    margin-top: 14px;
   }
   ul {
     display: grid;
-    gap: 4px;
-    margin-top: 12px;
-    padding-left: 18px;
+    gap: 6px;
+    margin-top: 14px;
+    padding-left: 20px;
   }
   h2 {
     margin: 48px 0 14px;
-    font-size: 14px;
-    letter-spacing: 0.12em;
+    font-family: var(--serif);
+    font-size: var(--t-3);
+    font-weight: 500;
   }
   a {
+    color: var(--terracotta-texte);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   a:hover {
-    color: var(--color-coral-text);
+    color: var(--charbon);
   }
 }

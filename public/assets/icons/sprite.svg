@@ -46,4 +46,11 @@
   <symbol id="accessoires" viewBox="0 0 24 24">
     <path d="M2 15.5 Q12 19.5 22 15.5 Q20 14 17 14 Q16.5 7 12 7 Q7.5 7 7 14 Q4 14 2 15.5 Z M7 13 Q12 14.5 17 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
   </symbol>
+  <symbol id="coeur" viewBox="0 0 24 24">
+    <path d="M12 20.2s-7.6-4.7-7.6-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.6 2.3c0 5.5-7.6 10.2-7.6 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="sac" viewBox="0 0 24 24">
+    <path d="M5 8.5h14l-1.1 11.5H6.1L5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+  </symbol>
 </svg>
