@@ -25,10 +25,10 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/chapeau-saintes-maries-896w.webp" imagesrcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 640px" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=95e0666e">
+    <link rel="preload" as="image" href="/assets/img/chapeau-saintes-maries-896w.webp" imagesrcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" imagesizes="(max-width: 1020px) 85vw, 600px" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=f0df3d99">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=3bc35fdc" defer></script>
+    <script src="/assets/js/main.min.js?v=eba044a1" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Product",
@@ -174,7 +174,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="fiche-page">
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -183,50 +183,109 @@
           <li><span aria-current="page">Chapeau Saintes-Maries</span></li>
         </ol>
       </nav>
-
-      <article class="product-detail">
-        <div class="product-detail__media">
-          <img class="media" src="/assets/img/chapeau-saintes-maries-896w.webp" srcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" sizes="(max-width: 1020px) 100vw, 640px" width="896" height="1200" alt="Chapeau Saintes-Maries, paille claire et ruban marine — Paille naturelle" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="product-detail__info">
-          <p class="product-detail__category"><a href="/boutique/accessoires/">Accessoires</a></p>
-          <h1 class="product-detail__name title-wide">Chapeau Saintes-Maries</h1>
-          <div class="product-detail__badges">
-            <p class="product-detail__price">49,00 €</p>
+        <article class="fiche">
+          <div class="fiche__galerie" data-galerie style="--ratio: 0.747">
+            <ul class="fiche__vues" data-galerie-vues aria-label="Photos de Chapeau Saintes-Maries">
+              <li class="fiche__vue fiche__vue--face">
+                <button type="button" class="fiche__zoom" data-zoom="/assets/img/chapeau-saintes-maries-896w.webp" aria-label="Agrandir la photo 1 sur 1">
+                  <img src="/assets/img/chapeau-saintes-maries-896w.webp" srcset="/assets/img/chapeau-saintes-maries-480w.webp 480w, /assets/img/chapeau-saintes-maries-896w.webp 896w" sizes="(max-width: 1020px) 85vw, 600px" width="896" height="1200" alt="Chapeau Saintes-Maries, paille claire et ruban marine — Paille naturelle" fetchpriority="high" decoding="async">
+                </button>
+              </li>
+            </ul>
           </div>
-          <p class="product-detail__description">Bord moyen et ruban marine, le chapeau qui tient même quand ça souffle.</p>
-          <p class="product-detail__color">Coloris : Paille claire et ruban marine</p>
-          <p class="product-detail__status">En stock, expédié sous 24 h ouvrées.</p>
 
-          <form class="product-detail__form" data-product-form data-id="38" data-name="Chapeau Saintes-Maries" data-price="49" data-color="Paille claire et ruban marine" data-image="/assets/img/chapeau-saintes-maries-480w.webp" data-url="/boutique/accessoires/chapeau-saintes-maries/" data-sizes="Taille unique">
-            <p class="product-detail__one-size">Taille unique</p>
-            <button type="submit" class="btn btn--dark btn--block">Ajouter au panier, 49,00 €</button>
-          </form>
+          <div class="fiche__infos">
+            <div class="fiche__colle">
+              <p class="fiche__surtitre"><a href="/boutique/accessoires/">Accessoires</a></p>
+              <h1 class="fiche__nom title-display">Chapeau Saintes-Maries</h1>
+              <p class="fiche__prix">49,00 €</p>
+              <p class="fiche__description">Bord moyen et ruban marine, le chapeau qui tient même quand ça souffle.</p>
 
-          <div class="product-detail__more">
-            <details open>
-              <summary>Matière et entretien</summary>
-              <p>Paille naturelle. Ranger à l’abri de l’humidité ; essuyer avec un chiffon doux et sec.</p>
-            </details>
-            <details>
-              <summary>Fabrication</summary>
-              <p>Sélectionné et dessiné à Marseille, produit en petite série.</p>
-            </details>
-            <details>
-              <summary>Livraison et retours</summary>
-              <p>Livraison offerte dès 80 € d’achat, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. <a href="/contact/#livraison">Tous les détails</a></p>
-            </details>
+              <form class="fiche__achat" data-product-form data-id="38" data-name="Chapeau Saintes-Maries" data-price="49" data-color="Paille claire et ruban marine" data-image="/assets/img/chapeau-saintes-maries-480w.webp" data-url="/boutique/accessoires/chapeau-saintes-maries/" data-sizes="Taille unique">
+                <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> Paille claire et ruban marine</p>
+              <p class="fiche__unique">Taille unique</p>
+                <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>
+                <div class="fiche__boutons">
+                  <button type="submit" class="btn btn--dark fiche__ajouter" data-ajouter-principal>Ajouter au panier</button>
+                  <button type="button" class="fiche__fav" data-fav="chapeau-saintes-maries" aria-pressed="false" aria-label="Ajouter Chapeau Saintes-Maries aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+                </div>
+                <p class="fiche__reassurance">Livraison offerte dès 80 € · Retours sous 30 jours · Boutique de démonstration : aucun paiement réel</p>
+              </form>
+
+              <div class="fiche__details">
+                <details open>
+                  <summary>Matière et entretien</summary>
+                  <p><strong>Paille naturelle.</strong> Ranger à l’abri de l’humidité ; essuyer avec un chiffon doux et sec.</p>
+                </details>
+                <details>
+                  <summary>Livraison et retours</summary>
+                  <p>Livraison offerte dès 80 € d’achat, 4,90 € en dessous, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. Conditions de démonstration : aucune commande n’est réellement expédiée. <a href="/contact/#livraison">Tous les détails</a></p>
+                </details>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <section class="section related" aria-labelledby="related-title">
-        <header class="section-header">
-          <p class="eyebrow">Accessoires</p>
-          <h2 id="related-title" class="section-title title-display">Vous aimerez aussi</h2>
-        </header>
-        <div class="product-grid">
+        <section class="fiche-suite" aria-labelledby="look-titre">
+          <header class="entete-section">
+            <h2 id="look-titre" class="entete-section__titre title-display">Compléter <em>le look</em></h2>
+          </header>
+          <div class="product-grid reveal-groupe">
+          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes" data-categorie="robes" data-teintes="bleu" data-matieres="lin" data-nouveau>
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-calanque/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="lazy" decoding="async">
+
+              </a>
+              <span class="product-card__badge">Nouveau</span>
+              <button type="button" class="product-card__fav" data-fav="robe-calanque" aria-pressed="false" aria-label="Ajouter Robe Calanque aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Calanque" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-calanque/">Robe Calanque</a></h3>
+              <p class="product-card__price">89,00 €</p>
+            </div>
+            <p class="product-card__meta">Bleu calanque · 5 tailles</p>
+          </article>
+          <article class="product-card" data-product-card data-id="31" data-name="Panier Marché d’Aix" data-price="49" data-color="Raphia naturel" data-image="/assets/img/panier-marche-d-aix-480w.webp" data-url="/boutique/sacs/panier-marche-d-aix/" data-sizes="Taille unique" data-search="Panier Marché d’Aix Raphia naturel Raphia tressé main Sacs" data-categorie="sacs" data-teintes="naturel" data-matieres="raphia">
+            <div class="product-card__media">
+              <a href="/boutique/sacs/panier-marche-d-aix/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/panier-marche-d-aix-896w.webp" srcset="/assets/img/panier-marche-d-aix-480w.webp 480w, /assets/img/panier-marche-d-aix-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Panier Marché d’Aix, raphia naturel — Raphia tressé main" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="panier-marche-d-aix" aria-pressed="false" aria-label="Ajouter Panier Marché d’Aix aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Panier Marché d’Aix au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/sacs/panier-marche-d-aix/">Panier Marché d’Aix</a></h3>
+              <p class="product-card__price">49,00 €</p>
+            </div>
+            <p class="product-card__meta">Raphia naturel · Taille unique</p>
+          </article>
+          <article class="product-card" data-product-card data-id="5" data-name="Robe Porquerolles" data-price="72" data-color="Rayé marine" data-image="/assets/img/robe-porquerolles-480w.webp" data-url="/boutique/robes/robe-porquerolles/" data-sizes="XS|S|M|L|XL" data-search="Robe Porquerolles Rayé marine Jersey de coton Robes" data-categorie="robes" data-teintes="bleu" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-porquerolles/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-porquerolles-896w.webp" srcset="/assets/img/robe-porquerolles-480w.webp 480w, /assets/img/robe-porquerolles-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Porquerolles, rayé marine — Jersey de coton" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="robe-porquerolles" aria-pressed="false" aria-label="Ajouter Robe Porquerolles aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Porquerolles" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-porquerolles/">Robe Porquerolles</a></h3>
+              <p class="product-card__price">72,00 €</p>
+            </div>
+            <p class="product-card__meta">Rayé marine · 5 tailles</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="fiche-suite" aria-labelledby="aimerez-titre">
+          <header class="entete-section">
+            <h2 id="aimerez-titre" class="entete-section__titre title-display">Vous aimerez <em>aussi</em></h2>
+            <a class="lien-fleche" href="/boutique/accessoires/">Toute la catégorie Accessoires</a>
+          </header>
+          <div class="product-grid product-grid--4 reveal-groupe">
           <article class="product-card" data-product-card data-id="39" data-name="Foulard Cigalon" data-price="29" data-color="Ciel fleuri" data-image="/assets/img/foulard-cigalon-480w.webp" data-url="/boutique/accessoires/foulard-cigalon/" data-sizes="Taille unique" data-search="Foulard Cigalon Ciel fleuri Soie et coton Accessoires" data-categorie="accessoires" data-teintes="bleu" data-matieres="coton soie">
             <div class="product-card__media">
               <a href="/boutique/accessoires/foulard-cigalon/" class="product-card__image" tabindex="-1" aria-hidden="true">
@@ -273,12 +332,35 @@
             </div>
             <p class="product-card__meta">Doré · Taille unique</p>
           </article>
-        </div>
-        <div class="section__actions">
-          <a href="/boutique/accessoires/" class="btn btn--gradient">Voir toute la catégorie Accessoires</a>
-        </div>
-      </section>
+          <article class="product-card" data-product-card data-id="42" data-name="Lunettes Côte d’Azur" data-price="59" data-color="Écaille" data-image="/assets/img/lunettes-cote-d-azur-480w.webp" data-url="/boutique/accessoires/lunettes-cote-d-azur/" data-sizes="Taille unique" data-search="Lunettes Côte d’Azur Écaille Acétate, verres catégorie 3 Accessoires" data-categorie="accessoires" data-teintes="naturel" data-matieres="autres">
+            <div class="product-card__media">
+              <a href="/boutique/accessoires/lunettes-cote-d-azur/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/lunettes-cote-d-azur-896w.webp" srcset="/assets/img/lunettes-cote-d-azur-480w.webp 480w, /assets/img/lunettes-cote-d-azur-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Lunettes Côte d’Azur, écaille — Acétate, verres catégorie 3" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="lunettes-cote-d-azur" aria-pressed="false" aria-label="Ajouter Lunettes Côte d’Azur aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Lunettes Côte d’Azur au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/accessoires/lunettes-cote-d-azur/">Lunettes Côte d’Azur</a></h3>
+              <p class="product-card__price">59,00 €</p>
+            </div>
+            <p class="product-card__meta">Écaille · Taille unique</p>
+          </article>
+          </div>
+        </section>
       </div>
+
+      <div class="achat-mobile" data-achat-mobile hidden>
+        <p class="achat-mobile__texte"><span>Chapeau Saintes-Maries</span> 49,00 €</p>
+        <button type="button" class="btn btn--dark" data-achat-mobile-bouton>Ajouter au panier</button>
+      </div>
+
+      <dialog class="dialog dialog--zoom" id="zoom-photo" aria-label="Photo agrandie de Chapeau Saintes-Maries">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la photo"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        <div class="zoom" data-zoom-cadre><img data-zoom-image alt="" width="896" height="1200"></div>
+        <p class="zoom__aide">Déplacez la souris ou faites glisser pour explorer la matière.</p>
+      </dialog>
     </main>
 
     <footer class="site-footer">

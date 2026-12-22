@@ -55,26 +55,11 @@
   letter-spacing: 0.1em;
 }
 
-.card-fields {
-  display: grid;
-  gap: 16px;
-  padding: 20px;
-  background: var(--color-sand);
-}
-.secure-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 10px;
-  letter-spacing: 0.093em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-
-  .icon {
-    width: 14px;
-    height: 14px;
-  }
+.demo-note {
+  padding: 12px 14px;
+  border-left: 2px solid var(--terracotta-texte);
+  background: rgba(37, 35, 31, 0.04);
+  font-size: 0.875rem;
 }
 
 // Récapitulatif

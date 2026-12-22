@@ -140,7 +140,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  flex-wrap: wrap; // cartes étroites (2 colonnes à 320 px) : le prix passe sous le nom
+  gap: 2px 12px;
   margin-top: 14px;
 }
 .product-card__name {

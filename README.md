@@ -82,11 +82,22 @@ Lancez toujours `npm run build` avant une mise en ligne.
 
 ## Mise en ligne (OVH, hébergement mutualisé)
 
-1. `npm run build`
-2. Avec FileZilla ou Cyberduck, envoyez **le contenu** de `public/` (pas le dossier lui-même) dans `www/`.
-3. Vérifiez que le fichier caché `.htaccess` est bien parti (FileZilla : Serveur › Forcer l'affichage des fichiers cachés).
+**Avant chaque envoi : sauvegarder la version en ligne.** Avec FileZilla, téléchargez tout le contenu de `www/` (fichiers cachés compris) dans un dossier daté, par exemple `Vibe du sud - en ligne 2026-12-22`.
 
-Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les anciennes adresses (`/histoire` → `/a-propos/`).
+1. `npm run build`, puis `npm run verifier` et `npm test` : aucune erreur.
+2. Avec FileZilla ou Cyberduck, envoyez **le contenu** de `public/` (pas le dossier lui-même) dans `www/`, en écrasant les fichiers existants.
+3. Vérifiez que le fichier caché `.htaccess` est bien parti (FileZilla : Serveur › Forcer l'affichage des fichiers cachés).
+4. Contrôle en ligne : accueil, une fiche, ajout au panier, commande simulée ; en-tête `X-Robots-Tag: noindex, follow` présent (`curl -I https://vibe-du-sud.fr/`).
+
+Les fichiers retirés du projet restent sur le serveur tant qu'on ne les supprime pas : ils ne gênent pas, mais on peut les effacer de `www/` après la mise en ligne.
+
+**Retour arrière** : renvoyez dans `www/` le dossier sauvegardé à l'étape préalable. Pour reconstruire une version précédente depuis Git : `git checkout <commit>` (par exemple le tag `sauvegarde-avant-v2-riviera`), `npm run build`, puis envoi de `public/`.
+
+Le `.htaccess` force `https://vibe-du-sud.fr` (sans www), redirige les anciennes adresses (`/histoire` → `/a-propos/`) et envoie l'en-tête `X-Robots-Tag: noindex, follow` : **boutique de démonstration, rien n'est indexé**. Pour autoriser l'indexation, supprimez cette ligne.
+
+## Démonstration
+
+Vibe du Sud est une marque fictive, boutique de démonstration réalisée par Phénix Dev. La commande, le paiement, le formulaire de contact et la lettre d'information sont simulés : aucun champ bancaire, rien n'est enregistré ni envoyé. Seuls le panier et les favoris sont gardés dans le stockage local du navigateur. Les mentions légales et la politique de confidentialité contiennent des emplacements « à renseigner » (informations de Phénix Dev et de l'hébergeur).
 
 ## Modifier le site
 
@@ -117,7 +128,7 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 **Vues des fiches** : quatre photos du **même article**, détectées automatiquement si elles existent dans `public/assets/img/` (en 480w et 896w) :
 `<slug>-1-face` (silhouette entière, photo principale), `<slug>-2-dos`, `<slug>-3-detail` (gros plan matière), `<slug>-4-situation`. Déposez-les dans `src/img-originales/portrait/` puis lancez `npm run images`. Sans vue `1-face`, la photo actuelle `<slug>` reste la principale. Les dimensions réelles sont lues dans les fichiers : aucune photo n’est rognée sur la fiche.
 
-**Fiches produits** : la nouvelle fiche « Riviera » est d'abord appliquée aux trois fiches listées dans `PILOTES` (`src/gabarits/fiche-produit.mjs`) ; les autres gardent l'ancienne jusqu'à validation.
+**Fiches produits** : un gabarit unique, `src/gabarits/fiche-produit.mjs`, pour les 43 produits.
 
 **Panier** : le navigateur ne garde que l'identifiant, la taille et la quantité ; prix, nom et photo sont relus dans le catalogue intégré aux pages. Un prix modifié dans le stockage du navigateur n'a donc aucun effet.
 
@@ -128,15 +139,14 @@ Le `.htaccess` force `https://vibe-du-sud.fr` (sans www) et redirige les ancienn
 - Une adresse propre et unique par page (`/boutique/robes/robe-calanque/`), avec URL canonique.
 - Titre et meta description propres à chaque page, balises Open Graph pour le partage.
 - Un seul `<h1>` par page, fil d'Ariane visible.
-- Données structurées schema.org : `ClothingStore` et `WebSite` (accueil), `Product` avec prix, stock, livraison et politique de retour (fiches produit), `CollectionPage` (catégories), `FAQPage` (contact), `BreadcrumbList` (toutes les pages).
+- Données structurées schema.org : `Organization` et `WebSite` (accueil), `Product` avec prix, stock, livraison et politique de retour (fiches produit), `CollectionPage` (catégories), `FAQPage` (contact), `BreadcrumbList` (toutes les pages).
 - `sitemap.xml` avec les photos des produits, `robots.txt`.
 - Tout le contenu est dans le HTML : rien ne dépend du JavaScript pour être lu par Google.
-- Performance : photos WebP responsives (`srcset`) avec dimensions déclarées, photo principale préchargée, polices locales préchargées, CSS et JS minifiés, cache long et compression via `.htaccess`.
+- Indexation coupée pendant la démonstration (`X-Robots-Tag` dans `.htaccess`) ; le reste est prêt pour une vraie boutique.
+- Performance : photos WebP responsives (AVIF pour le hero mobile) (`srcset`) avec dimensions déclarées, photo principale préchargée, polices locales préchargées, CSS et JS minifiés, cache long et compression via `.htaccess`.
 
-## À compléter avant l'ouverture de la vente
+## À compléter
 
-- **Paiement** : le tunnel de commande est une maquette, rien n'est encaissé. Branchez un prestataire (Stripe Checkout, PayPal…) dans `src/js/modules/commande.js`.
-- **Formulaire de contact** : il prépare le message dans la messagerie du visiteur (`mailto:`). Pour un envoi direct, utilisez un service comme Formspree (voir `src/js/modules/contact.js`).
-- **Lettre d'information** : les inscriptions ne sont envoyées nulle part (voir `src/js/modules/newsletter.js`).
-- **Mentions légales** : RCS, TVA, téléphone et médiateur de la consommation sont à remplir.
-- **Guide des tailles** (page contact) : les mesures sont indicatives, à vérifier.
+- **Mentions légales et confidentialité** : informations de Phénix Dev (forme juridique, SIREN, adresse, directeur de la publication, e-mail) et de l'hébergeur, marquées « à renseigner ».
+- **Guide des tailles** : mesures indicatives, données de démonstration.
+- Pour une vraie boutique : brancher un prestataire de paiement (Stripe Checkout…) dans `src/js/modules/commande.js`, un envoi réel dans `contact.js` et `newsletter.js`, rédiger de vraies mentions légales et CGV, puis retirer le noindex.

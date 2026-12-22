@@ -42,27 +42,13 @@
             }
           },
           {
-            "@type": "ClothingStore",
+            "@type": "Organization",
             "@id": "https://vibe-du-sud.fr/#marque",
             "name": "Vibe du Sud",
-            "description": "Vibe du Sud, la mode qui sent le soleil : robes en lin, marinières, maillots de bain, paniers et accessoires, dessinés à Marseille.",
+            "description": "Vibe du Sud, marque fictive de mode méditerranéenne : boutique de démonstration réalisée par Phénix Dev, sans vente réelle.",
             "url": "https://vibe-du-sud.fr/",
             "logo": "https://vibe-du-sud.fr/assets/icons/icone-512.png",
-            "image": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg",
-            "email": "contact@vibe-du-sud.fr",
-            "foundingDate": "2019",
-            "priceRange": "€€",
-            "currenciesAccepted": "EUR",
-            "paymentAccepted": "Carte bancaire, PayPal, Apple Pay",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "14 chemin des Cigales",
-              "postalCode": "13007",
-              "addressLocality": "Marseille",
-              "addressRegion": "Provence-Alpes-Côte d'Azur",
-              "addressCountry": "FR"
-            },
-            "areaServed": "FR"
+            "image": "https://vibe-du-sud.fr/assets/img/vibe-du-sud-mode-femme-marseille.jpg"
           }
         ]
       }
@@ -180,7 +166,7 @@
             "name": "Comment faire un retour ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Écrivez-nous à contact@vibe-du-sud.fr avec votre numéro de commande : nous vous envoyons une étiquette de retour prépayée. Le remboursement est effectué sous 5 jours ouvrés après réception, sur le moyen de paiement utilisé."
+              "text": "Écrivez-nous depuis le formulaire de contact avec votre numéro de commande : nous vous envoyons une étiquette de retour prépayée. Le remboursement est effectué sous 5 jours ouvrés après réception, sur le moyen de paiement utilisé."
             }
           },
           {

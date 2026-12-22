@@ -44,6 +44,8 @@ AddType application/xml .xml
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000"
+  # Boutique de démonstration : aucune page ni image indexée. Retirer cette ligne pour autoriser l’indexation.
+  Header always set X-Robots-Tag "noindex, follow"
 
   # Cache navigateur
   # - CSS et JS : un an. Leur adresse contient ?v=… qui change à chaque `npm run build`.

@@ -25,10 +25,10 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/blouse-mistral-896w.webp" imagesrcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 640px" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=95e0666e">
+    <link rel="preload" as="image" href="/assets/img/blouse-mistral-896w.webp" imagesrcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" imagesizes="(max-width: 1020px) 85vw, 600px" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=f0df3d99">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=3bc35fdc" defer></script>
+    <script src="/assets/js/main.min.js?v=eba044a1" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Product",
@@ -181,7 +181,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="fiche-page">
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -190,61 +190,118 @@
           <li><span aria-current="page">Blouse Mistral</span></li>
         </ol>
       </nav>
-
-      <article class="product-detail">
-        <div class="product-detail__media">
-          <img class="media" src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 1020px) 100vw, 640px" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="product-detail__info">
-          <p class="product-detail__category"><a href="/boutique/hauts/">Hauts</a></p>
-          <h1 class="product-detail__name title-wide">Blouse Mistral</h1>
-          <div class="product-detail__badges">
-            <p class="product-detail__price">49,00 €</p>
-            <span class="badge-new">Nouveau</span>
+        <article class="fiche">
+          <div class="fiche__galerie" data-galerie style="--ratio: 0.747">
+            <ul class="fiche__vues" data-galerie-vues aria-label="Photos de Blouse Mistral">
+              <li class="fiche__vue fiche__vue--face">
+                <button type="button" class="fiche__zoom" data-zoom="/assets/img/blouse-mistral-896w.webp" aria-label="Agrandir la photo 1 sur 1">
+                  <img src="/assets/img/blouse-mistral-896w.webp" srcset="/assets/img/blouse-mistral-480w.webp 480w, /assets/img/blouse-mistral-896w.webp 896w" sizes="(max-width: 1020px) 85vw, 600px" width="896" height="1200" alt="Blouse Mistral, blanc chaux — Voile de coton" fetchpriority="high" decoding="async">
+                </button>
+              </li>
+            </ul>
           </div>
-          <p class="product-detail__description">Une blouse légère aux manches courtes bouffantes, presque transparente au soleil.</p>
-          <p class="product-detail__color">Coloris : Blanc chaux</p>
-          <p class="product-detail__status">En stock, expédié sous 24 h ouvrées.</p>
 
-          <form class="product-detail__form" data-product-form data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL">
-            <fieldset class="size-picker">
-              <legend>Taille</legend>
-              <div class="size-picker__list">
-                <label class="size-picker__option"><input type="radio" name="taille" value="XS">XS</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="S">S</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="M">M</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="L">L</label>
-                <label class="size-picker__option"><input type="radio" name="taille" value="XL">XL</label>
+          <div class="fiche__infos">
+            <div class="fiche__colle">
+              <p class="fiche__surtitre"><a href="/boutique/hauts/">Hauts</a> · <span>Nouveau</span></p>
+              <h1 class="fiche__nom title-display">Blouse Mistral</h1>
+              <p class="fiche__prix">49,00 €</p>
+              <p class="fiche__description">Une blouse légère aux manches courtes bouffantes, presque transparente au soleil.</p>
+
+              <form class="fiche__achat" data-product-form data-id="10" data-name="Blouse Mistral" data-price="49" data-color="Blanc chaux" data-image="/assets/img/blouse-mistral-480w.webp" data-url="/boutique/hauts/blouse-mistral/" data-sizes="XS|S|M|L|XL">
+                <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> Blanc chaux</p>
+              <fieldset class="fiche__tailles">
+                <legend class="fiche__legende"><span>Taille</span><button type="button" class="fiche__guide" data-guide-ouvrir aria-haspopup="dialog" aria-controls="guide-tailles">Guide des tailles</button></legend>
+                <div class="fiche__options-taille">
+                  <label class="fiche__taille"><input type="radio" name="taille" value="XS"><span>XS</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="S"><span>S</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="M"><span>M</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="L"><span>L</span></label>
+                  <label class="fiche__taille"><input type="radio" name="taille" value="XL"><span>XL</span></label>
+                </div>
+                <p class="field-error" role="alert" data-size-error hidden>Choisissez une taille pour ajouter cette pièce au panier.</p>
+              </fieldset>
+                <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>
+                <div class="fiche__boutons">
+                  <button type="submit" class="btn btn--dark fiche__ajouter" data-ajouter-principal>Ajouter au panier</button>
+                  <button type="button" class="fiche__fav" data-fav="blouse-mistral" aria-pressed="false" aria-label="Ajouter Blouse Mistral aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+                </div>
+                <p class="fiche__reassurance">Livraison offerte dès 80 € · Retours sous 30 jours · Boutique de démonstration : aucun paiement réel</p>
+              </form>
+
+              <div class="fiche__details">
+                <details open>
+                  <summary>Matière et entretien</summary>
+                  <p><strong>Voile de coton.</strong> Lavage délicat à 30 °C, séchage à plat, repassage doux sur l’envers.</p>
+                </details>
+                <details>
+                  <summary>Livraison et retours</summary>
+                  <p>Livraison offerte dès 80 € d’achat, 4,90 € en dessous, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. Conditions de démonstration : aucune commande n’est réellement expédiée. <a href="/contact/#livraison">Tous les détails</a></p>
+                </details>
               </div>
-              <p class="field-error" role="alert" data-size-error hidden>Choisissez une taille pour ajouter cette pièce au panier.</p>
-            </fieldset>
-            <button type="submit" class="btn btn--dark btn--block">Ajouter au panier, 49,00 €</button>
-          </form>
-
-          <div class="product-detail__more">
-            <details open>
-              <summary>Matière et entretien</summary>
-              <p>Voile de coton. Lavage délicat à 30 °C, séchage à plat, repassage doux sur l’envers.</p>
-            </details>
-            <details>
-              <summary>Fabrication</summary>
-              <p>Dessinée dans notre atelier à Marseille, confectionnée en petite série par nos ateliers partenaires au Portugal et en Italie.</p>
-            </details>
-            <details>
-              <summary>Livraison et retours</summary>
-              <p>Livraison offerte dès 80 € d’achat, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. <a href="/contact/#livraison">Tous les détails</a></p>
-            </details>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <section class="section related" aria-labelledby="related-title">
-        <header class="section-header">
-          <p class="eyebrow">Hauts</p>
-          <h2 id="related-title" class="section-title title-display">Vous aimerez aussi</h2>
-        </header>
-        <div class="product-grid">
+        <section class="fiche-suite" aria-labelledby="look-titre">
+          <header class="entete-section">
+            <h2 id="look-titre" class="entete-section__titre title-display">Compléter <em>le look</em></h2>
+          </header>
+          <div class="product-grid reveal-groupe">
+          <article class="product-card" data-product-card data-id="21" data-name="Short Saint-Tropez" data-price="45" data-color="Blanc" data-image="/assets/img/short-saint-tropez-480w.webp" data-url="/boutique/jupes-et-shorts/short-saint-tropez/" data-sizes="XS|S|M|L|XL" data-search="Short Saint-Tropez Blanc 100 % lin lavé Jupes &amp; shorts" data-categorie="jupes-et-shorts" data-teintes="blanc" data-matieres="lin">
+            <div class="product-card__media">
+              <a href="/boutique/jupes-et-shorts/short-saint-tropez/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/short-saint-tropez-896w.webp" srcset="/assets/img/short-saint-tropez-480w.webp 480w, /assets/img/short-saint-tropez-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Short Saint-Tropez, blanc — 100 % lin lavé" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="short-saint-tropez" aria-pressed="false" aria-label="Ajouter Short Saint-Tropez aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Short Saint-Tropez" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/jupes-et-shorts/short-saint-tropez/">Short Saint-Tropez</a></h3>
+              <p class="product-card__price">45,00 €</p>
+            </div>
+            <p class="product-card__meta">Blanc · 5 tailles</p>
+          </article>
+          <article class="product-card" data-product-card data-id="24" data-name="Pantalon Lourmarin" data-price="75" data-color="Écru" data-image="/assets/img/pantalon-lourmarin-480w.webp" data-url="/boutique/pantalons/pantalon-lourmarin/" data-sizes="XS|S|M|L|XL" data-search="Pantalon Lourmarin Écru 100 % lin lavé Pantalons" data-categorie="pantalons" data-teintes="blanc" data-matieres="lin">
+            <div class="product-card__media">
+              <a href="/boutique/pantalons/pantalon-lourmarin/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/pantalon-lourmarin-896w.webp" srcset="/assets/img/pantalon-lourmarin-480w.webp 480w, /assets/img/pantalon-lourmarin-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Pantalon Lourmarin, écru — 100 % lin lavé" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="pantalon-lourmarin" aria-pressed="false" aria-label="Ajouter Pantalon Lourmarin aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Pantalon Lourmarin" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/pantalons/pantalon-lourmarin/">Pantalon Lourmarin</a></h3>
+              <p class="product-card__price">75,00 €</p>
+            </div>
+            <p class="product-card__meta">Écru · 5 tailles</p>
+          </article>
+          <article class="product-card" data-product-card data-id="32" data-name="Cabas Vieux-Port" data-price="39" data-color="Écru rayé marine" data-image="/assets/img/cabas-vieux-port-480w.webp" data-url="/boutique/sacs/cabas-vieux-port/" data-sizes="Taille unique" data-search="Cabas Vieux-Port Écru rayé marine Toile de coton épaisse Sacs" data-categorie="sacs" data-teintes="bleu blanc" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/sacs/cabas-vieux-port/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/cabas-vieux-port-896w.webp" srcset="/assets/img/cabas-vieux-port-480w.webp 480w, /assets/img/cabas-vieux-port-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Cabas Vieux-Port, écru rayé marine — Toile de coton épaisse" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="cabas-vieux-port" aria-pressed="false" aria-label="Ajouter Cabas Vieux-Port aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Cabas Vieux-Port au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/sacs/cabas-vieux-port/">Cabas Vieux-Port</a></h3>
+              <p class="product-card__price">39,00 €</p>
+            </div>
+            <p class="product-card__meta">Écru rayé marine · Taille unique</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="fiche-suite" aria-labelledby="aimerez-titre">
+          <header class="entete-section">
+            <h2 id="aimerez-titre" class="entete-section__titre title-display">Vous aimerez <em>aussi</em></h2>
+            <a class="lien-fleche" href="/boutique/hauts/">Toute la catégorie Hauts</a>
+          </header>
+          <div class="product-grid product-grid--4 reveal-groupe">
           <article class="product-card" data-product-card data-id="11" data-name="Marinière Cigale" data-price="45" data-color="Blanc et marine" data-image="/assets/img/mariniere-cigale-480w.webp" data-url="/boutique/hauts/mariniere-cigale/" data-sizes="XS|S|M|L|XL" data-search="Marinière Cigale Blanc et marine Jersey de coton bio Hauts" data-categorie="hauts" data-teintes="bleu blanc" data-matieres="coton">
             <div class="product-card__media">
               <a href="/boutique/hauts/mariniere-cigale/" class="product-card__image" tabindex="-1" aria-hidden="true">
@@ -290,12 +347,64 @@
             </div>
             <p class="product-card__meta">Vichy ciel · 5 tailles</p>
           </article>
-        </div>
-        <div class="section__actions">
-          <a href="/boutique/hauts/" class="btn btn--gradient">Voir toute la catégorie Hauts</a>
-        </div>
-      </section>
+          <article class="product-card" data-product-card data-id="14" data-name="Chemise Camargue" data-price="59" data-color="Rayé ciel" data-image="/assets/img/chemise-camargue-480w.webp" data-url="/boutique/hauts/chemise-camargue/" data-sizes="XS|S|M|L|XL" data-search="Chemise Camargue Rayé ciel Popeline de coton Hauts" data-categorie="hauts" data-teintes="bleu" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/hauts/chemise-camargue/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/chemise-camargue-896w.webp" srcset="/assets/img/chemise-camargue-480w.webp 480w, /assets/img/chemise-camargue-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Chemise Camargue, rayé ciel — Popeline de coton" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="chemise-camargue" aria-pressed="false" aria-label="Ajouter Chemise Camargue aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Chemise Camargue" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/hauts/chemise-camargue/">Chemise Camargue</a></h3>
+              <p class="product-card__price">59,00 €</p>
+            </div>
+            <p class="product-card__meta">Rayé ciel · 5 tailles</p>
+          </article>
+          </div>
+        </section>
       </div>
+
+      <div class="achat-mobile" data-achat-mobile hidden>
+        <p class="achat-mobile__texte"><span>Blouse Mistral</span> 49,00 €</p>
+        <button type="button" class="btn btn--dark" data-achat-mobile-bouton>Ajouter au panier</button>
+      </div>
+
+      <dialog class="dialog dialog--guide" id="guide-tailles" aria-labelledby="guide-titre">
+        <div class="guide">
+          <header class="guide__entete">
+            <h2 id="guide-titre" class="guide__titre">Guide des tailles</h2>
+            <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer le guide"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+          </header>
+          <p class="guide__demo">Mesures indicatives, données de démonstration.</p>
+          <div class="guide__tableau" tabindex="0" role="region" aria-label="Tableau des tailles, défilable">
+            <table class="size-table">
+              <caption>Vêtements : correspondances et mesures du corps</caption>
+              <thead><tr><th scope="col">Taille</th><th scope="col">Équivalent FR</th><th scope="col">Tour de poitrine</th><th scope="col">Tour de taille</th><th scope="col">Tour de hanches</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>34</td><td>80 cm</td><td>62 cm</td><td>88 cm</td></tr>
+                <tr><th scope="row">S</th><td>36</td><td>84 cm</td><td>66 cm</td><td>92 cm</td></tr>
+                <tr><th scope="row">M</th><td>38</td><td>88 cm</td><td>70 cm</td><td>96 cm</td></tr>
+                <tr><th scope="row">L</th><td>40</td><td>94 cm</td><td>76 cm</td><td>102 cm</td></tr>
+                <tr><th scope="row">XL</th><td>42</td><td>100 cm</td><td>82 cm</td><td>108 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="guide__sous-titre">Comment vous mesurer</h3>
+          <ul class="guide__mesures">
+            <li><strong>Tour de poitrine</strong> : à l’endroit le plus fort, mètre bien horizontal.</li>
+            <li><strong>Tour de taille</strong> : au creux de la taille, sans serrer.</li>
+            <li><strong>Tour de hanches</strong> : à l’endroit le plus large du bassin.</li>
+          </ul>
+          <p class="guide__conseil">Entre deux tailles, prenez la plus grande pour les coupes ajustées, la plus petite pour les coupes amples.</p>
+        </div>
+      </dialog>
+      <dialog class="dialog dialog--zoom" id="zoom-photo" aria-label="Photo agrandie de Blouse Mistral">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la photo"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        <div class="zoom" data-zoom-cadre><img data-zoom-image alt="" width="896" height="1200"></div>
+        <p class="zoom__aide">Déplacez la souris ou faites glisser pour explorer la matière.</p>
+      </dialog>
     </main>
 
     <footer class="site-footer">

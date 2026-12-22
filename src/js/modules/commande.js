@@ -1,15 +1,11 @@
-// Tunnel de commande en fenêtre : livraison → paiement → paiement en cours → confirmation.
-//
-// ATTENTION : aucun paiement n'est réellement encaissé ici. Avant d'ouvrir la vente, branchez un
-// prestataire de paiement (Stripe Checkout, PayPal…) dans `pay()`. Les données de carte ne sont
-// ni enregistrées ni envoyées.
+// Tunnel de commande SIMULÉ en fenêtre : livraison → paiement simulé → confirmation fictive.
+// Boutique de démonstration : aucun champ bancaire, rien n'est enregistré ni envoyé.
 
 import { PAYMENT_METHODS, SHIPPING_METHODS, isShippingFree } from './config.js';
-import { formatCardField, getCardNetwork, validateCard } from './carte-bancaire.js';
 import { clearCart, getCart } from './panier-store.js';
 import { escapeHtml, formatPrice, icon, setupDialog } from './utils.js';
 
-const PROCESSING_DELAY = 2200; // simulation de l'appel au prestataire de paiement
+const PROCESSING_DELAY = 1200; // courte attente simulée
 
 const emptyAddress = () => ({
   email: '',
@@ -22,10 +18,20 @@ const emptyAddress = () => ({
   phone: '',
   shippingMethod: 'domicile',
 });
-const emptyCard = () => ({ number: '', holder: '', expiry: '', cvc: '' });
+// Coordonnées fictives, pour tester sans saisir de vraies données
+const DEMO_ADDRESS = {
+  email: 'camille.demo@example.com',
+  firstName: 'Camille',
+  lastName: 'Exemple',
+  address: '12 rue des Calanques',
+  addressLine2: '',
+  postalCode: '13000',
+  city: 'Marseille',
+  phone: '06 00 00 00 00',
+};
 
 let dialog = null;
-let state = { step: 'shipping', address: emptyAddress(), paymentMethod: 'card', card: emptyCard(), errors: {}, order: null };
+let state = { step: 'shipping', address: emptyAddress(), paymentMethod: 'card', errors: {}, order: null };
 
 const createOrderNumber = () => `VDS-${Math.floor(100000 + Math.random() * 900000)}`;
 
@@ -49,6 +55,8 @@ function shippingStep() {
   return `
     <form class="checkout-form" data-step-form="shipping">
       <h2 class="title-wide">Vos coordonnées</h2>
+      <p class="demo-note">Démonstration : n’indiquez pas vos vraies coordonnées. Rien n’est enregistré ni envoyé.</p>
+      <button type="button" class="btn btn--line btn--block" data-demo-fill>Utiliser des données fictives</button>
       ${field('E-mail', 'email', 'required type="email" autocomplete="email"')}
       <div class="form-row form-row--even">
         ${field('Prénom', 'firstName', 'required autocomplete="given-name"')}
@@ -76,32 +84,13 @@ function shippingStep() {
     </form>`;
 }
 
-function cardField(label, name, attributes = '', badge = null) {
-  const error = state.errors[name];
-  const errorId = `card-${name}-error`;
-  const input = `<input name="${name}" value="${escapeHtml(state.card[name])}" ${attributes}
-    ${error ? `aria-invalid="true" aria-describedby="${errorId}"` : ''}>`;
-  return `
-    <label class="field">
-      ${label}
-      ${badge !== null ? `<span class="field__control">${input}<span class="field__badge" data-card-network>${escapeHtml(badge)}</span></span>` : input}
-      ${error ? `<span id="${errorId}" class="field-error">${error}</span>` : ''}
-    </label>`;
-}
-
 function paymentStep() {
-  const { total } = totals();
-  const payLabel =
-    state.paymentMethod === 'paypal'
-      ? 'Payer avec PayPal'
-      : state.paymentMethod === 'apple-pay'
-        ? 'Payer avec Apple Pay'
-        : `Payer ${formatPrice(total)}`;
   return `
-    <form class="checkout-form" data-step-form="payment" novalidate>
-      <h2 class="title-wide">Paiement</h2>
+    <form class="checkout-form" data-step-form="payment">
+      <h2 class="title-wide">Paiement simulé</h2>
+      <p class="demo-note">Boutique de démonstration réalisée par Phénix Dev : aucun paiement réel, aucune donnée bancaire demandée.</p>
       <fieldset class="choice-group">
-        <legend class="visually-hidden">Moyen de paiement</legend>
+        <legend>Moyen de paiement (illustration)</legend>
         ${PAYMENT_METHODS.map(
           (option) => `
           <label class="choice">
@@ -110,20 +99,7 @@ function paymentStep() {
           </label>`,
         ).join('')}
       </fieldset>
-      ${
-        state.paymentMethod === 'card'
-          ? `<div class="card-fields">
-              ${cardField('Numéro de carte', 'number', 'inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"', getCardNetwork(state.card.number))}
-              <div class="form-row form-row--even">
-                ${cardField('Date d’expiration', 'expiry', 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"')}
-                ${cardField('Cryptogramme', 'cvc', 'inputmode="numeric" autocomplete="cc-csc" placeholder="123"')}
-              </div>
-              ${cardField('Nom sur la carte', 'holder', 'autocomplete="cc-name"')}
-            </div>`
-          : ''
-      }
-      <button type="submit" class="btn btn--dark btn--block">${payLabel}</button>
-      <p class="secure-note">${icon('cadenas')} Paiement sécurisé, vos données bancaires sont chiffrées.</p>
+      <button type="submit" class="btn btn--dark btn--block">Simuler le paiement</button>
     </form>`;
 }
 
@@ -160,13 +136,13 @@ function confirmation(order) {
     <div class="order-confirmation" role="status">
       ${icon('valide', 'order-confirmation__icon')}
       <h2 class="title-wide">Merci ${escapeHtml(order.firstName)} !</h2>
-      <p>Votre commande <strong>${order.number}</strong> est confirmée.</p>
+      <p>Commande simulée <strong>${order.number}</strong> (référence fictive).</p>
       <dl class="order-confirmation__details">
-        <div><dt>Montant réglé</dt><dd>${formatPrice(order.total)}</dd></div>
+        <div><dt>Montant (simulé)</dt><dd>${formatPrice(order.total)}</dd></div>
         <div><dt>Livraison</dt><dd>${order.shippingMethod.name}, ${order.shippingMethod.delay.toLowerCase()}</dd></div>
         <div><dt>Adresse</dt><dd>${escapeHtml(order.address)}</dd></div>
       </dl>
-      <p>Un e-mail de confirmation vient de partir à ${escapeHtml(order.email)}. Vous recevrez le lien de suivi dès l’expédition de votre colis.</p>
+      <p>Ceci est une démonstration : aucun paiement n’a été effectué, aucun e-mail envoyé et rien ne sera expédié.</p>
       <button type="button" class="btn btn--dark" data-checkout-finish>Continuer mes achats</button>
     </div>`;
 }
@@ -179,8 +155,7 @@ function render() {
     content = `
       <div class="checkout-processing" role="status" aria-live="polite">
         <span class="spinner" aria-hidden="true"></span>
-        <p>Paiement sécurisé en cours…</p>
-        <p class="checkout-processing__hint">Merci de ne pas fermer cette fenêtre.</p>
+        <p>Simulation du paiement…</p>
       </div>`;
   } else {
     const onPayment = state.step === 'payment';
@@ -189,7 +164,7 @@ function render() {
         <div class="checkout__main">
           <ol class="checkout-steps" aria-label="Étapes de la commande">
             <li ${onPayment ? '' : 'aria-current="step"'}>${onPayment ? '<button type="button" data-goto="shipping">Livraison</button>' : 'Livraison'}</li>
-            <li ${onPayment ? 'aria-current="step"' : ''}>Paiement</li>
+            <li ${onPayment ? 'aria-current="step"' : ''}>Paiement simulé</li>
           </ol>
           ${onPayment ? paymentStep() : shippingStep()}
         </div>
@@ -214,7 +189,6 @@ function goTo(step) {
 
 function pay() {
   const { method, total } = totals();
-  state.card = emptyCard(); // les données de carte ne sont pas conservées
   state.step = 'processing';
   render();
   setTimeout(() => {
@@ -223,7 +197,6 @@ function pay() {
       number: createOrderNumber(),
       total,
       shippingMethod: method,
-      email: address.email,
       firstName: address.firstName,
       address: `${address.address}, ${address.postalCode} ${address.city}`,
     };
@@ -234,7 +207,7 @@ function pay() {
 }
 
 function finish() {
-  state = { step: 'shipping', address: emptyAddress(), paymentMethod: 'card', card: emptyCard(), errors: {}, order: null };
+  state = { step: 'shipping', address: emptyAddress(), paymentMethod: 'card', errors: {}, order: null };
   dialog.close();
 }
 
@@ -252,28 +225,7 @@ function handleInput(event) {
     return;
   }
 
-  if (input.name === 'paymentMethod') {
-    state.paymentMethod = input.value;
-    state.errors = {};
-    render();
-    dialog.querySelector(`input[value="${input.value}"]`)?.focus();
-    return;
-  }
-  if (input.name in formatCardField) {
-    input.value = formatCardField[input.name](input.value);
-    state.card[input.name] = input.value;
-    // L'erreur du champ disparaît dès qu'on le corrige
-    if (state.errors[input.name]) {
-      delete state.errors[input.name];
-      input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
-      dialog.querySelector(`#card-${input.name}-error`)?.remove();
-    }
-    if (input.name === 'number') {
-      const badge = dialog.querySelector('[data-card-network]');
-      if (badge) badge.textContent = getCardNetwork(input.value);
-    }
-  }
+  if (input.name === 'paymentMethod') state.paymentMethod = input.value;
 }
 
 function handleSubmit(event) {
@@ -284,15 +236,6 @@ function handleSubmit(event) {
   if (form.dataset.stepForm === 'shipping') {
     goTo('payment');
     return;
-  }
-  if (state.paymentMethod === 'card') {
-    const errors = validateCard(state.card);
-    if (Object.keys(errors).length) {
-      state.errors = errors;
-      render();
-      dialog.querySelector('[aria-invalid="true"]')?.focus();
-      return;
-    }
   }
   pay();
 }
@@ -320,6 +263,11 @@ export function openCheckout() {
       const back = event.target.closest('[data-goto]');
       if (back) goTo(back.dataset.goto);
       if (event.target.closest('[data-checkout-finish]')) finish();
+      if (event.target.closest('[data-demo-fill]')) {
+        Object.assign(state.address, DEMO_ADDRESS);
+        render();
+        dialog.querySelector('[data-step-form="shipping"] button[type="submit"]')?.focus();
+      }
     });
   }
   if (getCart().count === 0 && state.step !== 'confirmed') return;

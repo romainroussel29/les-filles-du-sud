@@ -25,10 +25,10 @@
 
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="/assets/img/pochette-riviera-896w.webp" imagesrcset="/assets/img/pochette-riviera-480w.webp 480w, /assets/img/pochette-riviera-896w.webp 896w" imagesizes="(max-width: 1020px) 100vw, 640px" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/css/style.min.css?v=95e0666e">
+    <link rel="preload" as="image" href="/assets/img/pochette-riviera-896w.webp" imagesrcset="/assets/img/pochette-riviera-480w.webp 480w, /assets/img/pochette-riviera-896w.webp 896w" imagesizes="(max-width: 1020px) 85vw, 600px" fetchpriority="high">
+    <link rel="stylesheet" href="/assets/css/style.min.css?v=f0df3d99">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="/assets/js/main.min.js?v=3bc35fdc" defer></script>
+    <script src="/assets/js/main.min.js?v=eba044a1" defer></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Product",
@@ -174,7 +174,7 @@
     </header>
 
     <main id="contenu">
-      <div class="page--text">
+      <div class="fiche-page">
       <nav class="breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/">Accueil</a></li>
@@ -183,50 +183,109 @@
           <li><span aria-current="page">Pochette Riviera</span></li>
         </ol>
       </nav>
-
-      <article class="product-detail">
-        <div class="product-detail__media">
-          <img class="media" src="/assets/img/pochette-riviera-896w.webp" srcset="/assets/img/pochette-riviera-480w.webp 480w, /assets/img/pochette-riviera-896w.webp 896w" sizes="(max-width: 1020px) 100vw, 640px" width="896" height="1200" alt="Pochette Riviera, rayé mimosa — Toile enduite" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="product-detail__info">
-          <p class="product-detail__category"><a href="/boutique/sacs/">Sacs</a></p>
-          <h1 class="product-detail__name title-wide">Pochette Riviera</h1>
-          <div class="product-detail__badges">
-            <p class="product-detail__price">39,00 €</p>
+        <article class="fiche">
+          <div class="fiche__galerie" data-galerie style="--ratio: 0.747">
+            <ul class="fiche__vues" data-galerie-vues aria-label="Photos de Pochette Riviera">
+              <li class="fiche__vue fiche__vue--face">
+                <button type="button" class="fiche__zoom" data-zoom="/assets/img/pochette-riviera-896w.webp" aria-label="Agrandir la photo 1 sur 1">
+                  <img src="/assets/img/pochette-riviera-896w.webp" srcset="/assets/img/pochette-riviera-480w.webp 480w, /assets/img/pochette-riviera-896w.webp 896w" sizes="(max-width: 1020px) 85vw, 600px" width="896" height="1200" alt="Pochette Riviera, rayé mimosa — Toile enduite" fetchpriority="high" decoding="async">
+                </button>
+              </li>
+            </ul>
           </div>
-          <p class="product-detail__description">Une pochette rayée jaune et blanc, comme les transats de plage.</p>
-          <p class="product-detail__color">Coloris : Rayé mimosa</p>
-          <p class="product-detail__status">En stock, expédié sous 24 h ouvrées.</p>
 
-          <form class="product-detail__form" data-product-form data-id="36" data-name="Pochette Riviera" data-price="39" data-color="Rayé mimosa" data-image="/assets/img/pochette-riviera-480w.webp" data-url="/boutique/sacs/pochette-riviera/" data-sizes="Taille unique">
-            <p class="product-detail__one-size">Taille unique</p>
-            <button type="submit" class="btn btn--dark btn--block">Ajouter au panier, 39,00 €</button>
-          </form>
+          <div class="fiche__infos">
+            <div class="fiche__colle">
+              <p class="fiche__surtitre"><a href="/boutique/sacs/">Sacs</a></p>
+              <h1 class="fiche__nom title-display">Pochette Riviera</h1>
+              <p class="fiche__prix">39,00 €</p>
+              <p class="fiche__description">Une pochette rayée jaune et blanc, comme les transats de plage.</p>
 
-          <div class="product-detail__more">
-            <details open>
-              <summary>Matière et entretien</summary>
-              <p>Toile enduite. Brosser à sec, éviter l’eau, ranger à plat garni de papier pour garder la forme.</p>
-            </details>
-            <details>
-              <summary>Fabrication</summary>
-              <p>Dessiné à Marseille. Nos paniers en raphia sont tressés à la main au Maroc, nos cabas et pochettes confectionnés en petite série.</p>
-            </details>
-            <details>
-              <summary>Livraison et retours</summary>
-              <p>Livraison offerte dès 80 € d’achat, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. <a href="/contact/#livraison">Tous les détails</a></p>
-            </details>
+              <form class="fiche__achat" data-product-form data-id="36" data-name="Pochette Riviera" data-price="39" data-color="Rayé mimosa" data-image="/assets/img/pochette-riviera-480w.webp" data-url="/boutique/sacs/pochette-riviera/" data-sizes="Taille unique">
+                <p class="fiche__coloris"><span class="fiche__legende-texte">Coloris</span> Rayé mimosa</p>
+              <p class="fiche__unique">Taille unique</p>
+                <p class="fiche__dispo"><span class="fiche__point" aria-hidden="true"></span>Disponible · expédition sous 24 h <span class="fiche__simule">(simulation)</span></p>
+                <div class="fiche__boutons">
+                  <button type="submit" class="btn btn--dark fiche__ajouter" data-ajouter-principal>Ajouter au panier</button>
+                  <button type="button" class="fiche__fav" data-fav="pochette-riviera" aria-pressed="false" aria-label="Ajouter Pochette Riviera aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+                </div>
+                <p class="fiche__reassurance">Livraison offerte dès 80 € · Retours sous 30 jours · Boutique de démonstration : aucun paiement réel</p>
+              </form>
+
+              <div class="fiche__details">
+                <details open>
+                  <summary>Matière et entretien</summary>
+                  <p><strong>Toile enduite.</strong> Brosser à sec, éviter l’eau, ranger à plat garni de papier pour garder la forme.</p>
+                </details>
+                <details>
+                  <summary>Livraison et retours</summary>
+                  <p>Livraison offerte dès 80 € d’achat, 4,90 € en dessous, en 2 à 4 jours ouvrés. Retours gratuits sous 30 jours. Conditions de démonstration : aucune commande n’est réellement expédiée. <a href="/contact/#livraison">Tous les détails</a></p>
+                </details>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <section class="section related" aria-labelledby="related-title">
-        <header class="section-header">
-          <p class="eyebrow">Sacs</p>
-          <h2 id="related-title" class="section-title title-display">Vous aimerez aussi</h2>
-        </header>
-        <div class="product-grid">
+        <section class="fiche-suite" aria-labelledby="look-titre">
+          <header class="entete-section">
+            <h2 id="look-titre" class="entete-section__titre title-display">Compléter <em>le look</em></h2>
+          </header>
+          <div class="product-grid reveal-groupe">
+          <article class="product-card" data-product-card data-id="4" data-name="Robe Mimosa" data-price="65" data-color="Jaune mimosa à pois" data-image="/assets/img/robe-mimosa-480w.webp" data-url="/boutique/robes/robe-mimosa/" data-sizes="XS|S|M|L|XL" data-search="Robe Mimosa Jaune mimosa à pois Coton et lin Robes" data-categorie="robes" data-teintes="jaune" data-matieres="lin coton">
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-mimosa/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-mimosa-896w.webp" srcset="/assets/img/robe-mimosa-480w.webp 480w, /assets/img/robe-mimosa-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Mimosa, jaune mimosa à pois — Coton et lin" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="robe-mimosa" aria-pressed="false" aria-label="Ajouter Robe Mimosa aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Mimosa" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-mimosa/">Robe Mimosa</a></h3>
+              <p class="product-card__price">65,00 €</p>
+            </div>
+            <p class="product-card__meta">Jaune mimosa à pois · 5 tailles</p>
+          </article>
+          <article class="product-card" data-product-card data-id="40" data-name="Foulard Calisson" data-price="25" data-color="Vichy jaune" data-image="/assets/img/foulard-calisson-480w.webp" data-url="/boutique/accessoires/foulard-calisson/" data-sizes="Taille unique" data-search="Foulard Calisson Vichy jaune 100 % coton Accessoires" data-categorie="accessoires" data-teintes="jaune" data-matieres="coton">
+            <div class="product-card__media">
+              <a href="/boutique/accessoires/foulard-calisson/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/foulard-calisson-896w.webp" srcset="/assets/img/foulard-calisson-480w.webp 480w, /assets/img/foulard-calisson-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Foulard Calisson, vichy jaune — 100 % coton" loading="lazy" decoding="async">
+
+              </a>
+              <button type="button" class="product-card__fav" data-fav="foulard-calisson" aria-pressed="false" aria-label="Ajouter Foulard Calisson aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Foulard Calisson au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/accessoires/foulard-calisson/">Foulard Calisson</a></h3>
+              <p class="product-card__price">25,00 €</p>
+            </div>
+            <p class="product-card__meta">Vichy jaune · Taille unique</p>
+          </article>
+          <article class="product-card" data-product-card data-id="1" data-name="Robe Calanque" data-price="89" data-color="Bleu calanque" data-image="/assets/img/robe-calanque-480w.webp" data-url="/boutique/robes/robe-calanque/" data-sizes="XS|S|M|L|XL" data-search="Robe Calanque Bleu calanque 100 % lin lavé Robes" data-categorie="robes" data-teintes="bleu" data-matieres="lin" data-nouveau>
+            <div class="product-card__media">
+              <a href="/boutique/robes/robe-calanque/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/robe-calanque-896w.webp" srcset="/assets/img/robe-calanque-480w.webp 480w, /assets/img/robe-calanque-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Robe Calanque, bleu calanque — 100 % lin lavé" loading="lazy" decoding="async">
+
+              </a>
+              <span class="product-card__badge">Nouveau</span>
+              <button type="button" class="product-card__fav" data-fav="robe-calanque" aria-pressed="false" aria-label="Ajouter Robe Calanque aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajout rapide de Robe Calanque" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/robes/robe-calanque/">Robe Calanque</a></h3>
+              <p class="product-card__price">89,00 €</p>
+            </div>
+            <p class="product-card__meta">Bleu calanque · 5 tailles</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="fiche-suite" aria-labelledby="aimerez-titre">
+          <header class="entete-section">
+            <h2 id="aimerez-titre" class="entete-section__titre title-display">Vous aimerez <em>aussi</em></h2>
+            <a class="lien-fleche" href="/boutique/sacs/">Toute la catégorie Sacs</a>
+          </header>
+          <div class="product-grid product-grid--4 reveal-groupe">
           <article class="product-card" data-product-card data-id="31" data-name="Panier Marché d’Aix" data-price="49" data-color="Raphia naturel" data-image="/assets/img/panier-marche-d-aix-480w.webp" data-url="/boutique/sacs/panier-marche-d-aix/" data-sizes="Taille unique" data-search="Panier Marché d’Aix Raphia naturel Raphia tressé main Sacs" data-categorie="sacs" data-teintes="naturel" data-matieres="raphia">
             <div class="product-card__media">
               <a href="/boutique/sacs/panier-marche-d-aix/" class="product-card__image" tabindex="-1" aria-hidden="true">
@@ -272,12 +331,36 @@
             </div>
             <p class="product-card__meta">Rose laurier · Taille unique</p>
           </article>
-        </div>
-        <div class="section__actions">
-          <a href="/boutique/sacs/" class="btn btn--gradient">Voir toute la catégorie Sacs</a>
-        </div>
-      </section>
+          <article class="product-card" data-product-card data-id="34" data-name="Panier Moustiers" data-price="55" data-color="Raphia et mimosa" data-image="/assets/img/panier-moustiers-480w.webp" data-url="/boutique/sacs/panier-moustiers/" data-sizes="Taille unique" data-search="Panier Moustiers Raphia et mimosa Raphia tressé main Sacs" data-categorie="sacs" data-teintes="jaune naturel" data-matieres="raphia" data-nouveau>
+            <div class="product-card__media">
+              <a href="/boutique/sacs/panier-moustiers/" class="product-card__image" tabindex="-1" aria-hidden="true">
+                <img class="media" src="/assets/img/panier-moustiers-896w.webp" srcset="/assets/img/panier-moustiers-480w.webp 480w, /assets/img/panier-moustiers-896w.webp 896w" sizes="(max-width: 640px) 50vw, (max-width: 1020px) 33vw, 25vw" width="896" height="1200" alt="Panier Moustiers, raphia et mimosa — Raphia tressé main" loading="lazy" decoding="async">
+
+              </a>
+              <span class="product-card__badge">Nouveau</span>
+              <button type="button" class="product-card__fav" data-fav="panier-moustiers" aria-pressed="false" aria-label="Ajouter Panier Moustiers aux favoris"><svg class="icon icon--coeur" aria-hidden="true"><use href="/assets/icons/sprite.svg#coeur"></use></svg></button>
+              <button type="button" class="product-card__add" data-quick-add aria-label="Ajouter Panier Moustiers au panier"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"></use></svg></button>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name"><a href="/boutique/sacs/panier-moustiers/">Panier Moustiers</a></h3>
+              <p class="product-card__price">55,00 €</p>
+            </div>
+            <p class="product-card__meta">Raphia et mimosa · Taille unique</p>
+          </article>
+          </div>
+        </section>
       </div>
+
+      <div class="achat-mobile" data-achat-mobile hidden>
+        <p class="achat-mobile__texte"><span>Pochette Riviera</span> 39,00 €</p>
+        <button type="button" class="btn btn--dark" data-achat-mobile-bouton>Ajouter au panier</button>
+      </div>
+
+      <dialog class="dialog dialog--zoom" id="zoom-photo" aria-label="Photo agrandie de Pochette Riviera">
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la photo"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#fermer"></use></svg></button>
+        <div class="zoom" data-zoom-cadre><img data-zoom-image alt="" width="896" height="1200"></div>
+        <p class="zoom__aide">Déplacez la souris ou faites glisser pour explorer la matière.</p>
+      </dialog>
     </main>
 
     <footer class="site-footer">
