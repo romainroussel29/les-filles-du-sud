@@ -63,7 +63,7 @@ for (const p of produits) {
 
 // Version des fichiers CSS et JS (empreinte du contenu) pour forcer la mise à jour du cache
 const empreinte = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(RACINE, 'public/assets', f))).digest('hex').slice(0, 8);
-const ctx = { produits, categories, versions: { css: empreinte('css/style.min.css'), js: empreinte('js/main.min.js') } };
+const ctx = { produits, categories, versions: { css: empreinte('css/style.min.css'), js: empreinte('js/main.min.js'), icones: empreinte('icons/sprite.svg') } };
 
 // Balises utilisables dans src/pages/*.html :
 //   {{cartes:h3:robe-calanque,blouse-mistral}} cartes produits ({{cartes:h2:*}} : tous les produits)
@@ -101,7 +101,8 @@ for (const p of produits) pages.push({ url: urlProduit(p), html: ficheProduit(p,
 for (const p of pages) {
   const fichier = path.join(SORTIE, p.fichier || p.url.slice(1) + 'index.html');
   fs.mkdirSync(path.dirname(fichier), { recursive: true });
-  fs.writeFileSync(fichier, p.html);
+  // Le sprite est versionné comme le CSS et le JS : un navigateur ne garde jamais d'anciennes icônes en cache
+  fs.writeFileSync(fichier, p.html.replaceAll('/assets/icons/sprite.svg#', `/assets/icons/sprite.svg?v=${ctx.versions.icones}#`));
 }
 
 // Sitemap : accueil, listes, produits, puis pages institutionnelles

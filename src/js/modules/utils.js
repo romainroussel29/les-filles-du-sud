@@ -16,9 +16,12 @@ export const escapeHtml = (text) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+// Adresse versionnée du sprite, reprise des icônes de la page (le générateur y ajoute ?v=…)
+const SPRITE = document.querySelector('use[href*="sprite.svg"]')?.getAttribute('href').split('#')[0] ?? '/assets/icons/sprite.svg';
+
 /** Icône du sprite SVG. */
 export const icon = (name, className = 'icon') =>
-  `<svg class="${className}" aria-hidden="true"><use href="/assets/icons/sprite.svg#${name}"></use></svg>`;
+  `<svg class="${className}" aria-hidden="true"><use href="${SPRITE}#${name}"></use></svg>`;
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
